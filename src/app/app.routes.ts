@@ -1,15 +1,18 @@
 import { Routes } from '@angular/router';
+import { loggedOutGuard } from './core/guards/auth';
 import { MainLayout } from './layout/main-layout/main-layout';
 
 export const routes: Routes = [
   {
     path: '',
     pathMatch: 'full',
+    canActivate: [loggedOutGuard],
     loadComponent: () => import('./pages/login/login').then((m) => m.Login),
     title: 'Join | Log in',
   },
   {
     path: 'sign-up',
+    canActivate: [loggedOutGuard],
     loadComponent: () => import('./pages/sign-up/sign-up').then((m) => m.SignUp),
     title: 'Join | Sign up',
   },
