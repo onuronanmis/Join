@@ -1,5 +1,6 @@
-﻿import { Injectable, inject, signal } from '@angular/core';
+﻿import { Injectable, effect, inject, signal } from '@angular/core';
 import { AVATAR_COLORS } from '../../shared/models/contact-colors.data';
+import { AuthService } from './auth';
 import { SupabaseService } from './supabase';
 import { Contact } from '../../shared/models/contact.model';
 import { TaskService } from './task.service';
@@ -12,13 +13,18 @@ export class ContactService {
   private supabaseService = inject(SupabaseService).client;
   private toastService = inject(ToastService);
   private readonly taskService = inject(TaskService);
+  private readonly authService = inject(AuthService);
 
   readonly contacts = signal<Contact[]>([]);
   readonly isSaving = signal(false);
 
-  /** Loads all contacts as soon as the service is created. */
+  /** Loads all contacts once the session is known and again whenever the user changes. */
   constructor() {
-    void this.loadContacts();
+    effect(() => {
+      if (!this.authService.isReady()) return;
+      this.authService.userId();
+      void this.loadContacts();
+    });
   }
 
   /** Loads all contacts from Supabase and shows an error toast if that fails. */
