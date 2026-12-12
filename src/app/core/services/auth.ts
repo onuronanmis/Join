@@ -30,6 +30,7 @@ export class AuthService {
 
   /** The name from the user metadata, or an empty string for guests. */
   readonly userName = computed<string>(() => this.session()?.user.user_metadata['name'] ?? '');
+  readonly userId = computed(() => this.session()?.user.id ?? null);
 
   /** Keeps the session signal in sync with Supabase Auth. */
   constructor() {

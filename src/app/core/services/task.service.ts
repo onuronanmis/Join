@@ -1,7 +1,8 @@
-import { Service, inject, signal } from '@angular/core';
+import { Service, effect, inject, signal } from '@angular/core';
 import { Subtask } from '../../shared/models/subtask.model';
 import { SubtaskRow, TaskColumns, TaskRow } from '../../shared/models/task-row.model';
 import { Task, TaskStatus } from '../../shared/models/task.model';
+import { AuthService } from './auth';
 import { SupabaseService } from './supabase';
 import { ToastService } from './toast';
 
@@ -11,13 +12,18 @@ const TASK_SELECT = '*, subtasks(*), task_assignees(contact_id)';
 export class TaskService {
   private readonly supabase = inject(SupabaseService).client;
   private readonly toastService = inject(ToastService);
+  private readonly authService = inject(AuthService);
 
   readonly tasks = signal<Task[]>([]);
   readonly isSaving = signal(false);
 
-  /** Loads all tasks as soon as the service is created. */
+  /** Loads all tasks once the session is known and again whenever the user changes. */
   constructor() {
-    void this.loadTasks();
+    effect(() => {
+      if (!this.authService.isReady()) return;
+      this.authService.userId();
+      void this.loadTasks();
+    });
   }
 
   /** Loads all tasks from Supabase and shows an error toast if that fails. */
