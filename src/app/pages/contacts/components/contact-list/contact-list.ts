@@ -2,11 +2,13 @@ import {
   Component,
   ElementRef,
   computed,
+  inject,
   input,
   output,
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { AuthService } from '../../../../core/services/auth';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Button } from '../../../../shared/components/button/button';
 import { Contact } from '../../../../shared/models/contact.model';
@@ -27,6 +29,7 @@ export class ContactList {
     read: ElementRef<HTMLButtonElement>,
   });
   private readonly entries = viewChildren<ElementRef<HTMLButtonElement>>('entry');
+  private readonly userId = inject(AuthService).userId;
 
   /** The contacts grouped by initial letter. */
   protected readonly groups = computed(() => this.groupByInitial(this.contacts()));
@@ -44,6 +47,10 @@ export class ContactList {
   /** Moves the focus to the add contact button. */
   focusAddButton(): void {
     this.addButton().nativeElement.focus();
+  }
+
+  protected isOwnContact(contact: Contact): boolean {
+    return !!contact.user_id && contact.user_id === this.userId();
   }
 
   /**

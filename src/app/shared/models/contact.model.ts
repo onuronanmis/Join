@@ -4,4 +4,5 @@ export interface Contact {
   email: string;
   phone: string;
   color: string;
+  user_id?: string | null;
 }
