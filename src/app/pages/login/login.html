@@ -1,3 +1,12 @@
 <div class="content">
-  <p>login works!</p>
+  <h1>Log in</h1>
+  <button
+    appButton
+    variant="secondary"
+    type="button"
+    [disabled]="authService.isSaving()"
+    (click)="logInAsGuest()"
+  >
+    Guest Log in
+  </button>
 </div>
