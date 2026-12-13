@@ -26,10 +26,8 @@ export class AssignedToSelect {
   protected readonly isOpen = signal(false);
   protected readonly searchTerm = signal('');
 
-  /** All contacts in alphabetical order. */
-  private readonly sortedContacts = computed(() =>
-    [...this.contactService.contacts()].sort((a, b) => a.name.localeCompare(b.name)),
-  );
+  private readonly sortedContacts = this.contactService.sortedContacts;
+  protected readonly ownContactId = this.contactService.ownContactId;
 
   /** The contacts that match the search term. */
   protected readonly filteredContacts = computed(() => {

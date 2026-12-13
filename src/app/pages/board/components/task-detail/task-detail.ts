@@ -32,8 +32,9 @@ export class TaskDetail {
   readonly task = input.required<Task>();
   readonly closed = output<void>();
 
-  private readonly contacts = inject(ContactService).contacts;
+  private readonly contactService = inject(ContactService);
   private readonly taskService = inject(TaskService);
+  protected readonly ownContactId = this.contactService.ownContactId;
   protected readonly isSaving = this.taskService.isSaving;
   protected readonly isEditing = signal(false);
   protected readonly isContactsOpen = signal(false);
@@ -62,7 +63,9 @@ export class TaskDetail {
 
   /** The contacts assigned to the task. */
   protected readonly assignedContacts = computed(() =>
-    this.contacts().filter((contact) => this.task().assignedTo.includes(contact.id)),
+    this.contactService
+      .sortedContacts()
+      .filter((contact) => this.task().assignedTo.includes(contact.id)),
   );
 
   /** The only assigned contact, or `null` if there are none or several. */

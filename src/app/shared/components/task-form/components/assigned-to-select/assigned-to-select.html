@@ -48,7 +48,12 @@
             (click)="toggleContact(contact.id)"
           >
             <app-avatar [name]="contact.name" [color]="contact.color" />
-            <span class="name">{{ contact.name }}</span>
+            <span class="name">
+              {{ contact.name }}
+              @if (contact.id === ownContactId()) {
+                (You)
+              }
+            </span>
             <span class="checkbox" [class.is-checked]="isSelected(contact.id)"></span>
           </button>
         }
