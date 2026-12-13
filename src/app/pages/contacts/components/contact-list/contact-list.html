@@ -29,7 +29,12 @@
             >
               <app-avatar [name]="contact.name" [color]="contact.color" />
               <span class="contact-text">
-                <span class="contact-name">{{ contact.name }}</span>
+                <span class="contact-name">
+                  {{ contact.name }}
+                  @if (isOwnContact(contact)) {
+                    (You)
+                  }
+                </span>
                 <span class="contact-email">{{ contact.email }}</span>
               </span>
             </button>
