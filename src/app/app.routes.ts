@@ -1,5 +1,5 @@
 import { Routes } from '@angular/router';
-import { loggedOutGuard } from './core/guards/auth';
+import { authGuard, loggedOutGuard } from './core/guards/auth';
 import { MainLayout } from './layout/main-layout/main-layout';
 
 export const routes: Routes = [
@@ -22,21 +22,25 @@ export const routes: Routes = [
     children: [
       {
         path: 'summary',
+        canActivate: [authGuard],
         loadComponent: () => import('./pages/summary/summary').then((m) => m.Summary),
         title: 'Join | Summary',
       },
       {
         path: 'add-task',
+        canActivate: [authGuard],
         loadComponent: () => import('./pages/add-task/add-task').then((m) => m.AddTask),
         title: 'Join | Add Task',
       },
       {
         path: 'board',
+        canActivate: [authGuard],
         loadComponent: () => import('./pages/board/board').then((m) => m.Board),
         title: 'Join | Board',
       },
       {
         path: 'contacts',
+        canActivate: [authGuard],
         loadComponent: () => import('./pages/contacts/contacts').then((m) => m.Contacts),
         title: 'Join | Contacts',
       },
@@ -53,6 +57,7 @@ export const routes: Routes = [
       },
       {
         path: 'help',
+        canActivate: [authGuard],
         loadComponent: () => import('./pages/help/help').then((m) => m.Help),
         title: 'Join | Help',
       },

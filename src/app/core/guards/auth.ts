@@ -13,6 +13,13 @@ function waitForLogInState(): Observable<boolean> {
   );
 }
 
+export const authGuard: CanActivateFn = () => {
+  const router = inject(Router);
+  return waitForLogInState().pipe(
+    map((isLoggedIn) => (isLoggedIn ? true : router.createUrlTree(['/']))),
+  );
+};
+
 export const loggedOutGuard: CanActivateFn = () => {
   const router = inject(Router);
   return waitForLogInState().pipe(
