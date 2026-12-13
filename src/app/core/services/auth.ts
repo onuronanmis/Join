@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { Session, isAuthApiError } from '@supabase/supabase-js';
+import { PostgrestError, Session, isAuthApiError } from '@supabase/supabase-js';
+import { AVATAR_COLORS } from '../../shared/models/contact-colors.data';
 import { SupabaseService } from './supabase';
 import { ToastService } from './toast';
 
@@ -13,7 +14,8 @@ const EXPECTED_ERROR_CODES: readonly string[] = [
   providedIn: 'root',
 })
 export class AuthService {
-  private readonly auth = inject(SupabaseService).client.auth;
+  private readonly supabase = inject(SupabaseService).client;
+  private readonly auth = this.supabase.auth;
   private readonly toastService = inject(ToastService);
 
   readonly session = signal<Session | null>(null);
@@ -61,19 +63,15 @@ export class AuthService {
   }
 
   /**
-   * Creates an account and stores the name in the user metadata.
+   * Creates an account with the name in the user metadata, adds the own contact and logs out.
    * @param name The full name from the form.
    * @param email The email address from the form.
    * @param password The password from the form.
-   * @returns `true` if the account was created, otherwise `false`.
+   * @returns `true` if the account and the contact were created, otherwise `false`.
    */
   async signUp(name: string, email: string, password: string): Promise<boolean> {
     return this.runAuth(() =>
-      this.auth.signUp({
-        email: this.normalizeEmail(email),
-        password,
-        options: { data: { name: name.trim() } },
-      }),
+      this.createAccount(name.trim(), this.normalizeEmail(email), password),
     );
   }
 
@@ -95,6 +93,34 @@ export class AuthService {
     const isLoggedIn = await this.runAuth(request);
     if (isLoggedIn) this.isFreshLogin.set(true);
     return isLoggedIn;
+  }
+
+  private async createAccount(
+    name: string,
+    email: string,
+    password: string,
+  ): Promise<{ error: unknown }> {
+    const { data, error } = await this.auth.signUp({
+      email,
+      password,
+      options: { data: { name } },
+    });
+    if (error || !data.user) return { error };
+    const contactError = await this.insertOwnContact(data.user.id, name, email);
+    await this.auth.signOut();
+    return { error: contactError };
+  }
+
+  private async insertOwnContact(
+    userId: string,
+    name: string,
+    email: string,
+  ): Promise<PostgrestError | null> {
+    const color = AVATAR_COLORS[Math.floor(Math.random() * AVATAR_COLORS.length)];
+    const { error } = await this.supabase
+      .from('contacts')
+      .insert({ name, email, phone: '', color, user_id: userId });
+    return error;
   }
 
   /**
