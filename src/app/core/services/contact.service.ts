@@ -1,4 +1,4 @@
-﻿import { Injectable, effect, inject, signal } from '@angular/core';
+﻿import { Injectable, computed, effect, inject, signal } from '@angular/core';
 import { AVATAR_COLORS } from '../../shared/models/contact-colors.data';
 import { AuthService } from './auth';
 import { SupabaseService } from './supabase';
@@ -17,6 +17,19 @@ export class ContactService {
 
   readonly contacts = signal<Contact[]>([]);
   readonly isSaving = signal(false);
+
+  readonly ownContactId = computed(() => {
+    const userId = this.authService.userId();
+    if (!userId) return null;
+    return this.contacts().find((contact) => contact.user_id === userId)?.id ?? null;
+  });
+
+  readonly sortedContacts = computed(() => {
+    const ownId = this.ownContactId();
+    const byName = [...this.contacts()].sort((a, b) => a.name.localeCompare(b.name, 'de'));
+    const ownContact = byName.filter((contact) => contact.id === ownId);
+    return [...ownContact, ...byName.filter((contact) => contact.id !== ownId)];
+  });
 
   /** Loads all contacts once the session is known and again whenever the user changes. */
   constructor() {

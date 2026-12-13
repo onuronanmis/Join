@@ -43,7 +43,12 @@
           @if (soleContact(); as contact) {
             <div class="contact sole-contact">
               <app-avatar [name]="contact.name" [color]="contact.color" size="medium" />
-              <span class="contact-name">{{ contact.name }}</span>
+              <span class="contact-name">
+                {{ contact.name }}
+                @if (contact.id === ownContactId()) {
+                  (You)
+                }
+              </span>
             </div>
           } @else {
             <div #contactsSelect class="contacts-select">
@@ -80,7 +85,12 @@
                   @for (contact of assignedContacts(); track contact.id) {
                     <li class="contact">
                       <app-avatar [name]="contact.name" [color]="contact.color" size="medium" />
-                      <span class="contact-name">{{ contact.name }}</span>
+                      <span class="contact-name">
+                        {{ contact.name }}
+                        @if (contact.id === ownContactId()) {
+                          (You)
+                        }
+                      </span>
                     </li>
                   }
                 </ul>

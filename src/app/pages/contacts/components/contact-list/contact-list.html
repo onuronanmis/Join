@@ -31,7 +31,7 @@
               <span class="contact-text">
                 <span class="contact-name">
                   {{ contact.name }}
-                  @if (isOwnContact(contact)) {
+                  @if (contact.id === ownContactId()) {
                     (You)
                   }
                 </span>
