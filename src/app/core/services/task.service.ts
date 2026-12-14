@@ -1,4 +1,5 @@
 import { Service, effect, inject, signal } from '@angular/core';
+import { RealtimeChannel } from '@supabase/supabase-js';
 import { Subtask } from '../../shared/models/subtask.model';
 import { SubtaskRow, TaskColumns, TaskRow } from '../../shared/models/task-row.model';
 import { Task, TaskStatus } from '../../shared/models/task.model';
@@ -7,6 +8,8 @@ import { SupabaseService } from './supabase';
 import { ToastService } from './toast';
 
 const TASK_SELECT = '*, subtasks(*), task_assignees(contact_id)';
+const TASK_TABLES = ['tasks', 'subtasks', 'task_assignees'];
+const RELOAD_DELAY_MS = 300;
 
 @Service()
 export class TaskService {
@@ -16,6 +19,17 @@ export class TaskService {
 
   readonly tasks = signal<Task[]>([]);
   readonly isSaving = signal(false);
+
+  private reloadTimer?: ReturnType<typeof setTimeout>;
+
+  private readonly liveUpdates = effect((onCleanup) => {
+    if (!this.authService.userId()) return;
+    const channel = this.subscribeToChanges();
+    onCleanup(() => {
+      clearTimeout(this.reloadTimer);
+      void this.supabase.removeChannel(channel);
+    });
+  });
 
   /** Loads all tasks once the session is known and again whenever the user changes. */
   constructor() {
@@ -44,7 +58,7 @@ export class TaskService {
     return this.runSaving(async () => {
       const id = await this.insertTask(task);
       const created = await this.completeNewTask(id, task);
-      this.tasks.update((tasks) => [...tasks, created]);
+      this.upsertTask(created);
       this.toastService.showToast('Task added to board', '/assets/icons/navbar_board.svg');
       return created;
     }, null);
@@ -130,6 +144,29 @@ export class TaskService {
   /** Finds a task on the board by its id. */
   private getTask(id: number): Task | undefined {
     return this.tasks().find((task) => task.id === id);
+  }
+
+  private subscribeToChanges(): RealtimeChannel {
+    const channel = this.supabase.channel('task-changes');
+    for (const table of TASK_TABLES) {
+      channel.on('postgres_changes', { event: '*', schema: 'public', table }, () =>
+        this.scheduleReload(),
+      );
+    }
+    return channel.subscribe();
+  }
+
+  private scheduleReload(): void {
+    clearTimeout(this.reloadTimer);
+    this.reloadTimer = setTimeout(() => void this.loadTasks(), RELOAD_DELAY_MS);
+  }
+
+  private upsertTask(changed: Task): void {
+    this.tasks.update((tasks) =>
+      tasks.some((task) => task.id === changed.id)
+        ? tasks.map((task) => (task.id === changed.id ? changed : task))
+        : [...tasks, changed],
+    );
   }
 
   /** Merges changes into a task on the board. */

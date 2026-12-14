@@ -1,4 +1,14 @@
-import { Component, Signal, computed, effect, inject, input, output, signal } from '@angular/core';
+import {
+  Component,
+  Signal,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  untracked,
+} from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
   FormBuilder,
@@ -84,10 +94,13 @@ export class TaskForm {
     description: this.buildCounter(this.descriptionLength(), TASK_MAX_LENGTHS.description),
   }));
 
-  /** Fills the form as soon as a task to edit is passed in. */
+  private readonly taskId = computed(() => this.task()?.id);
+
+  /** Fills the form only when another task is opened, so live updates never overwrite typing. */
   constructor() {
     effect(() => {
-      const task = this.task();
+      this.taskId();
+      const task = untracked(this.task);
       if (task) this.fillForm(task);
     });
   }

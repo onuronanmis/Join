@@ -1,4 +1,5 @@
 ﻿import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { RealtimeChannel, RealtimePostgresChangesPayload } from '@supabase/supabase-js';
 import { AVATAR_COLORS } from '../../shared/models/contact-colors.data';
 import { AuthService } from './auth';
 import { SupabaseService } from './supabase';
@@ -31,6 +32,12 @@ export class ContactService {
     return [...ownContact, ...byName.filter((contact) => contact.id !== ownId)];
   });
 
+  private readonly liveUpdates = effect((onCleanup) => {
+    if (!this.authService.userId()) return;
+    const channel = this.subscribeToChanges();
+    onCleanup(() => void this.supabaseService.removeChannel(channel));
+  });
+
   /** Loads all contacts once the session is known and again whenever the user changes. */
   constructor() {
     effect(() => {
@@ -58,7 +65,7 @@ export class ContactService {
     return this.runSaving(async () => {
       const newContact = { ...this.normalizeContact(contact), color: this.pickAvatarColor() };
       const created = await this.insertContact(newContact);
-      this.contacts.update((contacts) => [...contacts, created]);
+      this.upsertContact(created);
       this.toastService.showToast('Contact successfully created');
       return created;
     }, null);
@@ -94,6 +101,34 @@ export class ContactService {
       this.toastService.showToast('Contact successfully deleted');
       return true;
     }, false);
+  }
+
+  private subscribeToChanges(): RealtimeChannel {
+    return this.supabaseService
+      .channel('contacts-changes')
+      .on<Contact>(
+        'postgres_changes',
+        { event: '*', schema: 'public', table: 'contacts' },
+        (payload) => this.applyChange(payload),
+      )
+      .subscribe();
+  }
+
+  private applyChange(payload: RealtimePostgresChangesPayload<Contact>): void {
+    if (payload.eventType !== 'DELETE') {
+      this.upsertContact(payload.new);
+      return;
+    }
+    const { id } = payload.old;
+    this.contacts.update((contacts) => contacts.filter((contact) => contact.id !== id));
+  }
+
+  private upsertContact(changed: Contact): void {
+    this.contacts.update((contacts) =>
+      contacts.some((contact) => contact.id === changed.id)
+        ? contacts.map((contact) => (contact.id === changed.id ? changed : contact))
+        : [...contacts, changed],
+    );
   }
 
   /**
