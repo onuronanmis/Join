@@ -1,12 +1,18 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
 import { Button } from '../../shared/components/button/button';
+import { FormError } from '../../shared/components/form-error/form-error';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
+import { requiredTrimmed } from '../../shared/validators/contact.validators';
+
+type LoginField = 'email' | 'password';
+
+const REQUIRED_MESSAGE = 'This field is required.';
 
 @Component({
-  imports: [Button, PasswordInput, ReactiveFormsModule],
+  imports: [Button, FormError, PasswordInput, ReactiveFormsModule],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
@@ -16,10 +22,29 @@ export class Login {
   private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
+  protected readonly errors = signal({ email: '', password: '' });
+
   protected readonly form = this.formBuilder.group({
-    email: [''],
-    password: [''],
+    email: ['', requiredTrimmed],
+    password: ['', requiredTrimmed],
   });
+
+  /**
+   * Shows or removes the error of a field. Runs on blur.
+   * @param field The name of the form field.
+   */
+  protected updateError(field: LoginField): void {
+    const message = this.form.controls[field].invalid ? REQUIRED_MESSAGE : '';
+    this.errors.update((errors) => ({ ...errors, [field]: message }));
+  }
+
+  /**
+   * Removes the error of a field as soon as the field is valid.
+   * @param field The name of the form field.
+   */
+  protected clearError(field: LoginField): void {
+    if (this.form.controls[field].valid) this.updateError(field);
+  }
 
   protected async logInAsGuest(): Promise<void> {
     const isLoggedIn = await this.authService.logInAsGuest();
