@@ -53,8 +53,14 @@
 .login-form {
   display: flex;
   flex-direction: column;
-  gap: 2rem;
+  gap: 1rem;
   width: 100%;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
 }
 
 .email-wrapper {
@@ -79,6 +85,10 @@
   &:focus {
     outline: none;
     border-color: var(--color-interactive);
+  }
+
+  &[aria-invalid='true'] {
+    border-color: var(--color-error-strong);
   }
 
   &:-webkit-autofill {
