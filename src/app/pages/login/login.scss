@@ -109,3 +109,12 @@
   mask: url('/assets/icons/login_mail.svg') center / contain no-repeat;
   pointer-events: none;
 }
+
+/* Actions */
+.login-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}

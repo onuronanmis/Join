@@ -3,7 +3,7 @@
   <section class="login-card" aria-labelledby="login-title">
     <h1 class="login-title" id="login-title">Log in</h1>
     <span class="title-line"></span>
-    <form class="login-form" [formGroup]="form" novalidate>
+    <form class="login-form" [formGroup]="form" novalidate (ngSubmit)="logIn()">
       <div class="form-field">
         <label class="visually-hidden" for="login-email">Email</label>
         <div class="email-wrapper">
@@ -37,15 +37,18 @@
         />
         <app-form-error id="login-password-error" [message]="errors().password" />
       </div>
+      <div class="login-actions">
+        <button appButton type="submit" [disabled]="authService.isSaving()">Log in</button>
+        <button
+          appButton
+          variant="secondary"
+          type="button"
+          [disabled]="authService.isSaving()"
+          (click)="logInAsGuest()"
+        >
+          Guest Log in
+        </button>
+      </div>
     </form>
-    <button
-      appButton
-      variant="secondary"
-      type="button"
-      [disabled]="authService.isSaving()"
-      (click)="logInAsGuest()"
-    >
-      Guest Log in
-    </button>
   </section>
 </main>

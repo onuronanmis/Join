@@ -46,6 +46,20 @@ export class Login {
     if (this.form.controls[field].valid) this.updateError(field);
   }
 
+  /** Logs the user in with email and password and opens the summary. */
+  protected async logIn(): Promise<void> {
+    if (this.form.invalid) return this.showAllErrors();
+    const { email, password } = this.form.getRawValue();
+    const isLoggedIn = await this.authService.logIn(email.trim().toLowerCase(), password);
+    if (isLoggedIn) await this.router.navigateByUrl('/summary');
+  }
+
+  /** Shows the errors of all empty fields. */
+  private showAllErrors(): void {
+    this.updateError('email');
+    this.updateError('password');
+  }
+
   protected async logInAsGuest(): Promise<void> {
     const isLoggedIn = await this.authService.logInAsGuest();
     if (isLoggedIn) await this.router.navigateByUrl('/summary');
