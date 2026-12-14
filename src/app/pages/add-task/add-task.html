@@ -2,3 +2,13 @@
   <h1 class="add-task-title">Add Task</h1>
   <app-task-form [status]="status()" (saved)="openBoard()" />
 </section>
+
+@if (isLeaveConfirmOpen()) {
+  <app-confirm-dialog
+    heading="Discard changes?"
+    message="Your changes have not been saved and will be lost."
+    confirmLabel="Discard"
+    (confirmed)="answerLeave(true)"
+    (cancelled)="answerLeave(false)"
+  />
+}

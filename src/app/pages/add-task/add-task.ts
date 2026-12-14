@@ -1,20 +1,26 @@
-import { Component, computed, inject } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { CanLeave } from '../../core/guards/unsaved-changes';
+import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-dialog';
 import { TaskForm } from '../../shared/components/task-form/task-form';
 import { TASK_STATUSES } from '../../shared/models/task.data';
 import { TaskStatus } from '../../shared/models/task.model';
 
 @Component({
-  imports: [TaskForm],
+  imports: [ConfirmDialog, TaskForm],
   selector: 'app-add-task',
   styleUrl: './add-task.scss',
   templateUrl: './add-task.html',
 })
-export class AddTask {
+export class AddTask implements CanLeave {
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly queryParams = toSignal(this.route.queryParamMap);
+  private readonly taskForm = viewChild.required(TaskForm);
+  private resolveLeave?: (canLeave: boolean) => void;
+
+  protected readonly isLeaveConfirmOpen = signal(false);
 
   /** The status from the query parameter, or `todo` if it is missing or invalid. */
   protected readonly status = computed(() => {
@@ -28,5 +34,16 @@ export class AddTask {
    */
   protected openBoard(): void {
     this.router.navigate(['/board']);
+  }
+
+  canLeave(): boolean | Promise<boolean> {
+    if (!this.taskForm().hasUnsavedChanges()) return true;
+    this.isLeaveConfirmOpen.set(true);
+    return new Promise((resolve) => (this.resolveLeave = resolve));
+  }
+
+  protected answerLeave(canLeave: boolean): void {
+    this.isLeaveConfirmOpen.set(false);
+    this.resolveLeave?.(canLeave);
   }
 }
