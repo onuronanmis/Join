@@ -1,5 +1,7 @@
-import { Component, input } from '@angular/core';
+import { Component, computed, input } from '@angular/core';
+import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { startWith, switchMap } from 'rxjs';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -15,4 +17,13 @@ export class PasswordInput {
   readonly autocomplete = input('current-password');
   readonly hasError = input(false);
   readonly describedBy = input<string>();
+
+  private readonly value = toSignal(
+    toObservable(this.control).pipe(
+      switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
+    ),
+    { initialValue: '' },
+  );
+
+  protected readonly hasText = computed(() => this.value().length > 0);
 }
