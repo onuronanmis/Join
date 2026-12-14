@@ -210,7 +210,12 @@
 }
 
 .subtasks {
-  padding-inline: 0.25rem;
+  max-height: 7.5rem;
+  padding: 0.25rem;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) transparent;
 
   display: flex;
   flex-direction: column;
