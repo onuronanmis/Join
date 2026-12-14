@@ -3,6 +3,27 @@
   <section class="login-card" aria-labelledby="login-title">
     <h1 class="login-title" id="login-title">Log in</h1>
     <span class="title-line"></span>
+    <form class="login-form" [formGroup]="form" novalidate>
+      <label class="visually-hidden" for="login-email">Email</label>
+      <div class="email-wrapper">
+        <input
+          class="email-field"
+          id="login-email"
+          type="email"
+          name="email"
+          formControlName="email"
+          autocomplete="email"
+          placeholder="Email"
+          aria-required="true"
+        />
+        <span class="mail-icon"></span>
+      </div>
+      <app-password-input
+        [control]="form.controls.password"
+        inputId="login-password"
+        autocomplete="current-password"
+      />
+    </form>
     <button
       appButton
       variant="secondary"

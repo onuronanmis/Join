@@ -48,3 +48,54 @@
   border-radius: var(--element-radius-xs);
   background-color: var(--color-accent);
 }
+
+/* Form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  width: 100%;
+}
+
+.email-wrapper {
+  position: relative;
+}
+
+.email-field {
+  display: block;
+  width: 100%;
+  height: 3rem;
+  padding: 0.75rem 3.5rem 0.75rem 1.3125rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--element-radius-m);
+  font-size: var(--font-size-l);
+  color: var(--color-text);
+  background-color: var(--color-surface);
+
+  &::placeholder {
+    color: var(--color-text-faint);
+  }
+
+  &:focus {
+    outline: none;
+    border-color: var(--color-interactive);
+  }
+
+  &:-webkit-autofill {
+    box-shadow: inset 0 0 0 4rem var(--color-surface);
+    -webkit-text-fill-color: var(--color-text);
+    filter: none;
+  }
+}
+
+.mail-icon {
+  position: absolute;
+  top: 50%;
+  right: 1.3125rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  translate: 0 -50%;
+  background-color: var(--color-text-muted);
+  mask: url('/assets/icons/login_mail.svg') center / contain no-repeat;
+  pointer-events: none;
+}
