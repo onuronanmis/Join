@@ -3,6 +3,7 @@
 .priority-group {
   display: flex;
   gap: 1rem;
+  container-type: inline-size;
 }
 
 .priority-button {
@@ -79,5 +80,18 @@
   .priority-button-active,
   .priority-label::after {
     font-size: var(--font-size-m-fluid);
+  }
+}
+
+@container (width < 25rem) {
+  .priority-button {
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-inline: 0.25rem;
+  }
+
+  .priority-icon {
+    width: 1rem;
+    height: 1rem;
   }
 }

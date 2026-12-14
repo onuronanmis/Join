@@ -9,7 +9,13 @@
       (click)="selectPriority(priority.value)"
     >
       <span class="priority-label" [attr.data-label]="priority.label">{{ priority.label }}</span>
-      <img [src]="getIconPath(priority.value)" alt="" width="20" height="20" />
+      <img
+        class="priority-icon"
+        [src]="getIconPath(priority.value)"
+        alt=""
+        width="20"
+        height="20"
+      />
     </button>
   }
 </div>
