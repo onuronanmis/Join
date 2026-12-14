@@ -106,9 +106,42 @@ export class AuthService {
       options: { data: { name } },
     });
     if (error || !data.user) return { error };
-    const contactError = await this.insertOwnContact(data.user.id, name, email);
+    const contactError = await this.saveOwnContact(data.user.id, name, email);
     await this.auth.signOut();
     return { error: contactError };
+  }
+
+  private async saveOwnContact(
+    userId: string,
+    name: string,
+    email: string,
+  ): Promise<PostgrestError | null> {
+    const { data, error } = await this.findUnlinkedContact(email);
+    if (error) return error;
+    if (!data) return this.insertOwnContact(userId, name, email);
+    return this.linkContact(data.id, userId, name);
+  }
+
+  private findUnlinkedContact(email: string) {
+    return this.supabase
+      .from('contacts')
+      .select('id')
+      .eq('email', email)
+      .is('user_id', null)
+      .limit(1)
+      .maybeSingle<{ id: number }>();
+  }
+
+  private async linkContact(
+    id: number,
+    userId: string,
+    name: string,
+  ): Promise<PostgrestError | null> {
+    const { error } = await this.supabase
+      .from('contacts')
+      .update({ name, user_id: userId })
+      .eq('id', id);
+    return error;
   }
 
   private async insertOwnContact(
