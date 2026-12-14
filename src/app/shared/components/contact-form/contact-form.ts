@@ -1,4 +1,13 @@
-import { Component, effect, inject, input, output, signal, untracked } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  untracked,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ContactService } from '../../../core/services/contact.service';
 import { Contact } from '../../models/contact.model';
@@ -47,9 +56,12 @@ export class ContactForm {
     phone: ['', [requiredTrimmed, contactPhoneValidator]],
   });
 
-  /** Fills or clears the form whenever the `contact` input changes. */
+  private readonly contactId = computed(() => this.contact()?.id);
+
+  /** Fills or clears the form only when another contact is opened. */
   private readonly resetFormWhenContactChanges = effect(() => {
-    const contact = this.contact();
+    this.contactId();
+    const contact = untracked(this.contact);
 
     this.form.reset({
       name: contact?.name ?? '',
