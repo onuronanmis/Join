@@ -18,8 +18,9 @@ import { Button } from '../button/button';
   templateUrl: './confirm-dialog.html',
 })
 export class ConfirmDialog {
-  readonly itemName = input.required<string>();
-  readonly consequence = input.required<string>();
+  readonly heading = input.required<string>();
+  readonly message = input.required<string>();
+  readonly confirmLabel = input('Delete');
   readonly confirmed = output<void>();
   readonly cancelled = output<void>();
 

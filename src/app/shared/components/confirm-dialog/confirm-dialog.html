@@ -10,9 +10,9 @@
   (click)="closeOnBackdropClick($event)"
 >
   <div class="content">
-    <h2 id="confirm-title" class="title">Delete {{ itemName() }}?</h2>
+    <h2 id="confirm-title" class="title">{{ heading() }}</h2>
 
-    <p id="confirm-text">{{ consequence() }} This cannot be undone.</p>
+    <p id="confirm-text">{{ message() }}</p>
 
     <div class="actions">
       <button appButton variant="secondary" type="button" autofocus (click)="cancelled.emit()">
@@ -21,7 +21,7 @@
       </button>
 
       <button appButton type="button" (click)="confirmed.emit()">
-        Delete
+        {{ confirmLabel() }}
         <span class="button-icon delete-icon"></span>
       </button>
     </div>

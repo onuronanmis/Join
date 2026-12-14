@@ -99,8 +99,8 @@
 
 @if (isDeleteConfirmOpen()) {
   <app-confirm-dialog
-    [itemName]="contact()?.name ?? ''"
-    consequence="The contact will also be removed from all tasks."
+    heading="Delete {{ contact()?.name }}?"
+    message="The contact will also be removed from all tasks. This cannot be undone."
     (confirmed)="delete()"
     (cancelled)="isDeleteConfirmOpen.set(false)"
   />

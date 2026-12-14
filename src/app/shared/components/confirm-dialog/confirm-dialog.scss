@@ -1,5 +1,9 @@
 @use 'mixins' as *;
 
+:host {
+  display: contents;
+}
+
 .dialog {
   width: min(30rem, calc(100% - 2rem));
   max-width: none;
