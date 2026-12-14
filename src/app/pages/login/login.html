@@ -1,12 +1,16 @@
-<div class="content">
-  <h1>Log in</h1>
-  <button
-    appButton
-    variant="secondary"
-    type="button"
-    [disabled]="authService.isSaving()"
-    (click)="logInAsGuest()"
-  >
-    Guest Log in
-  </button>
-</div>
+<main class="login-page">
+  <img class="login-logo" src="/assets/icons/login_logo.svg" alt="Join logo" />
+  <section class="login-card" aria-labelledby="login-title">
+    <h1 class="login-title" id="login-title">Log in</h1>
+    <span class="title-line"></span>
+    <button
+      appButton
+      variant="secondary"
+      type="button"
+      [disabled]="authService.isSaving()"
+      (click)="logInAsGuest()"
+    >
+      Guest Log in
+    </button>
+  </section>
+</main>

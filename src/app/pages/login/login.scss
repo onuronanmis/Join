@@ -1,0 +1,50 @@
+@use 'mixins' as *;
+
+/* Page */
+.login-page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 2rem 1rem;
+  background-color: var(--color-page);
+}
+
+/* Logo */
+.login-logo {
+  position: absolute;
+  top: 5rem;
+  left: 4.8125rem;
+  width: 6.25rem;
+  height: auto;
+}
+
+/* Card */
+.login-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 40.75rem;
+  padding: 3rem 4rem;
+  border-radius: var(--element-radius-overlay);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.login-title {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.title-line {
+  width: 9.375rem;
+  height: 0.1875rem;
+  margin-top: -1rem;
+  border-radius: var(--element-radius-xs);
+  background-color: var(--color-accent);
+}
