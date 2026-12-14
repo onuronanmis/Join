@@ -1,5 +1,6 @@
 import { Routes } from '@angular/router';
 import { authGuard, loggedOutGuard } from './core/guards/auth';
+import { unsavedChangesGuard } from './core/guards/unsaved-changes';
 import { MainLayout } from './layout/main-layout/main-layout';
 
 export const routes: Routes = [
@@ -29,6 +30,7 @@ export const routes: Routes = [
       {
         path: 'add-task',
         canActivate: [authGuard],
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () => import('./pages/add-task/add-task').then((m) => m.AddTask),
         title: 'Join | Add Task',
       },
