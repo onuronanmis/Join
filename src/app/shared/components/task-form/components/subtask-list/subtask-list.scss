@@ -130,6 +130,12 @@
 }
 
 .list {
+  max-height: 7.5rem;
+  overflow-y: auto;
+
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-scrollbar) transparent;
+
   display: flex;
   flex-direction: column;
   gap: 0.25rem;
