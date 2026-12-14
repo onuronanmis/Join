@@ -22,15 +22,17 @@ import { Avatar } from '../avatar/avatar';
 import { Button } from '../button/button';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { FormError } from '../form-error/form-error';
+import { UnsavedChanges } from '../overlay/unsaved-changes';
 import { ERROR_MESSAGES, NO_ERRORS } from './contact-form.data';
 
 @Component({
   imports: [ReactiveFormsModule, Avatar, Button, ConfirmDialog, FormError],
+  providers: [{ provide: UnsavedChanges, useExisting: ContactForm }],
   selector: 'app-contact-form',
   styleUrl: './contact-form.scss',
   templateUrl: './contact-form.html',
 })
-export class ContactForm {
+export class ContactForm implements UnsavedChanges {
   private readonly contactService = inject(ContactService);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
@@ -57,6 +59,7 @@ export class ContactForm {
   });
 
   private readonly contactId = computed(() => this.contact()?.id);
+  private startValues = this.readValues();
 
   /** Fills or clears the form only when another contact is opened. */
   private readonly resetFormWhenContactChanges = effect(() => {
@@ -69,6 +72,7 @@ export class ContactForm {
       phone: contact?.phone ?? '',
     });
 
+    this.startValues = this.readValues();
     this.errors.set(NO_ERRORS);
   });
 
@@ -89,6 +93,14 @@ export class ContactForm {
    */
   protected clearError(field: 'name' | 'email' | 'phone'): void {
     if (this.form.controls[field].valid) this.updateError(field);
+  }
+
+  hasUnsavedChanges(): boolean {
+    return this.readValues() !== this.startValues;
+  }
+
+  private readValues(): string {
+    return JSON.stringify(this.form.getRawValue());
   }
 
   /** Saves the form if it is valid and emits the saved contact. */

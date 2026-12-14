@@ -8,6 +8,7 @@ import {
   output,
   signal,
   untracked,
+  viewChild,
 } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
@@ -32,6 +33,7 @@ import {
 } from '../../validators/task.validators';
 import { Button } from '../button/button';
 import { FormError } from '../form-error/form-error';
+import { UnsavedChanges } from '../overlay/unsaved-changes';
 import { AssignedToSelect } from './components/assigned-to-select/assigned-to-select';
 import { CategorySelect } from './components/category-select/category-select';
 import { PrioritySelect } from './components/priority-select/priority-select';
@@ -54,11 +56,12 @@ import {
     PrioritySelect,
     SubtaskList,
   ],
+  providers: [{ provide: UnsavedChanges, useExisting: TaskForm }],
   selector: 'app-task-form',
   styleUrl: './task-form.scss',
   templateUrl: './task-form.html',
 })
-export class TaskForm {
+export class TaskForm implements UnsavedChanges {
   readonly task = input<Task>();
   readonly status = input<TaskStatus>('todo');
   readonly isOverlay = input(false);
@@ -95,6 +98,8 @@ export class TaskForm {
   }));
 
   private readonly taskId = computed(() => this.task()?.id);
+  private readonly subtaskList = viewChild(SubtaskList);
+  private startValues = this.readValues();
 
   /** Fills the form only when another task is opened, so live updates never overwrite typing. */
   constructor() {
@@ -172,7 +177,16 @@ export class TaskForm {
    */
   protected clearForm(): void {
     this.form.reset();
+    this.startValues = this.readValues();
     this.errors.set(NO_TASK_ERRORS);
+  }
+
+  hasUnsavedChanges(): boolean {
+    return this.readValues() !== this.startValues || !!this.subtaskList()?.hasPendingInput();
+  }
+
+  private readValues(): string {
+    return JSON.stringify(this.form.getRawValue());
   }
 
   /**
@@ -235,6 +249,7 @@ export class TaskForm {
       this.allowDate(dueDate),
     ]);
     this.form.controls.dueDate.updateValueAndValidity();
+    this.startValues = this.readValues();
   }
 
   /**

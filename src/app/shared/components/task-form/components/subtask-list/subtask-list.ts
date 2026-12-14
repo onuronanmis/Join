@@ -95,6 +95,13 @@ export class SubtaskList {
     this.editingIndex.set(null);
   }
 
+  hasPendingInput(): boolean {
+    const index = this.editingIndex();
+    const isEditChanged =
+      index !== null && this.editDraft().trim() !== this.control().value[index].title;
+    return !!this.draft().trim() || isEditChanged;
+  }
+
   /**
    * Deletes a subtask and closes the edit field.
    * @param index The position of the subtask in the list.

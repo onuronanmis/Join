@@ -5,12 +5,15 @@ import {
   DestroyRef,
   ElementRef,
   afterNextRender,
+  contentChild,
   inject,
   input,
   output,
   signal,
   viewChild,
 } from '@angular/core';
+import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
+import { UnsavedChanges } from './unsaved-changes';
 
 export type OverlayVariant = 'contact' | 'plain';
 
@@ -23,7 +26,7 @@ export type OverlayVariant = 'contact' | 'plain';
     '(document:keydown.escape)': 'requestClose()',
     '(animationend)': 'finishClosing($event)',
   },
-  imports: [CdkTrapFocus],
+  imports: [CdkTrapFocus, ConfirmDialog],
   selector: 'app-overlay',
   styleUrl: './overlay.scss',
   templateUrl: './overlay.html',
@@ -35,10 +38,12 @@ export class Overlay {
   readonly closed = output<void>();
 
   private readonly dialog = viewChild.required<ElementRef<HTMLElement>>('dialog');
+  private readonly form = contentChild(UnsavedChanges, { descendants: true });
   private readonly previousFocus = inject(DOCUMENT).activeElement;
   private wasPressedOnBackdrop = false;
 
   protected readonly isClosing = signal(false);
+  protected readonly isDiscardConfirmOpen = signal(false);
 
   /** Moves the focus into the dialog after it is rendered and back to the opener when closed. */
   constructor() {
@@ -70,9 +75,22 @@ export class Overlay {
     }
   }
 
-  /** Starts the slide-out of the plain variant. Other variants close at once. */
   protected requestClose(): void {
     if (this.isClosing()) return;
+    if (this.form()?.hasUnsavedChanges()) {
+      this.isDiscardConfirmOpen.set(true);
+      return;
+    }
+    this.close();
+  }
+
+  protected discardChanges(): void {
+    this.isDiscardConfirmOpen.set(false);
+    this.close();
+  }
+
+  /** Starts the slide-out of the plain variant. Other variants close at once. */
+  private close(): void {
     if (this.variant() !== 'plain') {
       this.closed.emit();
       return;
