@@ -1,3 +1,45 @@
 <div class="content">
   <app-page-title heading="Join 360" subheading="Key Metrics at a Glance" />
+
+  <div class="tiles">
+    @for (tile of statusTiles(); track tile.label) {
+      <a class="tile tile-status" routerLink="/board">
+        <span class="icon-circle">
+          <img [src]="tile.icon" alt="" />
+        </span>
+        <span class="metric">
+          <span class="count">{{ tile.count }}</span>
+          <span class="label">{{ tile.label }}</span>
+        </span>
+      </a>
+    }
+
+    <a class="tile tile-urgent" routerLink="/board">
+      <span class="metric-group">
+        <span class="icon-circle is-urgent">
+          <img src="/assets/icons/summary_urgent.svg" alt="" />
+        </span>
+        <span class="metric">
+          <span class="count">{{ urgentCount() }}</span>
+          <span class="label">Urgent</span>
+        </span>
+      </span>
+
+      <span class="deadline">
+        @if (upcomingDeadline(); as deadline) {
+          <span class="deadline-date">{{ deadline }}</span>
+          <span class="deadline-label">Upcoming Deadline</span>
+        } @else {
+          <span class="deadline-label">No upcoming deadline</span>
+        }
+      </span>
+    </a>
+
+    @for (tile of smallTiles(); track tile.label) {
+      <a class="tile tile-small" routerLink="/board">
+        <span class="count">{{ tile.count }}</span>
+        <span class="label">{{ tile.label }}</span>
+      </a>
+    }
+  </div>
 </div>
