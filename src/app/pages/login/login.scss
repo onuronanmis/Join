@@ -20,6 +20,10 @@
   height: auto;
 }
 
+.login-logo-white {
+  display: none;
+}
+
 /* Card */
 .login-card {
   display: flex;
@@ -219,6 +223,13 @@
   }
 }
 
+@keyframes intro-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* Responsive */
 @include below-desktop {
   .login-logo {
@@ -282,5 +293,27 @@
 
   .legal-list {
     gap: 1rem;
+  }
+
+  :host(.intro-active) {
+    .login-page::before {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background-color: var(--color-brand);
+      content: '';
+      animation: intro-fade-out 0.3s ease-out 0.6s both;
+    }
+
+    .login-logo {
+      z-index: 2;
+    }
+
+    .login-logo-white {
+      display: block;
+      animation:
+        logo-move-to-corner 0.5s ease-in-out 0.3s both,
+        intro-fade-out 0.3s ease-out 0.6s both;
+    }
   }
 }
