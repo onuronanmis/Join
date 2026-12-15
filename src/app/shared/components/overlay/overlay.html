@@ -44,7 +44,7 @@
     heading="Discard changes?"
     message="Your changes have not been saved and will be lost."
     confirmLabel="Discard"
-    (confirmed)="discardChanges()"
-    (cancelled)="isDiscardConfirmOpen.set(false)"
+    (confirmed)="answerLeave(true)"
+    (cancelled)="answerLeave(false)"
   />
 }
