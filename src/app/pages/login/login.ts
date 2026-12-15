@@ -1,6 +1,6 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
 import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
@@ -13,7 +13,7 @@ const REQUIRED_MESSAGE = 'This field is required.';
 const CREDENTIALS_MESSAGE = 'Check your email and password. Please try again.';
 
 @Component({
-  imports: [Button, FormError, PasswordInput, ReactiveFormsModule],
+  imports: [Button, FormError, PasswordInput, ReactiveFormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
