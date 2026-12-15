@@ -1,0 +1,107 @@
+@use 'mixins' as *;
+
+/* Page */
+.sign-up-page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: 9rem 1rem 6rem;
+  background-color: var(--color-page);
+}
+
+/* Logo */
+.sign-up-logo {
+  position: absolute;
+  top: 5rem;
+  left: 4.8125rem;
+  width: 6.25rem;
+  height: auto;
+}
+
+/* Card */
+.sign-up-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  max-width: 40.75rem;
+  padding: 3rem 4rem;
+  border-radius: var(--element-radius-overlay);
+  background-color: var(--color-surface);
+  box-shadow: var(--shadow-card);
+}
+
+.back-link {
+  position: absolute;
+  top: 3.5rem;
+  left: 3rem;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  transition: background-color var(--transition);
+
+  @include hover {
+    background-color: var(--color-surface-hover);
+  }
+
+  @include focus-ring;
+}
+
+.back-icon {
+  width: 2rem;
+  height: 2rem;
+  background-color: var(--color-interactive);
+  mask: url('/assets/icons/shared_arrow_back.svg') center / contain no-repeat;
+}
+
+.sign-up-title {
+  margin: 0;
+  font-size: var(--font-size-title);
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.title-line {
+  width: 9.375rem;
+  height: 0.1875rem;
+  margin-top: -1rem;
+  border-radius: var(--element-radius-xs);
+  background-color: var(--color-accent);
+}
+
+/* Footer */
+.sign-up-footer {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.legal-list {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-link {
+  padding: 0.5rem;
+  border-radius: var(--element-radius-s);
+  font-size: var(--font-size-m);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+
+  @include hover {
+    color: var(--color-accent);
+  }
+
+  @include focus-ring;
+}
