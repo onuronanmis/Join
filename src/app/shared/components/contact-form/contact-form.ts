@@ -1,4 +1,13 @@
-import { Component, effect, inject, input, output, signal, untracked } from '@angular/core';
+import {
+  Component,
+  computed,
+  effect,
+  inject,
+  input,
+  output,
+  signal,
+  untracked,
+} from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { ContactService } from '../../../core/services/contact.service';
 import { Contact } from '../../models/contact.model';
@@ -13,15 +22,17 @@ import { Avatar } from '../avatar/avatar';
 import { Button } from '../button/button';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { FormError } from '../form-error/form-error';
+import { UnsavedChanges } from '../overlay/unsaved-changes';
 import { ERROR_MESSAGES, NO_ERRORS } from './contact-form.data';
 
 @Component({
   imports: [ReactiveFormsModule, Avatar, Button, ConfirmDialog, FormError],
+  providers: [{ provide: UnsavedChanges, useExisting: ContactForm }],
   selector: 'app-contact-form',
   styleUrl: './contact-form.scss',
   templateUrl: './contact-form.html',
 })
-export class ContactForm {
+export class ContactForm implements UnsavedChanges {
   private readonly contactService = inject(ContactService);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
@@ -47,9 +58,13 @@ export class ContactForm {
     phone: ['', [requiredTrimmed, contactPhoneValidator]],
   });
 
-  /** Fills or clears the form whenever the `contact` input changes. */
+  private readonly contactId = computed(() => this.contact()?.id);
+  private startValues = this.readValues();
+
+  /** Fills or clears the form only when another contact is opened. */
   private readonly resetFormWhenContactChanges = effect(() => {
-    const contact = this.contact();
+    this.contactId();
+    const contact = untracked(this.contact);
 
     this.form.reset({
       name: contact?.name ?? '',
@@ -57,6 +72,7 @@ export class ContactForm {
       phone: contact?.phone ?? '',
     });
 
+    this.startValues = this.readValues();
     this.errors.set(NO_ERRORS);
   });
 
@@ -77,6 +93,14 @@ export class ContactForm {
    */
   protected clearError(field: 'name' | 'email' | 'phone'): void {
     if (this.form.controls[field].valid) this.updateError(field);
+  }
+
+  hasUnsavedChanges(): boolean {
+    return this.readValues() !== this.startValues;
+  }
+
+  private readValues(): string {
+    return JSON.stringify(this.form.getRawValue());
   }
 
   /** Saves the form if it is valid and emits the saved contact. */

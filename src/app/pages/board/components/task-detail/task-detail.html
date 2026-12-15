@@ -21,8 +21,11 @@
 
       <dl class="details">
         <dt class="detail-label">Due date:</dt>
-        <dd>
+        <dd [class.is-overdue]="isOverdue()">
           <time [attr.datetime]="task().dueDate">{{ formattedDueDate() }}</time>
+          @if (isOverdue()) {
+            (overdue)
+          }
         </dd>
 
         <dt class="detail-label">Priority:</dt>
@@ -150,8 +153,8 @@
 
 @if (isDeleteConfirmOpen()) {
   <app-confirm-dialog
-    [itemName]="task().title"
-    consequence="The task and its subtasks will be removed for everyone."
+    heading="Delete {{ task().title }}?"
+    message="The task and its subtasks will be removed for everyone. This cannot be undone."
     (confirmed)="deleteTask()"
     (cancelled)="isDeleteConfirmOpen.set(false)"
   />
