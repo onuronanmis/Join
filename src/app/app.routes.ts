@@ -37,12 +37,14 @@ export const routes: Routes = [
       {
         path: 'board',
         canActivate: [authGuard],
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () => import('./pages/board/board').then((m) => m.Board),
         title: 'Join | Board',
       },
       {
         path: 'contacts',
         canActivate: [authGuard],
+        canDeactivate: [unsavedChangesGuard],
         loadComponent: () => import('./pages/contacts/contacts').then((m) => m.Contacts),
         title: 'Join | Contacts',
       },

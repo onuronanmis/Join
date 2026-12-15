@@ -9,6 +9,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { CanLeave } from '../../../../core/guards/unsaved-changes';
 import { ContactService } from '../../../../core/services/contact.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
@@ -29,7 +30,7 @@ import { isOverdue } from '../../overdue';
   styleUrl: './task-detail.scss',
   templateUrl: './task-detail.html',
 })
-export class TaskDetail {
+export class TaskDetail implements CanLeave {
   readonly task = input.required<Task>();
   readonly closed = output<void>();
 
@@ -42,6 +43,7 @@ export class TaskDetail {
   protected readonly isDeleteConfirmOpen = signal(false);
   private readonly contactsSelect = viewChild<ElementRef<HTMLElement>>('contactsSelect');
   private readonly contactsList = viewChild<ElementRef<HTMLElement>>('contactsList');
+  private readonly overlay = viewChild.required(Overlay);
 
   /** The display name of the task category. */
   protected readonly categoryLabel = computed(
@@ -90,6 +92,10 @@ export class TaskDetail {
   /** Scrolls the opened contact list into view. */
   constructor() {
     effect(() => this.contactsList()?.nativeElement.scrollIntoView({ block: 'nearest' }));
+  }
+
+  canLeave(): boolean | Promise<boolean> {
+    return this.overlay().canLeave();
   }
 
   /** Opens or closes the list of assigned contacts. */

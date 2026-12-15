@@ -12,6 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { CanLeave } from '../../../core/guards/unsaved-changes';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { UnsavedChanges } from './unsaved-changes';
 
@@ -31,7 +32,7 @@ export type OverlayVariant = 'contact' | 'plain';
   styleUrl: './overlay.scss',
   templateUrl: './overlay.html',
 })
-export class Overlay {
+export class Overlay implements CanLeave {
   readonly title = input.required<string>();
   readonly subtitle = input<string>();
   readonly variant = input<OverlayVariant>('contact');
@@ -41,6 +42,7 @@ export class Overlay {
   private readonly form = contentChild(UnsavedChanges, { descendants: true });
   private readonly previousFocus = inject(DOCUMENT).activeElement;
   private wasPressedOnBackdrop = false;
+  private resolveLeave?: (canLeave: boolean) => void;
 
   protected readonly isClosing = signal(false);
   protected readonly isDiscardConfirmOpen = signal(false);
@@ -71,22 +73,24 @@ export class Overlay {
    */
   protected closeOnBackdropClick(event: MouseEvent): void {
     if (this.wasPressedOnBackdrop && event.target === event.currentTarget) {
-      this.requestClose();
+      void this.requestClose();
     }
   }
 
-  protected requestClose(): void {
+  protected async requestClose(): Promise<void> {
     if (this.isClosing()) return;
-    if (this.form()?.hasUnsavedChanges()) {
-      this.isDiscardConfirmOpen.set(true);
-      return;
-    }
-    this.close();
+    if (await this.canLeave()) this.close();
   }
 
-  protected discardChanges(): void {
+  canLeave(): boolean | Promise<boolean> {
+    if (this.isClosing() || !this.form()?.hasUnsavedChanges()) return true;
+    this.isDiscardConfirmOpen.set(true);
+    return new Promise((resolve) => (this.resolveLeave = resolve));
+  }
+
+  protected answerLeave(canLeave: boolean): void {
     this.isDiscardConfirmOpen.set(false);
-    this.close();
+    this.resolveLeave?.(canLeave);
   }
 
   /** Starts the slide-out of the plain variant. Other variants close at once. */

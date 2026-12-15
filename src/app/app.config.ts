@@ -4,14 +4,18 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter, withHashLocation } from '@angular/router';
+import { provideRouter, withHashLocation, withRouterConfig } from '@angular/router';
 import { routes } from './app.routes';
 import { ThemeService } from './core/services/theme';
 
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes, withHashLocation()),
+    provideRouter(
+      routes,
+      withHashLocation(),
+      withRouterConfig({ canceledNavigationResolution: 'computed' }),
+    ),
     provideAppInitializer(() => {
       inject(ThemeService);
     }),

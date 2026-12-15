@@ -1,8 +1,9 @@
 import { CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { CanLeave } from '../../core/guards/unsaved-changes';
 import { TaskService } from '../../core/services/task.service';
 import { Button } from '../../shared/components/button/button';
 import { Overlay } from '../../shared/components/overlay/overlay';
@@ -19,12 +20,14 @@ const BELOW_DESKTOP = '(width < 1024px)';
   styleUrl: './board.scss',
   templateUrl: './board.html',
 })
-export class Board {
+export class Board implements CanLeave {
   private readonly router = inject(Router);
   private readonly taskService = inject(TaskService);
   private readonly tasks = this.taskService.tasks;
   private readonly loadState = this.taskService.loadState;
   private readonly belowDesktop = toSignal(inject(BreakpointObserver).observe(BELOW_DESKTOP));
+  private readonly addTaskOverlay = viewChild(Overlay);
+  private readonly taskDetail = viewChild(TaskDetail);
 
   /** Whether the viewport is narrower than the desktop breakpoint. */
   protected readonly isBelowDesktop = computed(() => this.belowDesktop()?.matches ?? false);
@@ -65,6 +68,10 @@ export class Board {
       tasks: this.filteredTasks().filter((task) => task.status === status.value),
     })),
   );
+
+  canLeave(): boolean | Promise<boolean> {
+    return (this.taskDetail() ?? this.addTaskOverlay())?.canLeave() ?? true;
+  }
 
   /**
    * Opens the add task overlay, or the add task page on smaller screens.
