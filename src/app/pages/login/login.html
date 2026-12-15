@@ -1,9 +1,13 @@
 <main class="login-page">
   <img class="login-logo" src="/assets/icons/login_logo.svg" alt="Join logo" />
+  <aside class="sign-up-hint">
+    <p class="sign-up-text">Not a Join user?</p>
+    <a class="sign-up-link" routerLink="/sign-up">Sign up</a>
+  </aside>
   <section class="login-card" aria-labelledby="login-title">
     <h1 class="login-title" id="login-title">Log in</h1>
     <span class="title-line"></span>
-    <form class="login-form" [formGroup]="form" novalidate>
+    <form class="login-form" [formGroup]="form" novalidate (ngSubmit)="logIn()">
       <div class="form-field">
         <label class="visually-hidden" for="login-email">Email</label>
         <div class="email-wrapper">
@@ -16,8 +20,8 @@
             autocomplete="email"
             placeholder="Email"
             aria-required="true"
-            [attr.aria-invalid]="!!errors().email"
-            aria-describedby="login-email-error"
+            [attr.aria-invalid]="!!errors().email || hasWrongCredentials()"
+            aria-describedby="login-email-error login-password-error"
             (input)="clearError('email')"
             (blur)="updateError('email')"
           />
@@ -30,22 +34,33 @@
           [control]="form.controls.password"
           inputId="login-password"
           autocomplete="current-password"
-          [hasError]="!!errors().password"
+          [hasError]="!!errors().password || hasWrongCredentials()"
           describedBy="login-password-error"
           (input)="clearError('password')"
           (focusout)="updateError('password')"
         />
-        <app-form-error id="login-password-error" [message]="errors().password" />
+        <app-form-error id="login-password-error" [message]="passwordMessage()" />
+      </div>
+      <div class="login-actions">
+        <button appButton type="submit" [disabled]="authService.isSaving()">Log in</button>
+        <button
+          appButton
+          variant="secondary"
+          type="button"
+          [disabled]="authService.isSaving()"
+          (click)="logInAsGuest()"
+        >
+          Guest Log in
+        </button>
       </div>
     </form>
-    <button
-      appButton
-      variant="secondary"
-      type="button"
-      [disabled]="authService.isSaving()"
-      (click)="logInAsGuest()"
-    >
-      Guest Log in
-    </button>
   </section>
+  <footer class="login-footer">
+    <nav class="legal-nav" aria-label="Legal">
+      <ul class="legal-list">
+        <li><a class="legal-link" routerLink="/privacy-policy">Privacy Policy</a></li>
+        <li><a class="legal-link" routerLink="/legal-notice">Legal notice</a></li>
+      </ul>
+    </nav>
+  </footer>
 </main>

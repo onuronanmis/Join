@@ -109,3 +109,83 @@
   mask: url('/assets/icons/login_mail.svg') center / contain no-repeat;
   pointer-events: none;
 }
+
+/* Actions */
+.login-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2rem;
+  margin-top: 1rem;
+}
+
+/* Sign up hint */
+.sign-up-hint {
+  position: absolute;
+  top: 4.1875rem;
+  right: 4.8125rem;
+  display: flex;
+  align-items: center;
+  gap: 2.1875rem;
+}
+
+.sign-up-text {
+  margin: 0;
+  font-size: var(--font-size-l);
+  color: var(--color-text);
+}
+
+.sign-up-link {
+  padding: 0.9375rem 1rem;
+  border-radius: var(--element-radius-m);
+  font-size: var(--font-size-m);
+  font-weight: 700;
+  color: var(--color-text-inverse);
+  text-decoration: none;
+  background-color: var(--color-brand);
+  transition:
+    background-color var(--transition),
+    box-shadow var(--transition);
+
+  @include hover {
+    background-color: var(--color-interactive-fill);
+    box-shadow: var(--shadow-button);
+  }
+
+  &:active {
+    background-color: var(--color-brand-active);
+  }
+
+  @include focus-ring;
+}
+
+/* Footer */
+.login-footer {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.legal-list {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-link {
+  padding: 0.5rem;
+  border-radius: var(--element-radius-s);
+  font-size: var(--font-size-m);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+
+  @include hover {
+    color: var(--color-accent);
+  }
+
+  @include focus-ring;
+}

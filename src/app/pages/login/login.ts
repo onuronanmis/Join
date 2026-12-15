@@ -1,6 +1,6 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
-import { Router } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
 import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
@@ -10,9 +10,10 @@ import { requiredTrimmed } from '../../shared/validators/contact.validators';
 type LoginField = 'email' | 'password';
 
 const REQUIRED_MESSAGE = 'This field is required.';
+const CREDENTIALS_MESSAGE = 'Check your email and password. Please try again.';
 
 @Component({
-  imports: [Button, FormError, PasswordInput, ReactiveFormsModule],
+  imports: [Button, FormError, PasswordInput, ReactiveFormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
@@ -23,6 +24,11 @@ export class Login {
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
   protected readonly errors = signal({ email: '', password: '' });
+  protected readonly hasWrongCredentials = signal(false);
+
+  protected readonly passwordMessage = computed(
+    () => this.errors().password || (this.hasWrongCredentials() ? CREDENTIALS_MESSAGE : ''),
+  );
 
   protected readonly form = this.formBuilder.group({
     email: ['', requiredTrimmed],
@@ -43,7 +49,26 @@ export class Login {
    * @param field The name of the form field.
    */
   protected clearError(field: LoginField): void {
+    this.hasWrongCredentials.set(false);
     if (this.form.controls[field].valid) this.updateError(field);
+  }
+
+  /** Logs the user in with email and password and opens the summary. */
+  protected async logIn(): Promise<void> {
+    if (this.form.invalid) return this.showAllErrors();
+    const { email, password } = this.form.getRawValue();
+    const isLoggedIn = await this.authService.logIn(email.trim().toLowerCase(), password);
+    if (isLoggedIn) {
+      await this.router.navigateByUrl('/summary');
+      return;
+    }
+    this.hasWrongCredentials.set(this.authService.errorCode() === 'invalid_credentials');
+  }
+
+  /** Shows the errors of all empty fields. */
+  private showAllErrors(): void {
+    this.updateError('email');
+    this.updateError('password');
   }
 
   protected async logInAsGuest(): Promise<void> {
