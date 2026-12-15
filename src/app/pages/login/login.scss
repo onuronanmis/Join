@@ -190,6 +190,35 @@
   @include focus-ring;
 }
 
+/* Start animation */
+:host(.intro-active) {
+  .login-logo {
+    z-index: 1;
+    animation: logo-move-to-corner 0.5s ease-in-out 0.3s both;
+  }
+
+  .login-card,
+  .sign-up-hint,
+  .login-footer {
+    animation: content-fade-in 0.3s ease-out 0.8s both;
+  }
+}
+
+@keyframes logo-move-to-corner {
+  from {
+    top: 50%;
+    left: 50%;
+    width: 17.125rem;
+    translate: -50% -50%;
+  }
+}
+
+@keyframes content-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Responsive */
 @include below-desktop {
   .login-logo {
