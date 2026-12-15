@@ -1,104 +1,172 @@
+<div align="center">
+
+<img src="public/favicon.svg" width="72" height="72" alt="">
+
 # Join
 
-Join is a Kanban project management tool. Teams create tasks, assign them to contacts and move them across a board from "To do" to "Done". All users, including guests, share one board, one task list and one contact book.
+**One Kanban board, shared live by the whole team.**
 
-Join is a group project in the web development course at the Developer Akademie. It is built in sprints, and the mentors review each sprint in this public repository.
+[Open the app](https://join-3327.developerakademie.net) · [Features](#features) · [Why it is built this way](#why-it-is-built-this-way) · [Run it yourself](#run-it-yourself)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/board_dark.webp">
+  <img src="docs/images/board_light.webp" width="100%" alt="The Join board with the columns To do, In progress, Await feedback and Done">
+</picture>
+
+<sub>This picture follows your GitHub theme. Join can follow your system in the same way. All screenshots show sample data.</sub>
+
+</div>
+
+Join is a group project from the web development course at the Developer Akademie: three people, three sprints, Angular and Supabase. You create tasks, assign them to contacts and move them from "To do" to "Done". Everyone works on the same data, guests included.
 
 ## Features
 
-| Page            | Route             | Description                                                                                    | Status  |
-| --------------- | ----------------- | ---------------------------------------------------------------------------------------------- | ------- |
-| Log in          | `/`               | Log in with email and password, or as a guest                                                  | planned |
-| Sign up         | `/sign-up`        | Create an account, only after accepting the privacy policy                                     | planned |
-| Summary         | `/summary`        | Key metrics: tasks per status, urgent tasks, next deadline, greeting by time of day            | planned |
-| Add Task        | `/add-task`       | Title, description, due date, priority, assigned contacts, category and subtasks               | planned |
-| Board           | `/board`          | Columns "To do", "In progress", "Await feedback" and "Done", search, drag and drop, task details | planned |
-| Contacts        | `/contacts`       | Alphabetical contact list; add, edit and delete contacts                                       | in progress |
-| Help            | `/help`           | Short guide to using Join                                                                      | in progress |
-| Legal Notice    | `/legal-notice`   | Legal notice                                                                                   | in progress |
-| Privacy Policy  | `/privacy-policy` | Privacy policy                                                                                 | in progress |
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/live_sync_dark.webp">
+  <img src="docs/images/live_sync_light.webp" width="100%" alt="Two browser windows side by side: you drag a card to Done, and it moves in your teammate's window too">
+</picture>
+</p>
 
-The layout includes a header, a sidebar on desktop and a bottom navigation on mobile. On phones in landscape mode, an overlay asks the user to rotate the device.
+- **Shared live:** When a teammate moves a card, you see it without reloading the page.
+- **Easy to move:** Drag a card into another column. On a phone or with the keyboard, a "Move to" menu does the same.
+- **All details in one place:** Due date, priority, category, subtasks and assigned contacts.
+- **Late tasks stand out:** Cards past their due date get an "Overdue" label.
+- **No lost text:** Join asks before you leave a form with unsaved changes.
+- **Light or dark:** Choose a theme in the user menu, or let Join follow your system.
 
-## Design
+You don't need an account to look around, "Guest Log in" is enough. Everyone shares the same board, so please don't enter anything private.
 
-The UI follows the Figma file "Join Version 1" provided by the Developer Akademie:
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/mobile_dark.webp">
+  <img src="docs/images/mobile_light.webp" width="100%" alt="Three phone views: moving a card with the Move to menu, the details of a task and the contact list">
+</picture>
+</p>
 
-- Desktop frames at 1440 × 1024 px, mobile frames at 428 × 926 px
-- Every page works from 320 px upwards, without horizontal scrolling
-- Above 1440 px, header and sidebar stretch to the full width while the content stays left-aligned at a maximum width of 1440 px
-- On mobile, the board columns stack vertically, and a "Move to" menu replaces drag and drop
+## Why it is built this way
 
-## Tech stack
+Click a question to read the answer.
 
-- [Angular 22](https://angular.dev/): standalone components, signals, Reactive Forms, lazy-loaded routes
-- TypeScript, SCSS
-- [Supabase](https://supabase.com/): Postgres database and authentication via `@supabase/supabase-js`
-- [Vitest](https://vitest.dev/) for unit tests, [Prettier](https://prettier.io/) for formatting
+<details>
+<summary><b>Why are tasks assigned to contacts and not to users?</b></summary>
 
-## Getting started
+<br>
 
-Requirements: [Node.js](https://nodejs.org/) and npm.
+Because the people you work with don't all need an account. Anyone in the contact list can get a task. If you sign up, you become a contact too, and `user_id` connects the two. That is how Join knows where to show "(You)".
 
-1. Install the dependencies:
+</details>
 
-   ```bash
-   npm install
-   ```
+<details>
+<summary><b>Why does one change reload all tasks?</b></summary>
 
-2. Copy `src/environments/environment.example.ts` to `src/environments/environment.ts` and enter your Supabase project URL and publishable key. `environment.ts` is excluded from Git. Never use the `service_role` key in the frontend.
+<br>
 
-3. Start the development server:
+Saving one task can touch three tables, so a single click can send several events. Join waits 300 ms until they have arrived and then loads the tasks once. This is simpler than fitting every event into the list by hand, and the board does not jump through half-saved states.
 
-   ```bash
-   npm start
-   ```
+</details>
 
-   The app opens at `http://localhost:4200/`.
+<details>
+<summary><b>Why do some actions show at once while others wait?</b></summary>
 
-### Supabase
+<br>
 
-Join expects a `contacts` table with the columns `id`, `name`, `email`, `phone` and `color`. Row Level Security is enabled on every table, and the policies allow all users to read and write all rows, because everyone shares the same data.
+Moving a card or checking off a subtask is easy to undo, so Join shows it right away and takes it back if saving fails. A form is different: it stays open until the database has answered. If something goes wrong, your text is still there.
 
-## Scripts
+</details>
 
-| Command         | Description                               |
-| --------------- | ----------------------------------------- |
-| `npm start`     | Start the development server              |
-| `npm run build` | Create a production build in `dist/join/` |
-| `npm run watch` | Rebuild on every change                   |
-| `npm test`      | Run the unit tests with Vitest            |
+<details>
+<summary><b>How does the dark theme work?</b></summary>
 
-## Deployment
+<br>
 
-1. Run `npm run build`.
-2. Upload the contents of `dist/join/browser/` directly into the server root, not inside a wrapping folder.
-3. Configure the server to serve `index.html` for every route, for example with an `.htaccess` file on Apache. Otherwise a page reload on `/board` returns a 404.
+Our colors are named after their job, not their look: `--color-surface` instead of `--white`. The dark theme gives 34 color and shadow variables new values, and every component follows. Only the logo in the header is swapped. A small script in `index.html` sets the theme before the first paint, so the page does not flash white.
 
-## Project structure
+</details>
+
+<details>
+<summary><b>Why is there no UI library?</b></summary>
+
+<br>
+
+The design is a given Figma file, and we wanted to learn how to build it. Every button, overlay, dropdown and toast is our own component. Only the Angular CDK helps with drag and drop, with keeping the focus inside dialogs and with breakpoints.
+
+</details>
+
+## Run it yourself
+
+You need [Node.js](https://nodejs.org/) 22.22.3 or newer, 24.15 or newer, or 26, and a [Supabase](https://supabase.com/) project.
+
+<details>
+<summary><b>No Supabase project yet? Click here for the setup steps</b></summary>
+
+<br>
+
+| Table            | Columns                                                                                                         |
+| ---------------- | --------------------------------------------------------------------------------------------------------------- |
+| `tasks`          | `id` bigint, `title` text, `description` text, `due_date` date, `priority` text, `category` text, `status` text |
+| `subtasks`       | `id` bigint, `task_id` bigint, `title` text, `is_done` boolean                                                  |
+| `contacts`       | `id` bigint, `user_id` uuid (empty without an account), `name` text, `email` text, `phone` text, `color` text   |
+| `task_assignees` | `task_id` bigint, `contact_id` bigint                                                                           |
+
+1. Create these four tables. `task_assignees` connects tasks and contacts, its primary key is the pair of both columns.
+2. Set the foreign keys to delete rows along with their task or contact. `contacts.user_id` points to `auth.users`.
+3. Turn on Row Level Security for every table and add one policy that allows everything for the role `authenticated`. Guests have this role too. Without a login, nobody can read anything.
+4. Under Authentication, turn "Confirm email" off and "Anonymous sign-ins" on.
+5. Add the four tables to the publication `supabase_realtime`, otherwise there are no live updates.
+
+</details>
+
+Get the code and install the packages:
+
+```bash
+git clone https://github.com/rekyi/Join.git
+cd Join
+npm install
+cp src/environments/environment.example.ts src/environments/environment.ts
+```
+
+Enter the project URL and the publishable key in `environment.ts`, then start the app:
+
+```bash
+npm start
+```
+
+It opens at `http://localhost:4200/`. Git ignores `environment.ts`. Never put the `service_role` key in there: everything in the frontend is public.
+
+| Command         | What it does              |
+| --------------- | ------------------------- |
+| `npm start`     | Starts the app locally    |
+| `npm run build` | Builds the app for upload |
+
+To put the app online, upload the content of `dist/join/browser/` straight into the root folder of your server. No server config is needed.
+
+## Where to find things
 
 ```
 src/
 ├── app/
-│   ├── layout/      # header, navbar, footer, landscape blocker
-│   ├── core/        # services: Supabase client, contacts, toast
-│   ├── shared/      # reusable components and models
-│   └── pages/       # one folder per route
-├── environments/    # environment.example.ts (environment.ts is gitignored)
-└── styles/          # reset, fonts, variables, mixins
-public/              # fonts, icons, images, favicon
+│   ├── core/        # talks to Supabase: auth, tasks, contacts, route guards
+│   ├── layout/      # what stays on the screen: header, sidebar, mobile footer
+│   ├── pages/       # one folder per route, with the parts only this page uses
+│   └── shared/      # everything used in two or more places: forms, overlay, models
+├── environments/    # the template for your Supabase keys
+└── styles/          # color tokens, breakpoints, fonts, reset
 ```
 
-Pages are lazy-loaded. Components used on only one page live next to it; components used in several places go into `shared/`.
+To follow one feature through the code, start at [`task.service.ts`](src/app/core/services/task.service.ts). It holds the tasks as a signal, and the board, the summary and the task details all read from it.
 
-## Contributing
+## How we work
 
-- Formatting follows `.prettierrc` and `.editorconfig` (2 spaces, single quotes, print width 100).
-- Every change goes on its own branch (`feature/…`, `fix/…`, `refactor/…`) and into `main` through a pull request.
-- Commit messages are in English, lowercase, in the imperative mood, for example `add contact list grouping`.
+- Every change gets its own branch and reaches `main` through a pull request.
+- A function does one job in at most 14 lines, a file has at most 400.
+- Components never talk to Supabase, only services do.
+- Colors, shadows and breakpoints come from `src/styles/`, never from a single component.
 
 ## Team
 
-- [rekyi](https://github.com/rekyi)
-- [onuronanmis](https://github.com/onuronanmis)
-- [neelimabhupati](https://github.com/neelimabhupati)
+| <img src="https://github.com/rekyi.png?size=96" width="64" alt=""><br>[rekyi](https://github.com/rekyi) | <img src="https://github.com/onuronanmis.png?size=96" width="64" alt=""><br>[onuronanmis](https://github.com/onuronanmis) | <img src="https://github.com/neelimabhupati.png?size=96" width="64" alt=""><br>[neelimabhupati](https://github.com/neelimabhupati) |
+| :-----------------------------------------------------------------------------------------------------: | :-----------------------------------------------------------------------------------------------------------------------: | :--------------------------------------------------------------------------------------------------------------------------------: |
+|                         Board, Contacts, auth and routes, live updates, themes                          |                                   Log in, Sign up, Add Task form, header and navigation                                   |                                      Summary, task details, overlays, toasts, contact service                                      |
+
+The design was provided by the [Developer Akademie](https://developerakademie.com).
