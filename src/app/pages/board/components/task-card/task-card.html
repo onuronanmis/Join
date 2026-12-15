@@ -23,6 +23,10 @@
 }
 
 <div class="text">
+  @if (isOverdue()) {
+    <span class="overdue">Overdue</span>
+  }
+
   <h3>
     <button class="open-button" type="button">
       <span class="title">{{ task().title }}</span>
