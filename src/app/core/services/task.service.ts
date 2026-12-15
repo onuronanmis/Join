@@ -153,7 +153,9 @@ export class TaskService {
         this.scheduleReload(),
       );
     }
-    return channel.subscribe();
+    return channel.subscribe((status) => {
+      if (status === 'SUBSCRIBED') this.scheduleReload();
+    });
   }
 
   private scheduleReload(): void {
