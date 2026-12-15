@@ -15,6 +15,7 @@
   class="card-list"
   cdkDropList
   [cdkDropListSortingDisabled]="true"
+  [attr.aria-busy]="isLoading()"
   (cdkDropListDropped)="moveTask($event)"
 >
   @for (task of tasks(); track task.id) {
@@ -28,6 +29,11 @@
       <app-task-card class="card" [task]="task" (click)="taskSelected.emit(task.id)" />
     </li>
   } @empty {
-    <li class="empty-hint">No tasks {{ column().label }}</li>
+    @if (isLoading()) {
+      <li class="skeleton" aria-hidden="true"></li>
+      <li class="skeleton" aria-hidden="true"></li>
+    } @else {
+      <li class="empty-hint">No tasks {{ column().label }}</li>
+    }
   }
 </ul>

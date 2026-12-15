@@ -158,3 +158,36 @@ $card-shadow-space: 0.75rem;
 .cdk-drop-list-dragging .empty-hint {
   display: none;
 }
+
+.skeleton {
+  height: 16rem;
+  border-radius: var(--element-radius-xxl);
+
+  background-color: var(--color-surface-muted);
+
+  animation:
+    skeleton-fade-in var(--transition) 200ms backwards,
+    skeleton-pulse 800ms ease-in-out 300ms infinite alternate;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: skeleton-fade-in var(--transition) 200ms backwards;
+  }
+
+  @include below-desktop {
+    width: 15.75rem;
+
+    flex-shrink: 0;
+  }
+}
+
+@keyframes skeleton-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes skeleton-pulse {
+  to {
+    opacity: 0.5;
+  }
+}
