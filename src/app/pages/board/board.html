@@ -31,7 +31,14 @@
     </button>
   </header>
 
-  @if (hasNoResults()) {
+  @if (hasLoadError()) {
+    <div class="load-error" role="alert">
+      <p>Tasks could not be loaded</p>
+      <button appButton type="button" variant="secondary" (click)="retryLoading()">
+        Try again
+      </button>
+    </div>
+  } @else if (hasNoResults()) {
     <p class="no-results" role="status">No results found</p>
   } @else {
     <div class="columns" cdkDropListGroup [cdkDropListGroupDisabled]="isBelowDesktop()">

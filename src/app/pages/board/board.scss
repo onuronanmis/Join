@@ -154,6 +154,17 @@
   color: var(--color-text-muted);
 }
 
+.load-error {
+  font-size: var(--font-size-l);
+  text-align: center;
+  color: var(--color-text-muted);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
 .columns {
   min-height: 0;
 

@@ -21,7 +21,9 @@ const BELOW_DESKTOP = '(width < 1024px)';
 })
 export class Board {
   private readonly router = inject(Router);
-  private readonly tasks = inject(TaskService).tasks;
+  private readonly taskService = inject(TaskService);
+  private readonly tasks = this.taskService.tasks;
+  private readonly loadState = this.taskService.loadState;
   private readonly belowDesktop = toSignal(inject(BreakpointObserver).observe(BELOW_DESKTOP));
 
   /** Whether the viewport is narrower than the desktop breakpoint. */
@@ -46,7 +48,14 @@ export class Board {
 
   /** Whether a search term is entered but no task matches it. */
   protected readonly hasNoResults = computed(
-    () => this.searchTerm().trim() !== '' && this.filteredTasks().length === 0,
+    () =>
+      this.loadState() !== 'loading' &&
+      this.searchTerm().trim() !== '' &&
+      this.filteredTasks().length === 0,
+  );
+
+  protected readonly hasLoadError = computed(
+    () => this.loadState() === 'error' && this.tasks().length === 0,
   );
 
   /** The board columns, each with its filtered tasks. */
@@ -67,6 +76,10 @@ export class Board {
       return;
     }
     this.newTaskStatus.set(status);
+  }
+
+  protected retryLoading(): void {
+    void this.taskService.startLoading();
   }
 
   /**

@@ -23,6 +23,8 @@ export class BoardColumn {
   readonly taskSelected = output<number>();
   protected readonly dragDelay = DRAG_DELAY;
 
+  protected readonly isLoading = computed(() => this.taskService.loadState() === 'loading');
+
   /** The sort position of every task, used as CSS `order` of its card. */
   protected readonly taskOrder = computed(() => {
     const sorted = [...this.taskService.tasks()].sort((a, b) => this.compareTasks(a, b));

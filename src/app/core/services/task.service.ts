@@ -1,10 +1,11 @@
 import { Service, effect, inject, signal } from '@angular/core';
 import { RealtimeChannel } from '@supabase/supabase-js';
 import { Subtask } from '../../shared/models/subtask.model';
-import { SubtaskRow, TaskColumns, TaskRow } from '../../shared/models/task-row.model';
+import { TaskRow } from '../../shared/models/task-row.model';
 import { Task, TaskStatus } from '../../shared/models/task.model';
 import { AuthService } from './auth';
 import { SupabaseService } from './supabase';
+import { formatTask, formatTaskColumns } from './task.mapper';
 import { ToastService } from './toast';
 
 const TASK_SELECT = '*, subtasks(*), task_assignees(contact_id)';
@@ -19,6 +20,7 @@ export class TaskService {
 
   readonly tasks = signal<Task[]>([]);
   readonly isSaving = signal(false);
+  readonly loadState = signal<'loading' | 'ready' | 'error'>('loading');
 
   private reloadTimer?: ReturnType<typeof setTimeout>;
 
@@ -36,15 +38,22 @@ export class TaskService {
     effect(() => {
       if (!this.authService.isReady()) return;
       this.authService.userId();
-      void this.loadTasks();
+      void this.startLoading();
     });
+  }
+
+  async startLoading(): Promise<void> {
+    this.loadState.set('loading');
+    await this.loadTasks();
   }
 
   /** Loads all tasks from Supabase and shows an error toast if that fails. */
   async loadTasks(): Promise<void> {
     try {
       this.tasks.set(await this.fetchTasks());
+      this.loadState.set('ready');
     } catch {
+      this.loadState.update((state) => (state === 'ready' ? state : 'error'));
       this.showError();
     }
   }
@@ -196,7 +205,7 @@ export class TaskService {
       .overrideTypes<TaskRow[], { merge: false }>();
 
     if (error) throw error;
-    return data.map((row) => this.formatTask(row));
+    return data.map((row) => formatTask(row));
   }
 
   /** Reads one task with its subtasks and assignees. */
@@ -209,14 +218,14 @@ export class TaskService {
       .single<TaskRow>();
 
     if (error) throw error;
-    return this.formatTask(data);
+    return formatTask(data);
   }
 
   /** Inserts the task row and returns its new id. */
   private async insertTask(task: Omit<Task, 'id'>): Promise<number> {
     const { data } = await this.supabase
       .from('tasks')
-      .insert(this.formatTaskColumns(task))
+      .insert(formatTaskColumns(task))
       .select('id')
       .single()
       .throwOnError();
@@ -237,7 +246,7 @@ export class TaskService {
 
   /** Updates the columns of the task row. */
   private async saveTaskChanges(id: number, changes: Partial<Omit<Task, 'id'>>): Promise<void> {
-    const columns = this.formatTaskColumns(changes);
+    const columns = formatTaskColumns(changes);
     await this.supabase.from('tasks').update(columns).eq('id', id).throwOnError();
   }
 
@@ -344,38 +353,6 @@ export class TaskService {
       undo();
       this.showError();
     }
-  }
-
-  /** Converts task fields into database columns and trims the texts. */
-  private formatTaskColumns(task: Partial<Omit<Task, 'id'>>): TaskColumns {
-    return {
-      title: task.title?.trim(),
-      description: task.description?.trim(),
-      due_date: task.dueDate,
-      priority: task.priority,
-      category: task.category,
-      status: task.status,
-    };
-  }
-
-  /** Converts a database row into a task. */
-  private formatTask(row: TaskRow): Task {
-    return {
-      id: row.id,
-      title: row.title,
-      description: row.description ?? undefined,
-      dueDate: row.due_date,
-      priority: row.priority,
-      category: row.category,
-      status: row.status,
-      assignedTo: row.task_assignees.map((assignee) => assignee.contact_id),
-      subtasks: row.subtasks.map((subtask) => this.formatSubtask(subtask)),
-    };
-  }
-
-  /** Converts a subtask row into a subtask. */
-  private formatSubtask(row: SubtaskRow): Subtask {
-    return { id: row.id, title: row.title, isDone: row.is_done };
   }
 
   /** Shows the general error toast. */
