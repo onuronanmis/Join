@@ -111,7 +111,9 @@ export class ContactService {
         { event: '*', schema: 'public', table: 'contacts' },
         (payload) => this.applyChange(payload),
       )
-      .subscribe();
+      .subscribe((status) => {
+        if (status === 'SUBSCRIBED') void this.loadContacts();
+      });
   }
 
   private applyChange(payload: RealtimePostgresChangesPayload<Contact>): void {
