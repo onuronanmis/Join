@@ -317,3 +317,19 @@
     }
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  :host(.intro-active) {
+    .login-logo,
+    .login-card,
+    .sign-up-hint,
+    .login-footer {
+      animation: none;
+    }
+
+    .login-logo-white,
+    .login-page::before {
+      display: none;
+    }
+  }
+}
