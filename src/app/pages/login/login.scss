@@ -158,3 +158,34 @@
 
   @include focus-ring;
 }
+
+/* Footer */
+.login-footer {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.legal-list {
+  display: flex;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.legal-link {
+  padding: 0.5rem;
+  border-radius: var(--element-radius-s);
+  font-size: var(--font-size-m);
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color var(--transition);
+
+  @include hover {
+    color: var(--color-accent);
+  }
+
+  @include focus-ring;
+}
