@@ -4,6 +4,7 @@ import { Subtask } from '../../shared/models/subtask.model';
 import { TaskRow } from '../../shared/models/task-row.model';
 import { Task, TaskStatus } from '../../shared/models/task.model';
 import { AuthService } from './auth';
+import { CardMotionService } from './card-motion';
 import { SupabaseService } from './supabase';
 import { formatTask, formatTaskColumns } from './task.mapper';
 import { ToastService } from './toast';
@@ -17,12 +18,15 @@ export class TaskService {
   private readonly supabase = inject(SupabaseService).client;
   private readonly toastService = inject(ToastService);
   private readonly authService = inject(AuthService);
+  private readonly cardMotion = inject(CardMotionService);
 
   readonly tasks = signal<Task[]>([]);
   readonly isSaving = signal(false);
   readonly loadState = signal<'loading' | 'ready' | 'error'>('loading');
 
   private reloadTimer?: ReturnType<typeof setTimeout>;
+  private isPaused = false;
+  private hasMissedUpdate = false;
 
   private readonly liveUpdates = effect((onCleanup) => {
     if (!this.authService.userId()) return;
@@ -50,12 +54,23 @@ export class TaskService {
   /** Loads all tasks from Supabase and shows an error toast if that fails. */
   async loadTasks(): Promise<void> {
     try {
-      this.tasks.set(await this.fetchTasks());
+      this.showTasks(await this.fetchTasks());
       this.loadState.set('ready');
     } catch {
       this.loadState.update((state) => (state === 'ready' ? state : 'error'));
       this.showError();
     }
+  }
+
+  pauseUpdates(): void {
+    this.isPaused = true;
+  }
+
+  resumeUpdates(): void {
+    this.isPaused = false;
+    if (!this.hasMissedUpdate) return;
+    this.hasMissedUpdate = false;
+    void this.loadTasks();
   }
 
   /**
@@ -148,6 +163,12 @@ export class TaskService {
         assignedTo: task.assignedTo.filter((id) => id !== contactId),
       })),
     );
+  }
+
+  private showTasks(tasks: Task[]): void {
+    this.hasMissedUpdate = this.isPaused;
+    if (this.isPaused) return;
+    this.cardMotion.moveCards(this.tasks(), tasks, () => this.tasks.set(tasks));
   }
 
   /** Finds a task on the board by its id. */

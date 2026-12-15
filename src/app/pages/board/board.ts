@@ -4,6 +4,7 @@ import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { CanLeave } from '../../core/guards/unsaved-changes';
+import { CardMotionService } from '../../core/services/card-motion';
 import { TaskService } from '../../core/services/task.service';
 import { Button } from '../../shared/components/button/button';
 import { Overlay } from '../../shared/components/overlay/overlay';
@@ -23,6 +24,7 @@ const BELOW_DESKTOP = '(width < 1024px)';
 export class Board implements CanLeave {
   private readonly router = inject(Router);
   private readonly taskService = inject(TaskService);
+  private readonly movedTaskIds = inject(CardMotionService).movedTaskIds;
   private readonly tasks = this.taskService.tasks;
   private readonly loadState = this.taskService.loadState;
   private readonly belowDesktop = toSignal(inject(BreakpointObserver).observe(BELOW_DESKTOP));
@@ -41,6 +43,10 @@ export class Board implements CanLeave {
   /** The task shown in the detail overlay, if one is selected. */
   protected readonly selectedTask = computed(() =>
     this.tasks().find((task) => task.id === this.selectedTaskId()),
+  );
+
+  protected readonly glidingTaskIds = computed(() =>
+    this.newTaskStatus() || this.selectedTask() ? [] : this.movedTaskIds(),
   );
 
   /** The tasks whose title or description contains the search term. */

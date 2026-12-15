@@ -46,6 +46,7 @@
         <app-board-column
           [column]="column"
           [tasks]="column.tasks"
+          [glidingTaskIds]="glidingTaskIds()"
           (addRequested)="openAddTask(column.value)"
           (taskSelected)="selectedTaskId.set($event)"
         />
