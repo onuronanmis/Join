@@ -49,9 +49,11 @@ export class AuthService {
    * @returns `true` if the login worked, otherwise `false`.
    */
   async logIn(email: string, password: string): Promise<boolean> {
-    return this.runLogIn(() =>
+    const isLoggedIn = await this.runLogIn(() =>
       this.auth.signInWithPassword({ email: this.normalizeEmail(email), password }),
     );
+    if (isLoggedIn) void this.restoreOwnContact();
+    return isLoggedIn;
   }
 
   /**
@@ -109,6 +111,24 @@ export class AuthService {
     const contactError = await this.saveOwnContact(data.user.id, name, email);
     await this.auth.signOut();
     return { error: contactError };
+  }
+
+  private async restoreOwnContact(): Promise<void> {
+    const user = this.session()?.user;
+    const name = this.userName();
+    if (!user?.email || !name) return;
+    const { data, error } = await this.findOwnContact(user.id);
+    if (error || data) return;
+    await this.saveOwnContact(user.id, name, user.email);
+  }
+
+  private findOwnContact(userId: string) {
+    return this.supabase
+      .from('contacts')
+      .select('id')
+      .eq('user_id', userId)
+      .limit(1)
+      .maybeSingle<{ id: number }>();
   }
 
   private async saveOwnContact(
