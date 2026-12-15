@@ -5,6 +5,7 @@ import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { CATEGORIES, MAX_VISIBLE_AVATARS, PRIORITIES } from '../../../../shared/models/task.data';
 import { Task, TaskStatus } from '../../../../shared/models/task.model';
 import { MoveMenu } from '../move-menu/move-menu';
+import { isOverdue } from '../../overdue';
 
 @Component({
   host: {
@@ -58,6 +59,8 @@ export class TaskCard {
   protected readonly doneCount = computed(
     () => this.task().subtasks.filter((subtask) => subtask.isDone).length,
   );
+
+  protected readonly isOverdue = computed(() => isOverdue(this.task()));
 
   /**
    * Opens or closes the move menu without opening the task detail.

@@ -21,8 +21,11 @@
 
       <dl class="details">
         <dt class="detail-label">Due date:</dt>
-        <dd>
+        <dd [class.is-overdue]="isOverdue()">
           <time [attr.datetime]="task().dueDate">{{ formattedDueDate() }}</time>
+          @if (isOverdue()) {
+            (overdue)
+          }
         </dd>
 
         <dt class="detail-label">Priority:</dt>

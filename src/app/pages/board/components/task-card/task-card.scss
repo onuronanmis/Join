@@ -107,6 +107,17 @@ $avatar-overlap: 0.5rem;
   gap: 0.5rem;
 }
 
+.overdue {
+  padding: 0.25rem 0.5rem;
+  border: 1px solid currentColor;
+  border-radius: var(--element-radius-s);
+
+  font-size: var(--font-size-s);
+  color: var(--color-error-strong);
+
+  align-self: flex-start;
+}
+
 .text h3 {
   font-size: inherit;
   font-weight: 700;

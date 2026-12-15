@@ -17,6 +17,7 @@ import { TaskForm } from '../../../../shared/components/task-form/task-form';
 import { CATEGORIES, MAX_VISIBLE_AVATARS, PRIORITIES } from '../../../../shared/models/task.data';
 import { Task } from '../../../../shared/models/task.model';
 import { TaskService } from '../../../../core/services/task.service';
+import { isOverdue } from '../../overdue';
 
 @Component({
   host: {
@@ -60,6 +61,8 @@ export class TaskDetail {
 
     return match ? `${match[3]}/${match[2]}/${match[1]}` : this.task().dueDate;
   });
+
+  protected readonly isOverdue = computed(() => isOverdue(this.task()));
 
   /** The contacts assigned to the task. */
   protected readonly assignedContacts = computed(() =>
