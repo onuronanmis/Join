@@ -6,6 +6,48 @@
     </a>
     <h1 class="sign-up-title" id="sign-up-title">Sign up</h1>
     <span class="title-line"></span>
+    <form class="sign-up-form" [formGroup]="form" novalidate>
+      <label class="visually-hidden" for="sign-up-name">Name</label>
+      <div class="text-wrapper">
+        <input
+          class="text-field"
+          id="sign-up-name"
+          type="text"
+          name="name"
+          formControlName="name"
+          autocomplete="name"
+          placeholder="Name"
+          aria-required="true"
+        />
+        <span class="field-icon person-icon"></span>
+      </div>
+      <label class="visually-hidden" for="sign-up-email">Email</label>
+      <div class="text-wrapper">
+        <input
+          class="text-field"
+          id="sign-up-email"
+          type="email"
+          name="email"
+          formControlName="email"
+          autocomplete="email"
+          placeholder="Email"
+          aria-required="true"
+        />
+        <span class="field-icon mail-icon"></span>
+      </div>
+      <app-password-input
+        [control]="form.controls.password"
+        inputId="sign-up-password"
+        autocomplete="new-password"
+      />
+      <app-password-input
+        [control]="form.controls.confirmPassword"
+        inputId="sign-up-confirm-password"
+        name="confirm-password"
+        placeholder="Confirm Password"
+        autocomplete="new-password"
+      />
+    </form>
   </section>
   <footer class="sign-up-footer">
     <nav class="legal-nav" aria-label="Legal">
