@@ -1,5 +1,5 @@
 import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
-import { Component, computed, inject, input, output } from '@angular/core';
+import { Component, DestroyRef, computed, inject, input, output } from '@angular/core';
 import { TaskService } from '../../../../core/services/task.service';
 import { PRIORITIES } from '../../../../shared/models/task.data';
 import { Task, TaskOption, TaskStatus } from '../../../../shared/models/task.model';
@@ -15,10 +15,11 @@ const DRAG_DELAY = { mouse: 0, touch: 250 };
   templateUrl: './board-column.html',
 })
 export class BoardColumn {
-  private readonly taskService = inject(TaskService);
+  protected readonly taskService = inject(TaskService);
 
   readonly column = input.required<TaskOption<TaskStatus>>();
   readonly tasks = input.required<readonly Task[]>();
+  readonly glidingTaskIds = input.required<readonly number[]>();
   readonly addRequested = output<void>();
   readonly taskSelected = output<number>();
   protected readonly dragDelay = DRAG_DELAY;
@@ -31,12 +32,17 @@ export class BoardColumn {
     return new Map(sorted.map((task, index) => [task.id, index]));
   });
 
+  constructor() {
+    inject(DestroyRef).onDestroy(() => this.taskService.resumeUpdates());
+  }
+
   /**
    * Moves a dropped task into this column.
    * @param event The drop event with the dragged task.
    */
-  protected moveTask({ item }: CdkDragDrop<unknown, unknown, Task>): void {
-    void this.taskService.updateStatus(item.data.id, this.column().value);
+  protected async moveTask({ item }: CdkDragDrop<unknown, unknown, Task>): Promise<void> {
+    await this.taskService.updateStatus(item.data.id, this.column().value);
+    this.taskService.resumeUpdates();
   }
 
   /**

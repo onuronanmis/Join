@@ -107,6 +107,7 @@ $card-shadow-space: 0.75rem;
   flex-shrink: 0;
 
   cursor: grab;
+  view-transition-name: var(--card-name, none);
 
   &.cdk-drag-placeholder {
     border-radius: var(--element-radius-overlay);
@@ -116,6 +117,14 @@ $card-shadow-space: 0.75rem;
 
   &.cdk-drag-animating {
     transition: transform var(--transition);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    view-transition-name: none;
+  }
+
+  @include mobile-landscape {
+    view-transition-name: none;
   }
 
   @include below-desktop {

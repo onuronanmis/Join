@@ -175,6 +175,9 @@
   // and while ThemeService switches the theme
   --transition: 100ms ease-in-out;
 
+  // Card gliding to another board column after a live update
+  --card-motion-duration: 400ms;
+
   @media (prefers-reduced-motion: reduce) {
     --transition: 0ms;
   }

@@ -25,6 +25,8 @@
       [cdkDragData]="task"
       [cdkDragStartDelay]="dragDelay"
       [style.order]="taskOrder().get(task.id)"
+      [style.--card-name]="glidingTaskIds().includes(task.id) ? 'task-' + task.id : null"
+      (cdkDragStarted)="taskService.pauseUpdates()"
     >
       <app-task-card class="card" [task]="task" (click)="taskSelected.emit(task.id)" />
     </li>
