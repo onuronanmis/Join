@@ -271,6 +271,10 @@
     flex-direction: column;
     align-items: center;
     gap: 1rem;
+
+    button {
+      width: 10rem;
+    }
   }
 
   .sign-up-hint {
@@ -295,13 +299,19 @@
       position: fixed;
       inset: 0;
       z-index: 1;
-      background-color: var(--color-brand);
+      background-color: var(--color-page);
       content: '';
       animation: intro-fade-out 0.4s ease-out 1.2s both;
     }
 
     .login-logo {
       z-index: 2;
+    }
+  }
+
+  :host-context([data-theme='dark']) {
+    .login-page::before {
+      background-color: var(--color-brand);
     }
 
     .login-logo-white {
