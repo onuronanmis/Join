@@ -7,46 +7,74 @@
     <h1 class="sign-up-title" id="sign-up-title">Sign up</h1>
     <span class="title-line"></span>
     <form class="sign-up-form" [formGroup]="form" novalidate>
-      <label class="visually-hidden" for="sign-up-name">Name</label>
-      <div class="text-wrapper">
-        <input
-          class="text-field"
-          id="sign-up-name"
-          type="text"
-          name="name"
-          formControlName="name"
-          autocomplete="name"
-          placeholder="Name"
-          aria-required="true"
-        />
-        <span class="field-icon person-icon"></span>
+      <div class="form-field">
+        <label class="visually-hidden" for="sign-up-name">Name</label>
+        <div class="text-wrapper">
+          <input
+            class="text-field"
+            id="sign-up-name"
+            type="text"
+            name="name"
+            formControlName="name"
+            autocomplete="name"
+            placeholder="Name"
+            aria-required="true"
+            [attr.aria-invalid]="!!errors().name"
+            aria-describedby="sign-up-name-error"
+            (input)="clearError('name')"
+            (blur)="updateError('name')"
+          />
+          <span class="field-icon person-icon"></span>
+        </div>
+        <app-form-error id="sign-up-name-error" [message]="errors().name" />
       </div>
-      <label class="visually-hidden" for="sign-up-email">Email</label>
-      <div class="text-wrapper">
-        <input
-          class="text-field"
-          id="sign-up-email"
-          type="email"
-          name="email"
-          formControlName="email"
-          autocomplete="email"
-          placeholder="Email"
-          aria-required="true"
-        />
-        <span class="field-icon mail-icon"></span>
+      <div class="form-field">
+        <label class="visually-hidden" for="sign-up-email">Email</label>
+        <div class="text-wrapper">
+          <input
+            class="text-field"
+            id="sign-up-email"
+            type="email"
+            name="email"
+            formControlName="email"
+            autocomplete="email"
+            placeholder="Email"
+            aria-required="true"
+            [attr.aria-invalid]="!!errors().email"
+            aria-describedby="sign-up-email-error"
+            (input)="clearError('email')"
+            (blur)="updateError('email')"
+          />
+          <span class="field-icon mail-icon"></span>
+        </div>
+        <app-form-error id="sign-up-email-error" [message]="errors().email" />
       </div>
-      <app-password-input
-        [control]="form.controls.password"
-        inputId="sign-up-password"
-        autocomplete="new-password"
-      />
-      <app-password-input
-        [control]="form.controls.confirmPassword"
-        inputId="sign-up-confirm-password"
-        name="confirm-password"
-        placeholder="Confirm Password"
-        autocomplete="new-password"
-      />
+      <div class="form-field">
+        <app-password-input
+          [control]="form.controls.password"
+          inputId="sign-up-password"
+          autocomplete="new-password"
+          [hasError]="!!errors().password"
+          describedBy="sign-up-password-error"
+          (input)="clearError('password')"
+          (focusout)="updateError('password')"
+        />
+        <app-form-error id="sign-up-password-error" [message]="errors().password" />
+      </div>
+      <div class="form-field">
+        <app-password-input
+          [control]="form.controls.confirmPassword"
+          inputId="sign-up-confirm-password"
+          name="confirm-password"
+          placeholder="Confirm Password"
+          autocomplete="new-password"
+          [hasError]="!!errors().confirmPassword"
+          describedBy="sign-up-confirm-password-error"
+          (input)="clearError('confirmPassword')"
+          (focusout)="updateError('confirmPassword')"
+        />
+        <app-form-error id="sign-up-confirm-password-error" [message]="errors().confirmPassword" />
+      </div>
     </form>
   </section>
   <footer class="sign-up-footer">
