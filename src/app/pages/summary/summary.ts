@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../core/services/auth';
 import { TaskService } from '../../core/services/task.service';
 import { PageTitle } from '../../shared/components/page-title/page-title';
 import { TaskStatus } from '../../shared/models/task.model';
@@ -18,6 +19,11 @@ const DEADLINE_FORMAT: Intl.DateTimeFormatOptions = {
 })
 export class Summary {
   private readonly tasks = inject(TaskService).tasks;
+  private readonly authService = inject(AuthService);
+
+  protected readonly isGuest = this.authService.isGuest;
+  protected readonly userName = this.authService.userName;
+  protected readonly greeting = this.getGreeting(new Date().getHours());
 
   private readonly openTasks = computed(() =>
     this.tasks().filter((task) => task.status !== 'done'),
@@ -44,6 +50,12 @@ export class Summary {
       .sort();
     return nextDate ? this.formatDeadline(nextDate) : null;
   });
+
+  private getGreeting(hour: number): string {
+    if (hour < 12) return 'Good morning';
+    if (hour < 18) return 'Good afternoon';
+    return 'Good evening';
+  }
 
   private countByStatus(status: TaskStatus): number {
     return this.tasks().filter((task) => task.status === status).length;
