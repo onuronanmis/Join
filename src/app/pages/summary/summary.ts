@@ -24,8 +24,8 @@ export class Summary {
   );
 
   protected readonly statusTiles = computed(() => [
-    { label: 'To-do', count: this.countByStatus('todo'), icon: '/assets/icons/summary_to_do.svg' },
-    { label: 'Done', count: this.countByStatus('done'), icon: '/assets/icons/summary_done.svg' },
+    { label: 'To-do', count: this.countByStatus('todo'), iconClass: 'icon-to-do' },
+    { label: 'Done', count: this.countByStatus('done'), iconClass: 'icon-done' },
   ]);
 
   protected readonly smallTiles = computed(() => [

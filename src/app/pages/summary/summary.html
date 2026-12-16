@@ -5,7 +5,7 @@
     @for (tile of statusTiles(); track tile.label) {
       <a class="tile tile-status" routerLink="/board">
         <span class="icon-circle">
-          <img [src]="tile.icon" alt="" />
+          <span class="status-icon" [class]="tile.iconClass" aria-hidden="true"></span>
         </span>
         <span class="metric">
           <span class="count">{{ tile.count }}</span>
