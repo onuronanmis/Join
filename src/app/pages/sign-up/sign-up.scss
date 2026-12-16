@@ -240,3 +240,59 @@
 
   @include focus-ring;
 }
+
+@include below-desktop {
+  .sign-up-logo {
+    top: 2.5rem;
+    left: 2.5rem;
+    width: 4.5rem;
+  }
+}
+
+@include below-tablet {
+  .sign-up-page {
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 1.5rem;
+    padding: 8rem 1rem 1.5rem;
+  }
+
+  .sign-up-logo {
+    top: 2.3125rem;
+    left: 2.375rem;
+    width: 4rem;
+  }
+
+  .sign-up-card {
+    gap: 1.5rem;
+    padding: 2rem 1.5rem;
+  }
+
+  .back-link {
+    top: 2.25rem;
+    left: 1rem;
+  }
+
+  .sign-up-title {
+    font-size: var(--font-size-h2);
+  }
+
+  .title-line {
+    width: 5.5rem;
+    margin-top: -0.75rem;
+  }
+
+  .privacy-field {
+    justify-content: flex-start;
+  }
+
+  .sign-up-footer {
+    position: static;
+    margin-top: auto;
+    translate: none;
+  }
+
+  .legal-list {
+    gap: 1rem;
+  }
+}
