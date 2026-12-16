@@ -7,9 +7,10 @@ import {
   ValidationErrors,
   Validators,
 } from '@angular/forms';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { AuthService } from '../../core/services/auth';
+import { ToastService } from '../../core/services/toast';
 import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
@@ -22,6 +23,9 @@ import {
 type SignUpField = 'name' | 'email' | 'password' | 'confirmPassword';
 
 const MIN_PASSWORD_LENGTH = 6;
+const EMAIL_TAKEN_CODES: readonly string[] = ['user_already_exists', 'email_exists'];
+const EMAIL_TAKEN_MESSAGE = 'This email is already registered.';
+const SUCCESS_MESSAGE = 'You Signed Up successfully';
 
 const ERROR_MESSAGES: Record<string, string> = {
   required: 'This field is required.',
@@ -56,6 +60,8 @@ function matchPasswordValidator(control: AbstractControl): ValidationErrors | nu
 })
 export class SignUp {
   protected readonly authService = inject(AuthService);
+  private readonly toastService = inject(ToastService);
+  private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
   protected readonly errors = signal(NO_ERRORS);
@@ -90,6 +96,26 @@ export class SignUp {
   protected clearError(field: SignUpField): void {
     if (field === 'password') this.recheckConfirmPassword();
     if (this.form.controls[field].valid) this.updateError(field);
+  }
+
+  /** Creates the account, shows a toast and opens the login page. */
+  protected async signUp(): Promise<void> {
+    if (this.form.invalid) return;
+    const { name, email, password } = this.form.getRawValue();
+    const isSignedUp = await this.authService.signUp(name, email, password);
+    if (isSignedUp) {
+      this.toastService.showToast(SUCCESS_MESSAGE);
+      await this.router.navigateByUrl('/');
+      return;
+    }
+    this.showEmailTakenError();
+  }
+
+  /** Shows an error under the email field if the email is already registered. */
+  private showEmailTakenError(): void {
+    const errorCode = this.authService.errorCode();
+    if (!errorCode || !EMAIL_TAKEN_CODES.includes(errorCode)) return;
+    this.errors.update((errors) => ({ ...errors, email: EMAIL_TAKEN_MESSAGE }));
   }
 
   /** Checks the confirm password again after the password changed. */
