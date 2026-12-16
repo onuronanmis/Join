@@ -1,0 +1,13 @@
+{
+  "pageTitle": {
+    "logIn": "Anmelden",
+    "signUp": "Registrieren",
+    "summary": "Übersicht",
+    "addTask": "Aufgabe hinzufügen",
+    "board": "Board",
+    "contacts": "Kontakte",
+    "privacyPolicy": "Datenschutz",
+    "legalNotice": "Impressum",
+    "help": "Hilfe"
+  }
+}
