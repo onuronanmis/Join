@@ -1,0 +1,15 @@
+<div class="language-switch" role="group" [attr.aria-label]="'languageSwitch.label' | translate">
+  @for (option of options; track option.code) {
+    <button
+      class="language-button"
+      type="button"
+      [class.is-active]="languageService.language() === option.code"
+      [attr.lang]="option.code"
+      [attr.aria-label]="option.name"
+      [attr.aria-pressed]="languageService.language() === option.code"
+      (click)="languageService.setLanguage(option.code)"
+    >
+      {{ option.label }}
+    </button>
+  }
+</div>

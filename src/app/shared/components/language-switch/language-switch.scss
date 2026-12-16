@@ -1,0 +1,52 @@
+@use 'mixins' as *;
+
+:host {
+  --switch-border: var(--color-border-muted);
+  --switch-color: var(--color-text-muted);
+  --switch-hover-color: var(--color-text);
+  --switch-active-color: var(--color-text-inverse);
+  --switch-active-background: var(--color-brand);
+
+  display: inline-flex;
+}
+
+:host(.is-inverse) {
+  --switch-color: var(--color-text-menu);
+  --switch-hover-color: var(--color-text-inverse);
+  --switch-active-background: var(--color-brand-active);
+}
+
+.language-switch {
+  padding: 0.125rem;
+  border: 1px solid var(--switch-border);
+  border-radius: var(--element-radius-xxl);
+
+  display: inline-flex;
+  align-items: center;
+}
+
+.language-button {
+  min-width: 2.5rem;
+  padding: 0.375rem 0.625rem;
+  border-radius: var(--element-radius-xxl);
+
+  font-size: var(--font-size-s);
+  font-weight: 700;
+  color: var(--switch-color);
+  background-color: transparent;
+  cursor: pointer;
+  transition:
+    background-color var(--transition),
+    color var(--transition);
+
+  @include hover {
+    color: var(--switch-hover-color);
+  }
+
+  &.is-active {
+    color: var(--switch-active-color);
+    background-color: var(--switch-active-background);
+  }
+
+  @include focus-ring;
+}
