@@ -203,6 +203,13 @@
   @include focus-ring;
 }
 
+/* Actions */
+.sign-up-actions {
+  display: flex;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
 /* Footer */
 .sign-up-footer {
   position: absolute;

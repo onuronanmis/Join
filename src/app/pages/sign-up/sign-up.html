@@ -88,6 +88,11 @@
           I accept the <a class="privacy-link" routerLink="/privacy-policy">Privacy policy</a>
         </label>
       </div>
+      <div class="sign-up-actions">
+        <button appButton type="submit" [disabled]="!isFormValid() || authService.isSaving()">
+          Sign up
+        </button>
+      </div>
     </form>
   </section>
   <footer class="sign-up-footer">
