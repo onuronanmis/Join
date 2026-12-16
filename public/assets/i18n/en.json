@@ -45,5 +45,65 @@
   "landscapeBlocker": {
     "title": "Please rotate your device",
     "text": "Join works best in portrait mode."
+  },
+  "taskStatus": {
+    "todo": "To do",
+    "inProgress": "In progress",
+    "awaitFeedback": "Await feedback",
+    "done": "Done"
+  },
+  "taskPriority": {
+    "urgent": "Urgent",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "taskCategory": {
+    "technicalTask": "Technical Task",
+    "userStory": "User Story"
+  },
+  "board": {
+    "title": "Board",
+    "search": "Find task",
+    "searchPlaceholder": "Find Task",
+    "addTask": "Add task",
+    "addTaskLabel": "Add task",
+    "newTask": "Add Task",
+    "loadError": "Tasks could not be loaded",
+    "retry": "Try again",
+    "noResults": "No results found"
+  },
+  "boardColumn": {
+    "addTask": "Add task to {{ column }}",
+    "empty": "No tasks {{ column }}"
+  },
+  "moveMenu": {
+    "title": "Move to"
+  },
+  "taskCard": {
+    "move": "Move task to another column",
+    "overdue": "Overdue",
+    "subtasks": "Subtasks",
+    "subtasksDone": "{{ done }} of {{ total }} subtasks done",
+    "priority": "Priority: {{ priority }}"
+  },
+  "taskDetail": {
+    "title": "Task details",
+    "editTitle": "Edit task",
+    "dueDate": "Due date:",
+    "overdue": "(overdue)",
+    "priority": "Priority:",
+    "assignedTo": "Assigned To:",
+    "you": "(You)",
+    "toggleContacts": "Toggle assigned contacts",
+    "assignedCount": "{{ count }} assigned",
+    "subtasks": "Subtasks",
+    "delete": "Delete",
+    "edit": "Edit",
+    "deleteHeading": "Delete {{ title }}?",
+    "deleteMessage": "The task and its subtasks will be removed for everyone. This cannot be undone."
+  },
+  "confirmDialog": {
+    "cancel": "Cancel",
+    "delete": "Delete"
   }
 }

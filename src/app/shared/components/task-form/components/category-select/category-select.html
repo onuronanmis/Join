@@ -14,7 +14,7 @@
       [attr.aria-describedby]="hasError() ? 'category-error' : null"
       (click)="toggleList()"
     >
-      <span class="value">{{ selectedLabel() ?? 'Select task category' }}</span>
+      <span class="value">{{ selectedLabelKey() ?? 'Select task category' | translate }}</span>
       <span class="arrow-icon" aria-hidden="true" [class.is-open]="isOpen()"></span>
     </button>
     @if (isOpen()) {
@@ -27,7 +27,7 @@
             [attr.aria-selected]="category.value === selectedValue()"
             (click)="selectCategory(category.value)"
           >
-            {{ category.label }}
+            {{ category.labelKey | translate }}
           </button>
         }
       </div>

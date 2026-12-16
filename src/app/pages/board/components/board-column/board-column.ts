@@ -1,5 +1,6 @@
 import { CdkDrag, CdkDragDrop, CdkDropList } from '@angular/cdk/drag-drop';
 import { Component, DestroyRef, computed, inject, input, output } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TaskService } from '../../../../core/services/task.service';
 import { PRIORITIES } from '../../../../shared/models/task.data';
 import { Task, TaskOption, TaskStatus } from '../../../../shared/models/task.model';
@@ -9,7 +10,7 @@ const DRAG_DELAY = { mouse: 0, touch: 250 };
 
 @Component({
   standalone: true,
-  imports: [CdkDrag, CdkDropList, TaskCard],
+  imports: [CdkDrag, CdkDropList, TaskCard, TranslatePipe],
   selector: 'app-board-column',
   styleUrl: './board-column.scss',
   templateUrl: './board-column.html',

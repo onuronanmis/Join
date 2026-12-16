@@ -8,7 +8,7 @@ export type TaskCategory = 'technical-task' | 'user-story';
 
 export interface TaskOption<T> {
   value: T;
-  label: string;
+  labelKey: string;
 }
 
 export interface Task {

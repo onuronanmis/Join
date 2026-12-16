@@ -16,12 +16,12 @@
 
     <div class="actions">
       <button appButton variant="secondary" type="button" autofocus (click)="cancelled.emit()">
-        Cancel
+        {{ 'confirmDialog.cancel' | translate }}
         <span class="button-icon cancel-icon"></span>
       </button>
 
       <button appButton type="button" (click)="confirmed.emit()">
-        {{ confirmLabel() }}
+        {{ confirmLabel() | translate }}
         <span class="button-icon delete-icon"></span>
       </button>
     </div>

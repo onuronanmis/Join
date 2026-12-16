@@ -1,6 +1,7 @@
 import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map, startWith, switchMap } from 'rxjs';
 import { CATEGORIES } from '../../../../models/task.data';
 import { TaskCategory } from '../../../../models/task.model';
@@ -10,7 +11,7 @@ import { TaskCategory } from '../../../../models/task.model';
     '(document:click)': 'handleDocumentClick($event)',
     '(keydown.escape)': 'handleEscape($event)',
   },
-  imports: [],
+  imports: [TranslatePipe],
   selector: 'app-category-select',
   styleUrl: './category-select.scss',
   templateUrl: './category-select.html',
@@ -43,9 +44,9 @@ export class CategorySelect {
   /** Whether the field was touched and is invalid. */
   protected readonly hasError = computed(() => this.controlState().hasError);
 
-  /** The label of the selected category, if there is one. */
-  protected readonly selectedLabel = computed(
-    () => CATEGORIES.find((category) => category.value === this.selectedValue())?.label,
+  /** The translation key of the selected category, if there is one. */
+  protected readonly selectedLabelKey = computed(
+    () => CATEGORIES.find((category) => category.value === this.selectedValue())?.labelKey,
   );
 
   /**

@@ -1,4 +1,4 @@
-<p class="menu-title">Move to</p>
+<p class="menu-title">{{ 'moveMenu.title' | translate }}</p>
 
 <ul class="menu-list">
   @for (target of targets(); track target.value) {
@@ -10,7 +10,7 @@
           alt=""
           [src]="'/assets/icons/board_move_' + target.direction + '.svg'"
         />
-        {{ target.label }}
+        {{ target.labelKey | translate }}
       </button>
     </li>
   }

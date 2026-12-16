@@ -1,9 +1,10 @@
 import { Component, computed, input, output } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { TASK_STATUSES } from '../../../../shared/models/task.data';
 import { TaskStatus } from '../../../../shared/models/task.model';
 
 @Component({
-  imports: [],
+  imports: [TranslatePipe],
   selector: 'app-move-menu',
   styleUrl: './move-menu.scss',
   templateUrl: './move-menu.html',

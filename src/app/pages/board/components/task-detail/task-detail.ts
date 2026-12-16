@@ -9,6 +9,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CanLeave } from '../../../../core/guards/unsaved-changes';
 import { ContactService } from '../../../../core/services/contact.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
@@ -27,7 +28,7 @@ import { isOverdue } from '../../overdue';
     '(document:keydown)': 'handleKeydown($event)',
     '(keydown.escape)': 'handleEscape($event)',
   },
-  imports: [Avatar, ConfirmDialog, Overlay, TaskForm],
+  imports: [Avatar, ConfirmDialog, Overlay, TaskForm, TranslatePipe],
   selector: 'app-task-detail',
   styleUrl: './task-detail.scss',
   templateUrl: './task-detail.html',
@@ -47,16 +48,18 @@ export class TaskDetail implements CanLeave {
   private readonly contactsList = viewChild<ElementRef<HTMLElement>>('contactsList');
   private readonly overlay = viewChild.required(Overlay);
 
-  /** The display name of the task category. */
-  protected readonly categoryLabel = computed(
+  /** The translation key of the task category. */
+  protected readonly categoryLabelKey = computed(
     () =>
-      CATEGORIES.find(({ value }) => value === this.task().category)?.label ?? this.task().category,
+      CATEGORIES.find(({ value }) => value === this.task().category)?.labelKey ??
+      this.task().category,
   );
 
-  /** The display name of the task priority. */
-  protected readonly priorityLabel = computed(
+  /** The translation key of the task priority. */
+  protected readonly priorityLabelKey = computed(
     () =>
-      PRIORITIES.find(({ value }) => value === this.task().priority)?.label ?? this.task().priority,
+      PRIORITIES.find(({ value }) => value === this.task().priority)?.labelKey ??
+      this.task().priority,
   );
 
   /** The due date as `dd/mm/yyyy`. */

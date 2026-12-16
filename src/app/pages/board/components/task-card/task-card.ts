@@ -1,4 +1,5 @@
 import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ContactService } from '../../../../core/services/contact.service';
 import { TaskService } from '../../../../core/services/task.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
@@ -13,7 +14,7 @@ import { isOverdue } from '../../overdue';
     '(document:pointerdown)': 'handleDocumentPointerDown($event)',
     '(document:keydown.escape)': 'handleEscape()',
   },
-  imports: [Avatar, MoveMenu],
+  imports: [Avatar, MoveMenu, TranslatePipe],
   selector: 'app-task-card',
   styleUrl: './task-card.scss',
   templateUrl: './task-card.html',
@@ -28,15 +29,17 @@ export class TaskCard {
 
   protected readonly isMoveMenuOpen = signal(false);
 
-  /** The display name of the task category. */
-  protected readonly categoryLabel = computed(
-    () => CATEGORIES.find((category) => category.value === this.task().category)?.label,
+  /** The translation key of the task category. */
+  protected readonly categoryLabelKey = computed(
+    () =>
+      CATEGORIES.find((category) => category.value === this.task().category)?.labelKey ??
+      this.task().category,
   );
 
-  /** The display name of the task priority, used as alt text of the priority icon. */
-  protected readonly priorityLabel = computed(
+  /** The translation key of the task priority, used in the alt text of the priority icon. */
+  protected readonly priorityLabelKey = computed(
     () =>
-      PRIORITIES.find((priority) => priority.value === this.task().priority)?.label ??
+      PRIORITIES.find((priority) => priority.value === this.task().priority)?.labelKey ??
       this.task().priority,
   );
 
