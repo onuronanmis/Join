@@ -9,6 +9,7 @@ import {
   untracked,
 } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ContactService } from '../../../core/services/contact.service';
 import { Contact } from '../../models/contact.model';
 import {
@@ -23,10 +24,10 @@ import { Button } from '../button/button';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { FormError } from '../form-error/form-error';
 import { UnsavedChanges } from '../overlay/unsaved-changes';
-import { ERROR_MESSAGES, NO_ERRORS } from './contact-form.data';
+import { ERROR_KEYS, NO_ERRORS } from './contact-form.data';
 
 @Component({
-  imports: [ReactiveFormsModule, Avatar, Button, ConfirmDialog, FormError],
+  imports: [ReactiveFormsModule, TranslatePipe, Avatar, Button, ConfirmDialog, FormError],
   providers: [{ provide: UnsavedChanges, useExisting: ContactForm }],
   selector: 'app-contact-form',
   styleUrl: './contact-form.scss',
@@ -77,14 +78,14 @@ export class ContactForm implements UnsavedChanges {
   });
 
   /**
-   * Updates the error message of a field. Runs on blur, so new messages never appear while typing.
+   * Updates the error key of a field. Runs on blur, so new messages never appear while typing.
    * @param field The name of the form field.
    */
   protected updateError(field: 'name' | 'email' | 'phone'): void {
     const [errorKey] = Object.keys(this.form.controls[field].errors ?? {});
-    const message = errorKey ? ERROR_MESSAGES[errorKey] : '';
+    const key = errorKey ? ERROR_KEYS[errorKey] : '';
 
-    this.errors.update((errors) => ({ ...errors, [field]: message }));
+    this.errors.update((errors) => ({ ...errors, [field]: key }));
   }
 
   /**

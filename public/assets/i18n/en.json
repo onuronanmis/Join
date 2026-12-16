@@ -160,5 +160,43 @@
     "heading": "Discard changes?",
     "message": "Your changes have not been saved and will be lost.",
     "confirm": "Discard"
+  },
+  "contacts": {
+    "title": "Contacts",
+    "subtitle": "Better with a team",
+    "backToList": "Back to contact list",
+    "addTitle": "Add contact",
+    "editTitle": "Edit contact",
+    "addSubtitle": "Tasks are better with a team!"
+  },
+  "contactList": {
+    "add": "Add new contact",
+    "you": "(You)"
+  },
+  "contactDetail": {
+    "edit": "Edit",
+    "delete": "Delete",
+    "information": "Contact Information",
+    "email": "Email",
+    "phone": "Phone",
+    "options": "Contact options"
+  },
+  "contactForm": {
+    "name": "Name",
+    "email": "Email",
+    "phone": "Phone",
+    "delete": "Delete",
+    "cancel": "Cancel",
+    "create": "Create contact",
+    "save": "Save",
+    "required": "This field is required.",
+    "nameFormat": "Enter first and last name without numbers.",
+    "emailFormat": "Enter a valid email address.",
+    "emailTaken": "This email is already in use.",
+    "phoneFormat": "Digits only, optional + first."
+  },
+  "deleteContactDialog": {
+    "heading": "Delete {{ name }}?",
+    "message": "The contact will also be removed from all tasks. This cannot be undone."
   }
 }
