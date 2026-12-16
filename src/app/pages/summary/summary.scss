@@ -1,23 +1,23 @@
 @use 'mixins' as *;
 
 .content {
-  padding-top: 6.875rem;
-  padding-left: 6rem;
+  padding: 6.875rem 2rem 1rem 6rem;
 
   @include below-desktop {
-    padding-top: 3rem;
-    padding-inline: 1rem;
+    padding: 3rem 1rem 1rem;
   }
 }
 
 .overview {
-  display: flex;
-  align-items: center;
-  gap: clamp(2rem, 6vw, 5rem);
+  margin-top: 3.5rem;
 
-  @include below-desktop {
-    flex-direction: column;
-    align-items: flex-start;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+
+  @include below-tablet {
+    margin-top: 2.5rem;
   }
 }
 
@@ -27,7 +27,9 @@
   color: var(--color-text-strong);
 
   display: flex;
+  flex: 1 1 18rem;
   flex-direction: column;
+  gap: 0.1875rem;
 
   @include below-desktop {
     display: none;
@@ -37,41 +39,42 @@
 .greeting-name {
   font-size: var(--font-size-display);
   font-weight: 700;
-  color: var(--color-accent);
+  color: var(--color-interactive);
   overflow-wrap: anywhere;
 }
 
 .intro {
   position: fixed;
-  inset: 0;
-  z-index: 100;
+  inset: var(--header-height-mobile) 0 var(--footer-height);
   padding-inline: 1rem;
+  visibility: hidden;
 
   background-color: var(--color-page);
 
-  display: none;
+  display: flex;
   align-items: center;
   justify-content: center;
-  animation: fade-out 1.2s ease-in forwards;
+  animation: fade-out 0.4s ease-in 1.2s forwards;
 
   @media (prefers-reduced-motion: reduce) {
     animation-timing-function: steps(1, end);
   }
 
   @include below-desktop {
-    display: flex;
+    visibility: visible;
   }
 }
 
 .intro-greeting {
   font-size: var(--font-size-xxl);
-  font-weight: 500;
+  font-weight: 400;
   color: var(--color-text-strong);
   text-align: center;
 
   display: flex;
   flex-direction: column;
   align-items: center;
+  gap: 0.1875rem;
 }
 
 .intro-greeting .greeting-name {
@@ -79,12 +82,7 @@
 }
 
 @keyframes fade-out {
-  0%,
-  60% {
-    opacity: 1;
-  }
-
-  100% {
+  to {
     opacity: 0;
   }
 }
@@ -92,15 +90,13 @@
 .tiles {
   display: grid;
   grid-template-columns: repeat(6, 1fr);
+  flex-shrink: 0;
   gap: 1.75rem;
   width: 35rem;
   max-width: 100%;
-  margin-top: 3.5rem;
 
   @include below-tablet {
-    gap: 0.75rem;
-    width: 100%;
-    margin-top: 1.5rem;
+    gap: 1.125rem clamp(0.75rem, 5.6vw, 1.5rem);
   }
 }
 
@@ -115,11 +111,13 @@
   box-shadow: var(--shadow-footer);
   transition:
     background-color var(--transition),
+    box-shadow var(--transition),
     transform var(--transition);
 
   @include hover {
-    transform: scale(1.03);
+    transform: scale(var(--hover-scale));
     background-color: var(--color-brand);
+    box-shadow: var(--shadow-button);
 
     .count,
     .label,
@@ -139,37 +137,53 @@
   @include focus-ring;
 
   @include below-tablet {
-    min-width: 0;
-    height: 7.5rem;
+    height: 6.875rem;
+    border-radius: var(--element-radius-xl);
   }
 }
 
 .tile-status {
+  --hover-scale: 1.07;
+
   grid-column: span 3;
   gap: 1.125rem;
+  width: calc(100% - 0.125rem);
+
+  &:nth-child(2) {
+    justify-self: end;
+  }
 
   @include below-tablet {
-    gap: 0.5rem;
+    gap: 0.625rem;
+    width: 100%;
   }
 }
 
 .tile-urgent {
+  --hover-scale: 1.03;
+
   grid-column: span 6;
-  justify-content: space-evenly;
+  gap: 3.75rem;
 
   @include below-tablet {
-    padding-inline: 0.75rem;
+    gap: clamp(0.75rem, 4.4vw, 1.1875rem);
+    margin-top: 0.75rem;
   }
 }
 
 .tile-small {
+  --hover-scale: 1.095;
+
   grid-column: span 2;
   flex-direction: column;
-  gap: 0.25rem;
   text-align: center;
 
+  .label {
+    max-width: 6.5em;
+  }
+
   @include below-tablet {
-    padding-inline: 0.25rem;
+    height: 7.25rem;
   }
 }
 
@@ -179,7 +193,7 @@
   gap: 1.125rem;
 
   @include below-tablet {
-    gap: 0.5rem;
+    gap: clamp(0.5rem, 4.2vw, 1.125rem);
   }
 }
 
@@ -206,14 +220,19 @@
     background-color: var(--color-priority-urgent);
   }
 
-  @include below-tablet {
-    width: 3rem;
-    height: 3rem;
-
-    &.is-urgent {
-      width: 2.75rem;
-      height: 2.75rem;
+  &,
+  &.is-urgent {
+    @include below-tablet {
+      width: 2.5rem;
+      height: 2.5rem;
     }
+  }
+}
+
+.icon-circle img {
+  @include below-tablet {
+    width: 23px;
+    height: auto;
   }
 }
 
@@ -228,12 +247,22 @@
   width: 25px;
   height: 25px;
   mask-image: url('/assets/icons/summary_to_do.svg');
+
+  @include below-tablet {
+    width: 16px;
+    height: 16px;
+  }
 }
 
 .icon-done {
   width: 37px;
   height: 30px;
   mask-image: url('/assets/icons/summary_done.svg');
+
+  @include below-tablet {
+    width: 21px;
+    height: 17px;
+  }
 }
 
 .count {
@@ -243,37 +272,43 @@
   color: var(--color-text);
 
   @include below-tablet {
-    font-size: var(--font-size-xxl);
+    font-size: clamp(var(--font-size-xxl), 11vw, var(--font-size-h2));
   }
 }
 
 .label {
   font-size: var(--font-size-l);
   color: var(--color-text-strong);
-  overflow-wrap: anywhere;
 
   @include below-tablet {
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-m-fluid);
+  }
+}
+
+.tile-urgent .label {
+  font-size: var(--font-size-m);
+
+  @include below-tablet {
+    font-size: var(--font-size-m-fluid);
   }
 }
 
 .deadline {
   display: flex;
   flex-direction: column;
-  gap: 0.75rem;
+  gap: 0.8125rem;
   align-self: stretch;
   justify-content: center;
   padding-left: 3.75rem;
 
   border-left: 2px solid var(--color-border);
-  margin-block: 2.25rem;
+  margin-block: 2.0625rem;
   color: var(--color-text-strong);
 
   @include below-tablet {
-    gap: 0.25rem;
-    min-width: 0;
-    padding-left: 0.75rem;
-    margin-block: 1.5rem;
+    gap: 0.5rem;
+    padding-left: clamp(0.75rem, 4.4vw, 1.1875rem);
+    margin-block: 1.3125rem;
   }
 }
 
@@ -282,7 +317,7 @@
   font-weight: 700;
 
   @include below-tablet {
-    font-size: var(--font-size-m);
+    font-size: var(--font-size-m-fluid);
   }
 }
 
@@ -290,6 +325,6 @@
   font-size: var(--font-size-m);
 
   @include below-tablet {
-    font-size: var(--font-size-s);
+    font-size: var(--font-size-m-fluid);
   }
 }
