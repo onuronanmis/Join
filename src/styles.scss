@@ -8,6 +8,19 @@ body {
   background-color: var(--color-page);
 }
 
+:root {
+  view-transition-name: none;
+}
+
+::view-transition {
+  pointer-events: none;
+}
+
+::view-transition-group(*) {
+  animation-duration: var(--card-motion-duration);
+  animation-timing-function: ease-in-out;
+}
+
 .content {
   max-width: 90rem;
 }

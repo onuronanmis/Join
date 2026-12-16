@@ -8,26 +8,30 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { CanLeave } from '../../core/guards/unsaved-changes';
 import { ContactService } from '../../core/services/contact.service';
 import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-dialog';
 import { ContactForm } from '../../shared/components/contact-form/contact-form';
 import { Overlay } from '../../shared/components/overlay/overlay';
 import { PageTitle } from '../../shared/components/page-title/page-title';
+import { getShortcut } from '../../shared/keyboard';
 import { Contact } from '../../shared/models/contact.model';
 import { ContactDetail } from './components/contact-detail/contact-detail';
 import { ContactList } from './components/contact-list/contact-list';
 
 @Component({
+  host: { '(document:keydown)': 'handleKeydown($event)' },
   imports: [ConfirmDialog, ContactDetail, ContactForm, ContactList, Overlay, PageTitle],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
 })
-export class Contacts {
+export class Contacts implements CanLeave {
   private readonly contactService = inject(ContactService);
   private readonly injector = inject(Injector);
   private readonly contactList = viewChild.required(ContactList);
   private readonly backButton = viewChild<ElementRef<HTMLButtonElement>>('backButton');
+  private readonly overlay = viewChild(Overlay);
 
   protected readonly contacts = this.contactService.contacts;
 
@@ -48,6 +52,22 @@ export class Contacts {
   protected readonly overlayTitle = computed(() =>
     this.editedContact() ? 'Edit contact' : 'Add contact',
   );
+
+  canLeave(): boolean | Promise<boolean> {
+    return this.overlay()?.canLeave() ?? true;
+  }
+
+  protected handleKeydown(event: KeyboardEvent): void {
+    if (this.isOverlayOpen() || this.contactToDelete()) return;
+    const shortcut = getShortcut(event);
+    const contact = this.selectedContact();
+
+    if (shortcut === 'n') this.openAddOverlay();
+    else if (shortcut === 'e' && contact) this.openEditOverlay(contact);
+    else if (shortcut === 'delete' && contact) this.contactToDelete.set(contact);
+    else return;
+    event.preventDefault();
+  }
 
   /**
    * Shows the details of a contact and focuses the back button on mobile.

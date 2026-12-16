@@ -3,6 +3,7 @@
 $initials-size: 3.5rem;
 $initials-size-mobile: 2.5rem;
 $initials-border: 0.1875rem;
+$initials-border-mobile: 0.125rem;
 
 .header-bar {
   position: relative;
@@ -227,6 +228,7 @@ $initials-border: 0.1875rem;
   .initials-button {
     width: $initials-size-mobile;
     height: $initials-size-mobile;
+    border-width: $initials-border-mobile;
     font-size: var(--font-size-m);
   }
 }

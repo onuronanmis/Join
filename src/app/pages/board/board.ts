@@ -1,12 +1,15 @@
 import { CdkDropListGroup } from '@angular/cdk/drag-drop';
 import { BreakpointObserver } from '@angular/cdk/layout';
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { CanLeave } from '../../core/guards/unsaved-changes';
+import { CardMotionService } from '../../core/services/card-motion';
 import { TaskService } from '../../core/services/task.service';
 import { Button } from '../../shared/components/button/button';
 import { Overlay } from '../../shared/components/overlay/overlay';
 import { TaskForm } from '../../shared/components/task-form/task-form';
+import { getShortcut } from '../../shared/keyboard';
 import { TASK_STATUSES } from '../../shared/models/task.data';
 import { Task, TaskStatus } from '../../shared/models/task.model';
 import { BoardColumn } from './components/board-column/board-column';
@@ -14,17 +17,22 @@ import { TaskDetail } from './components/task-detail/task-detail';
 const BELOW_DESKTOP = '(width < 1024px)';
 
 @Component({
+  host: { '(document:keydown)': 'handleKeydown($event)' },
   imports: [BoardColumn, Button, CdkDropListGroup, Overlay, TaskForm, TaskDetail],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',
 })
-export class Board {
+export class Board implements CanLeave {
   private readonly router = inject(Router);
   private readonly taskService = inject(TaskService);
+  private readonly movedTaskIds = inject(CardMotionService).movedTaskIds;
   private readonly tasks = this.taskService.tasks;
   private readonly loadState = this.taskService.loadState;
   private readonly belowDesktop = toSignal(inject(BreakpointObserver).observe(BELOW_DESKTOP));
+  private readonly addTaskOverlay = viewChild(Overlay);
+  private readonly taskDetail = viewChild(TaskDetail);
+  private readonly searchInput = viewChild.required<ElementRef<HTMLInputElement>>('search');
 
   /** Whether the viewport is narrower than the desktop breakpoint. */
   protected readonly isBelowDesktop = computed(() => this.belowDesktop()?.matches ?? false);
@@ -38,6 +46,12 @@ export class Board {
   /** The task shown in the detail overlay, if one is selected. */
   protected readonly selectedTask = computed(() =>
     this.tasks().find((task) => task.id === this.selectedTaskId()),
+  );
+
+  private readonly isOverlayOpen = computed(() => !!this.newTaskStatus() || !!this.selectedTask());
+
+  protected readonly glidingTaskIds = computed(() =>
+    this.isOverlayOpen() ? [] : this.movedTaskIds(),
   );
 
   /** The tasks whose title or description contains the search term. */
@@ -65,6 +79,32 @@ export class Board {
       tasks: this.filteredTasks().filter((task) => task.status === status.value),
     })),
   );
+
+  canLeave(): boolean | Promise<boolean> {
+    return (this.taskDetail() ?? this.addTaskOverlay())?.canLeave() ?? true;
+  }
+
+  protected handleKeydown(event: KeyboardEvent): void {
+    if (this.isOverlayOpen()) return;
+    const shortcut = getShortcut(event);
+
+    if (shortcut === 'n') this.openAddTask('todo');
+    else if (shortcut === '/' || shortcut === 'ctrl+k') this.focusSearch();
+    else return;
+    event.preventDefault();
+  }
+
+  private focusSearch(): void {
+    const input = this.searchInput().nativeElement;
+    input.focus();
+    input.select();
+  }
+
+  protected handleSearchEscape(input: HTMLInputElement): void {
+    if (!input.value) return input.blur();
+    input.value = '';
+    this.searchTerm.set('');
+  }
 
   /**
    * Opens the add task overlay, or the add task page on smaller screens.

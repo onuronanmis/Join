@@ -20,6 +20,10 @@
   height: auto;
 }
 
+.login-logo-white {
+  display: none;
+}
+
 /* Card */
 .login-card {
   display: flex;
@@ -190,6 +194,42 @@
   @include focus-ring;
 }
 
+/* Start animation */
+:host(.intro-active) {
+  .login-logo {
+    z-index: 1;
+    animation: logo-move-to-corner 1s ease-in-out 0.5s both;
+  }
+
+  .login-card,
+  .sign-up-hint,
+  .login-footer {
+    animation: content-fade-in 0.4s ease-out 1.5s both;
+  }
+}
+
+@keyframes logo-move-to-corner {
+  from {
+    top: 50%;
+    left: 50%;
+    width: 17.125rem;
+    translate: -50% -50%;
+  }
+}
+
+@keyframes content-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-fade-out {
+  to {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
 /* Responsive */
 @include below-desktop {
   .login-logo {
@@ -253,5 +293,27 @@
 
   .legal-list {
     gap: 1rem;
+  }
+
+  :host(.intro-active) {
+    .login-page::before {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      background-color: var(--color-brand);
+      content: '';
+      animation: intro-fade-out 0.4s ease-out 1.2s both;
+    }
+
+    .login-logo {
+      z-index: 2;
+    }
+
+    .login-logo-white {
+      display: block;
+      animation:
+        logo-move-to-corner 1s ease-in-out 0.5s both,
+        intro-fade-out 0.4s ease-out 1.2s both;
+    }
   }
 }

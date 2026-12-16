@@ -1,4 +1,11 @@
-<form class="contact-form" [formGroup]="form" (ngSubmit)="save()" novalidate>
+<form
+  class="contact-form"
+  [formGroup]="form"
+  (ngSubmit)="save()"
+  (keydown.control.enter)="$event.preventDefault(); save()"
+  (keydown.meta.enter)="$event.preventDefault(); save()"
+  novalidate
+>
   <app-avatar [name]="contact()?.name ?? ''" [color]="contact()?.color ?? ''" size="large" />
 
   <div class="contact-form-fields">
