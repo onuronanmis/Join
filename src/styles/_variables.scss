@@ -44,7 +44,7 @@
   --color-text-menu: #cdcdcd;
   // Muted text: placeholders, task descriptions, field icons
   --color-text-muted: #686868;
-  // Faint text: subtask input placeholder
+  // Faint text: placeholders on log in and sign up
   --color-text-faint: #d1d1d1;
 
   // Background of the empty column hint
@@ -52,13 +52,13 @@
   // Fill of the "+N" avatar for hidden assignees
   --color-avatar-more: #686868;
 
-  // Default border: inputs, selects, dividers, avatar placeholder
+  // Default border: log in and sign up fields, dividers, avatar placeholder
   --color-border: #d1d1d1;
   // Hover border of the search field, inputs and selects
   --color-border-subtle: #e7e7e7;
   // Subtask dividers, drag placeholder outline
   --color-border-muted: #a8a8a8;
-  // Search field, empty column hint, form column divider, contact form inputs
+  // Search field, inputs, selects, empty column hint, form column divider
   --color-border-strong: #686868;
 
   // Scrollbar thumb

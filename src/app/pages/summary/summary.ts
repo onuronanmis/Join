@@ -1,5 +1,6 @@
 import { Component, computed, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { AuthService } from '../../core/services/auth';
 import { TaskService } from '../../core/services/task.service';
 import { PageTitle } from '../../shared/components/page-title/page-title';
 import { TaskStatus } from '../../shared/models/task.model';
@@ -19,13 +20,17 @@ const DEADLINE_FORMAT: Intl.DateTimeFormatOptions = {
 export class Summary {
   private readonly tasks = inject(TaskService).tasks;
 
+  protected readonly userName = inject(AuthService).userName;
+
+  protected readonly greeting = this.getGreeting(new Date().getHours());
+
   private readonly openTasks = computed(() =>
     this.tasks().filter((task) => task.status !== 'done'),
   );
 
   protected readonly statusTiles = computed(() => [
-    { label: 'To-do', count: this.countByStatus('todo'), icon: '/assets/icons/summary_to_do.svg' },
-    { label: 'Done', count: this.countByStatus('done'), icon: '/assets/icons/summary_done.svg' },
+    { label: 'To-do', count: this.countByStatus('todo'), iconClass: 'icon-to-do' },
+    { label: 'Done', count: this.countByStatus('done'), iconClass: 'icon-done' },
   ]);
 
   protected readonly smallTiles = computed(() => [
@@ -44,6 +49,12 @@ export class Summary {
       .sort();
     return nextDate ? this.formatDeadline(nextDate) : null;
   });
+
+  private getGreeting(hour: number): string {
+    if (hour < 12) return 'Good morning';
+    if (hour < 18) return 'Good afternoon';
+    return 'Good evening';
+  }
 
   private countByStatus(status: TaskStatus): number {
     return this.tasks().filter((task) => task.status === status).length;
