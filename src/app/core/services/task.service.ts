@@ -83,7 +83,7 @@ export class TaskService {
       const id = await this.insertTask(task);
       const created = await this.completeNewTask(id, task);
       this.upsertTask(created);
-      this.toastService.showToast('Task added to board', '/assets/icons/navbar_board.svg');
+      this.toastService.showToast('toast.taskAdded', '/assets/icons/navbar_board.svg');
       return created;
     }, null);
   }
@@ -100,7 +100,7 @@ export class TaskService {
       await this.saveRelations(id, changes);
       const updated = await this.fetchTask(id);
       this.patchTask(id, updated);
-      this.toastService.showToast('Task updated');
+      this.toastService.showToast('toast.taskUpdated');
       return updated;
     }, null);
   }
@@ -147,7 +147,7 @@ export class TaskService {
     return this.runSaving<boolean>(async () => {
       await this.removeTask(id);
       this.tasks.update((tasks) => tasks.filter((task) => task.id !== id));
-      this.toastService.showToast('Task deleted');
+      this.toastService.showToast('toast.taskDeleted');
       return true;
     }, false);
   }
@@ -378,6 +378,6 @@ export class TaskService {
 
   /** Shows the general error toast. */
   private showError(): void {
-    this.toastService.showToast('Something went wrong. Please try again.');
+    this.toastService.showToast('toast.error');
   }
 }

@@ -66,7 +66,7 @@ export class ContactService {
       const newContact = { ...this.normalizeContact(contact), color: this.pickAvatarColor() };
       const created = await this.insertContact(newContact);
       this.upsertContact(created);
-      this.toastService.showToast('Contact successfully created');
+      this.toastService.showToast('toast.contactCreated');
       return created;
     }, null);
   }
@@ -83,7 +83,7 @@ export class ContactService {
       this.contacts.update((contacts) =>
         contacts.map((contact) => (contact.id === id ? updated : contact)),
       );
-      this.toastService.showToast('Contact successfully updated');
+      this.toastService.showToast('toast.contactUpdated');
       return updated;
     }, null);
   }
@@ -98,7 +98,7 @@ export class ContactService {
       await this.removeContact(id);
       this.contacts.update((contacts) => contacts.filter((contact) => contact.id !== id));
       this.taskService.removeAssignee(id);
-      this.toastService.showToast('Contact successfully deleted');
+      this.toastService.showToast('toast.contactDeleted');
       return true;
     }, false);
   }
@@ -237,6 +237,6 @@ export class ContactService {
 
   /** Shows the general error toast. */
   private showError(): void {
-    this.toastService.showToast('Something went wrong. Please try again.');
+    this.toastService.showToast('toast.error');
   }
 }
