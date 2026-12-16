@@ -35,12 +35,16 @@
     "legalNotice": "Legal Notice",
     "privacyPolicy": "Privacy Policy",
     "appearance": "Appearance",
+    "language": "Language",
     "logOut": "Log out"
   },
   "theme": {
     "light": "Light",
     "dark": "Dark",
     "system": "System"
+  },
+  "languageSwitch": {
+    "label": "Language"
   },
   "landscapeBlocker": {
     "title": "Please rotate your device",

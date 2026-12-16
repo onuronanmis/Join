@@ -41,5 +41,10 @@
         >{{ 'navbar.legalNotice' | translate }}</a
       >
     </li>
+    @if (authService.isLoggedOut()) {
+      <li class="legal-language">
+        <app-language-switch [isInverse]="true" />
+      </li>
+    }
   </ul>
 </nav>

@@ -2,16 +2,17 @@ import { Component, computed, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth';
+import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
 import { LOG_IN_ITEM, NAVIGATION_ITEMS } from '../navigation-items.data';
 
 @Component({
-  imports: [RouterLink, RouterLinkActive, TranslatePipe],
+  imports: [LanguageSwitch, RouterLink, RouterLinkActive, TranslatePipe],
   selector: 'app-navbar',
   styleUrl: './navbar.scss',
   templateUrl: './navbar.html',
 })
 export class Navbar {
-  private readonly authService = inject(AuthService);
+  protected readonly authService = inject(AuthService);
   protected readonly navigationItems = computed(() =>
     this.authService.isLoggedOut() ? [LOG_IN_ITEM] : NAVIGATION_ITEMS,
   );

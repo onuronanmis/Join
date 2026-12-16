@@ -29,7 +29,7 @@
           animate.enter="user-menu-enter"
           animate.leave="user-menu-leave"
         >
-          <ul class="user-menu-list menu-view" [class.is-hidden]="isAppearanceOpen()">
+          <ul class="user-menu-list menu-view" [class.is-hidden]="activeView() !== null">
             <li class="user-menu-help">
               <a class="user-menu-link" routerLink="/help" (click)="closeMenu()">{{
                 'header.help' | translate
@@ -50,9 +50,20 @@
                 #appearanceButton
                 class="user-menu-link menu-row"
                 type="button"
-                (click)="openAppearance()"
+                (click)="openView('appearance')"
               >
                 {{ 'header.appearance' | translate }}
+                <span class="chevron-icon" aria-hidden="true"></span>
+              </button>
+            </li>
+            <li>
+              <button
+                #languageButton
+                class="user-menu-link menu-row"
+                type="button"
+                (click)="openView('language')"
+              >
+                {{ 'header.language' | translate }}
                 <span class="chevron-icon" aria-hidden="true"></span>
               </button>
             </li>
@@ -62,12 +73,12 @@
               </button>
             </li>
           </ul>
-          <div class="menu-view" [class.is-hidden]="!isAppearanceOpen()">
-            <button class="user-menu-link menu-row" type="button" (click)="closeAppearance()">
+          <div class="menu-view" [class.is-hidden]="activeView() !== 'appearance'">
+            <button class="user-menu-link menu-row" type="button" (click)="closeView()">
               <span class="back-icon" aria-hidden="true"></span>
               {{ 'header.appearance' | translate }}
             </button>
-            <fieldset class="theme-list">
+            <fieldset class="choice-list">
               <legend class="visually-hidden">{{ 'header.appearance' | translate }}</legend>
               @for (option of themeOptions; track option.value) {
                 <label class="user-menu-link menu-row menu-choice">
@@ -86,8 +97,34 @@
               }
             </fieldset>
           </div>
+          <div class="menu-view" [class.is-hidden]="activeView() !== 'language'">
+            <button class="user-menu-link menu-row" type="button" (click)="closeView()">
+              <span class="back-icon" aria-hidden="true"></span>
+              {{ 'header.language' | translate }}
+            </button>
+            <fieldset class="choice-list">
+              <legend class="visually-hidden">{{ 'header.language' | translate }}</legend>
+              @for (option of languageOptions; track option.code) {
+                <label class="user-menu-link menu-row menu-choice" [attr.lang]="option.code">
+                  <input
+                    #languageInput
+                    class="visually-hidden"
+                    type="radio"
+                    name="language"
+                    [value]="option.code"
+                    [checked]="languageService.language() === option.code"
+                    (change)="languageService.setLanguage(option.code)"
+                  />
+                  {{ option.name }}
+                  <span class="check-icon" aria-hidden="true"></span>
+                </label>
+              }
+            </fieldset>
+          </div>
         </nav>
       }
     </div>
+  } @else {
+    <app-language-switch class="header-language" />
   }
 </header>

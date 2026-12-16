@@ -35,12 +35,16 @@
     "legalNotice": "Impressum",
     "privacyPolicy": "Datenschutz",
     "appearance": "Darstellung",
+    "language": "Sprache",
     "logOut": "Abmelden"
   },
   "theme": {
     "light": "Hell",
     "dark": "Dunkel",
     "system": "System"
+  },
+  "languageSwitch": {
+    "label": "Sprache"
   },
   "landscapeBlocker": {
     "title": "Bitte drehe dein Gerät",

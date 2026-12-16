@@ -35,6 +35,10 @@ $initials-border-mobile: 0.125rem;
   gap: 1rem;
 }
 
+.header-language {
+  display: none;
+}
+
 .help-link {
   display: flex;
   border-radius: 50%;
@@ -134,7 +138,7 @@ $initials-border-mobile: 0.125rem;
   gap: 0.5rem;
 }
 
-.theme-list {
+.choice-list {
   margin: 0;
   padding: 0;
   border: unset;
@@ -223,6 +227,10 @@ $initials-border-mobile: 0.125rem;
 
   .header-logo {
     display: block;
+  }
+
+  .header-language {
+    display: inline-flex;
   }
 
   .initials-button {
