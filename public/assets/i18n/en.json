@@ -1,0 +1,13 @@
+{
+  "pageTitle": {
+    "logIn": "Log in",
+    "signUp": "Sign up",
+    "summary": "Summary",
+    "addTask": "Add Task",
+    "board": "Board",
+    "contacts": "Contacts",
+    "privacyPolicy": "Privacy Policy",
+    "legalNotice": "Legal Notice",
+    "help": "Help"
+  }
+}
