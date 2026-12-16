@@ -1,102 +1,206 @@
-<app-text-page heading="Help" [isBackVisibleOnDesktop]="true">
-  <div class="sections">
-    <p>
-      Welcome to the help page for <span class="highlight">Join</span>, your guide to using our
-      kanban project management tool. Here, we'll provide an overview of what
-      <span class="highlight">Join</span> is, how it can benefit you, and how to use it.
-    </p>
-
-    <section>
-      <h2 class="subtitle">What is Join?</h2>
+<app-text-page [heading]="'pageTitle.help' | translate" [isBackVisibleOnDesktop]="true">
+  @if (language() === 'de') {
+    <div class="sections">
       <p>
-        <span class="highlight">Join</span> is a kanban-based project management tool designed and
-        built by a group of dedicated students as part of their web development bootcamp at the
-        Developer Akademie.
+        Willkommen auf der Hilfeseite von <span class="highlight">Join</span>, deinem Leitfaden für
+        unser Kanban-Projektmanagement-Tool. Hier geben wir dir einen Überblick darüber, was
+        <span class="highlight">Join</span> ist, was es dir bringt und wie du es benutzt.
       </p>
-      <p>
-        Kanban, a Japanese term meaning "billboard", is a highly effective method to visualize work,
-        limit work-in-progress, and maximize efficiency (or flow).
-        <span class="highlight">Join</span> leverages the principles of kanban to help users manage
-        their tasks and projects in an intuitive, visual interface.
-      </p>
-      <p>
-        It is important to note that <span class="highlight">Join</span> is designed as an
-        educational exercise and is not intended for extensive business usage. While we strive to
-        ensure the best possible user experience, we cannot guarantee consistent availability,
-        reliability, accuracy, or other aspects of quality regarding
-        <span class="highlight">Join</span>.
-      </p>
-    </section>
 
-    <section>
-      <h2 class="subtitle">How to use it</h2>
-      <p class="guide">
-        Here is a step-by-step guide on how to use <span class="highlight">Join</span>:
-      </p>
-      <ol class="steps">
-        <li class="step">
-          <div class="step-text">
-            <h3 class="step-title">Exploring the Board</h3>
-            <p>
-              When you log in to <span class="highlight">Join</span>, you'll find a default board.
-              This board represents your project and contains four default lists: "To Do", "In
-              Progress", "Await feedback" and "Done".
-            </p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-text">
-            <h3 class="step-title">Creating Contacts</h3>
-            <p>
-              In <span class="highlight">Join</span>, you can add contacts to collaborate on your
-              projects. Go to the "Contacts" section, click on "New contact", and fill in the
-              required information. Once added, these contacts can be assigned tasks and they can
-              interact with the tasks on the board.
-            </p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-text">
-            <h3 class="step-title">Adding Cards</h3>
-            <p>
-              Now that you've added your contacts, you can start adding cards. Cards represent
-              individual tasks. Click the "+" button under the appropriate list to create a new
-              card. Fill in the task details in the card, like task name, description, due date,
-              assignees, etc.
-            </p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-text">
-            <h3 class="step-title">Moving Cards</h3>
-            <p>
-              As the task moves from one stage to another, you can reflect that on the board by
-              dragging and dropping the card from one list to another.
-            </p>
-          </div>
-        </li>
-        <li class="step">
-          <div class="step-text">
-            <h3 class="step-title">Deleting Cards</h3>
-            <p>
-              Once a task is completed, you can either move it to the "Done" list or delete it.
-              Deleting a card will permanently remove it from the board. Please exercise caution
-              when deleting cards, as this action is irreversible.
-            </p>
-            <p>
-              Remember that using <span class="highlight">Join</span> effectively requires
-              consistent updates from you and your team to ensure the board reflects the current
-              state of your project.
-            </p>
-            <p>
-              Have more questions about <span class="highlight">Join</span>? Feel free to contact us
-              at [Your Contact Email]. We're here to help you!
-            </p>
-          </div>
-        </li>
-      </ol>
-    </section>
+      <section>
+        <h2 class="subtitle">Was ist Join?</h2>
+        <p>
+          <span class="highlight">Join</span> ist ein Projektmanagement-Tool auf Kanban-Basis. Es
+          wurde von einer Gruppe engagierter Studierender im Rahmen ihres Web-Development-Bootcamps
+          an der Developer Akademie entworfen und gebaut.
+        </p>
+        <p>
+          Kanban, ein japanischer Begriff für „Anzeigetafel“, ist eine sehr wirksame Methode, Arbeit
+          sichtbar zu machen, laufende Arbeiten zu begrenzen und die Effizienz (den Arbeitsfluss) zu
+          steigern. <span class="highlight">Join</span> nutzt die Prinzipien von Kanban, damit du
+          deine Aufgaben und Projekte in einer intuitiven, visuellen Oberfläche verwalten kannst.
+        </p>
+        <p>
+          Wichtig: <span class="highlight">Join</span> ist als Lernprojekt entstanden und nicht für
+          den umfangreichen geschäftlichen Einsatz gedacht. Wir bemühen uns um die bestmögliche
+          Nutzererfahrung, können aber keine durchgehende Verfügbarkeit, Zuverlässigkeit,
+          Genauigkeit oder andere Qualitätsmerkmale von
+          <span class="highlight">Join</span> garantieren.
+        </p>
+      </section>
 
-    <p class="closing">Enjoy using Join!</p>
-  </div>
+      <section>
+        <h2 class="subtitle">So funktioniert es</h2>
+        <p class="guide">
+          Hier ist eine Schritt-für-Schritt-Anleitung zur Nutzung von
+          <span class="highlight">Join</span>:
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Das Board erkunden</h3>
+              <p>
+                Wenn du dich bei <span class="highlight">Join</span> anmeldest, findest du ein
+                Standard-Board. Es steht für dein Projekt und enthält vier Standardlisten: „Zu
+                erledigen“, „In Arbeit“, „Feedback offen“ und „Erledigt“.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Kontakte anlegen</h3>
+              <p>
+                In <span class="highlight">Join</span> kannst du Kontakte hinzufügen, um gemeinsam
+                an deinen Projekten zu arbeiten. Öffne den Bereich „Kontakte“, klicke auf „Neuer
+                Kontakt“ und fülle die erforderlichen Angaben aus. Danach kannst du den Kontakten
+                Aufgaben zuweisen, und sie können mit den Aufgaben auf dem Board arbeiten.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Karten hinzufügen</h3>
+              <p>
+                Jetzt, da du deine Kontakte angelegt hast, kannst du Karten hinzufügen. Karten
+                stehen für einzelne Aufgaben. Klicke unter der passenden Liste auf die Schaltfläche
+                „+“, um eine neue Karte zu erstellen. Trage die Aufgabendetails in die Karte ein,
+                zum Beispiel Titel, Beschreibung, Fälligkeitsdatum, zugewiesene Kontakte usw.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Karten verschieben</h3>
+              <p>
+                Wenn eine Aufgabe in die nächste Phase wechselt, kannst du das auf dem Board
+                abbilden, indem du die Karte per Drag-and-drop von einer Liste in eine andere
+                ziehst.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Karten löschen</h3>
+              <p>
+                Ist eine Aufgabe erledigt, kannst du sie in die Liste „Erledigt“ verschieben oder
+                löschen. Eine gelöschte Karte wird dauerhaft vom Board entfernt. Sei beim Löschen
+                vorsichtig, denn das lässt sich nicht rückgängig machen.
+              </p>
+              <p>
+                Denk daran: <span class="highlight">Join</span> nützt nur, wenn du und dein Team das
+                Board regelmäßig aktualisiert, damit es den aktuellen Stand eures Projekts zeigt.
+              </p>
+              <p>
+                Hast du weitere Fragen zu <span class="highlight">Join</span>? Schreib uns gern an
+                [Deine Kontakt-E-Mail]. Wir helfen dir gern!
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <p class="closing">Viel Freude mit Join!</p>
+    </div>
+  } @else {
+    <div class="sections">
+      <p>
+        Welcome to the help page for <span class="highlight">Join</span>, your guide to using our
+        kanban project management tool. Here, we'll provide an overview of what
+        <span class="highlight">Join</span> is, how it can benefit you, and how to use it.
+      </p>
+
+      <section>
+        <h2 class="subtitle">What is Join?</h2>
+        <p>
+          <span class="highlight">Join</span> is a kanban-based project management tool designed and
+          built by a group of dedicated students as part of their web development bootcamp at the
+          Developer Akademie.
+        </p>
+        <p>
+          Kanban, a Japanese term meaning "billboard", is a highly effective method to visualize
+          work, limit work-in-progress, and maximize efficiency (or flow).
+          <span class="highlight">Join</span> leverages the principles of kanban to help users
+          manage their tasks and projects in an intuitive, visual interface.
+        </p>
+        <p>
+          It is important to note that <span class="highlight">Join</span> is designed as an
+          educational exercise and is not intended for extensive business usage. While we strive to
+          ensure the best possible user experience, we cannot guarantee consistent availability,
+          reliability, accuracy, or other aspects of quality regarding
+          <span class="highlight">Join</span>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="subtitle">How to use it</h2>
+        <p class="guide">
+          Here is a step-by-step guide on how to use <span class="highlight">Join</span>:
+        </p>
+        <ol class="steps">
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Exploring the Board</h3>
+              <p>
+                When you log in to <span class="highlight">Join</span>, you'll find a default board.
+                This board represents your project and contains four default lists: "To Do", "In
+                Progress", "Await feedback" and "Done".
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Creating Contacts</h3>
+              <p>
+                In <span class="highlight">Join</span>, you can add contacts to collaborate on your
+                projects. Go to the "Contacts" section, click on "New contact", and fill in the
+                required information. Once added, these contacts can be assigned tasks and they can
+                interact with the tasks on the board.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Adding Cards</h3>
+              <p>
+                Now that you've added your contacts, you can start adding cards. Cards represent
+                individual tasks. Click the "+" button under the appropriate list to create a new
+                card. Fill in the task details in the card, like task name, description, due date,
+                assignees, etc.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Moving Cards</h3>
+              <p>
+                As the task moves from one stage to another, you can reflect that on the board by
+                dragging and dropping the card from one list to another.
+              </p>
+            </div>
+          </li>
+          <li class="step">
+            <div class="step-text">
+              <h3 class="step-title">Deleting Cards</h3>
+              <p>
+                Once a task is completed, you can either move it to the "Done" list or delete it.
+                Deleting a card will permanently remove it from the board. Please exercise caution
+                when deleting cards, as this action is irreversible.
+              </p>
+              <p>
+                Remember that using <span class="highlight">Join</span> effectively requires
+                consistent updates from you and your team to ensure the board reflects the current
+                state of your project.
+              </p>
+              <p>
+                Have more questions about <span class="highlight">Join</span>? Feel free to contact
+                us at [Your Contact Email]. We're here to help you!
+              </p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <p class="closing">Enjoy using Join!</p>
+    </div>
+  }
 </app-text-page>
