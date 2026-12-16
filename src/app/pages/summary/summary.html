@@ -45,12 +45,24 @@
     </div>
 
     <p class="greeting">
-      @if (userName()) {
-        {{ greeting }},
-        <span class="greeting-name">{{ userName() }}</span>
-      } @else {
-        {{ greeting }}!
-      }
+      <ng-container [ngTemplateOutlet]="greetingText" />
     </p>
   </div>
 </div>
+
+@if (isIntroVisible()) {
+  <div class="intro" aria-hidden="true" (animationend)="hideIntro()">
+    <p class="intro-greeting">
+      <ng-container [ngTemplateOutlet]="greetingText" />
+    </p>
+  </div>
+}
+
+<ng-template #greetingText>
+  @if (isGuest()) {
+    {{ greeting }}!
+  } @else {
+    {{ greeting }},
+    <span class="greeting-name">{{ userName() }}</span>
+  }
+</ng-template>
