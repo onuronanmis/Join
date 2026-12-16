@@ -14,11 +14,6 @@
   display: flex;
   align-items: center;
   gap: clamp(2rem, 6vw, 5rem);
-
-  @include below-desktop {
-    flex-direction: column;
-    align-items: flex-start;
-  }
 }
 
 .greeting {
@@ -28,6 +23,10 @@
 
   display: flex;
   flex-direction: column;
+
+  @include below-desktop {
+    display: none;
+  }
 }
 
 .greeting-name {
@@ -35,6 +34,54 @@
   font-weight: 700;
   color: var(--color-accent);
   overflow-wrap: anywhere;
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  padding-inline: 1rem;
+
+  background-color: var(--color-page);
+
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: fade-out 1.2s ease-in forwards;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-timing-function: steps(1, end);
+  }
+
+  @include below-desktop {
+    display: flex;
+  }
+}
+
+.intro-greeting {
+  font-size: var(--font-size-xxl);
+  font-weight: 500;
+  color: var(--color-text-strong);
+  text-align: center;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.intro-greeting .greeting-name {
+  font-size: var(--font-size-h2);
+}
+
+@keyframes fade-out {
+  0%,
+  60% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
 }
 
 .tiles {
