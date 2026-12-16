@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CanLeave } from '../../core/guards/unsaved-changes';
 import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-dialog';
 import { TaskForm } from '../../shared/components/task-form/task-form';
@@ -8,7 +9,7 @@ import { TASK_STATUSES } from '../../shared/models/task.data';
 import { TaskStatus } from '../../shared/models/task.model';
 
 @Component({
-  imports: [ConfirmDialog, TaskForm],
+  imports: [ConfirmDialog, TaskForm, TranslatePipe],
   selector: 'app-add-task',
   styleUrl: './add-task.scss',
   templateUrl: './add-task.html',

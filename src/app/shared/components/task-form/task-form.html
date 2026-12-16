@@ -10,7 +10,8 @@
     <div class="form-column">
       <div class="form-field">
         <label class="form-label" for="task-title"
-          >Title<span class="required-mark" aria-hidden="true">*</span></label
+          >{{ 'taskForm.title' | translate
+          }}<span class="required-mark" aria-hidden="true">*</span></label
         >
         <input
           class="form-input"
@@ -19,7 +20,7 @@
           name="title"
           formControlName="title"
           autocomplete="off"
-          placeholder="Enter a title"
+          [placeholder]="'taskForm.titlePlaceholder' | translate"
           aria-required="true"
           [attr.aria-invalid]="!!errors().title"
           aria-describedby="title-error title-count"
@@ -27,25 +28,31 @@
           (blur)="updateError('title')"
         />
         <div class="field-footer">
-          <app-form-error class="field-error" id="title-error" [message]="errors().title" />
+          <app-form-error
+            class="field-error"
+            id="title-error"
+            [message]="errors().title | translate: { max: maxLengths.title }"
+          />
           @if (counters().title; as counter) {
             <span class="char-count" id="title-count" [class.is-over]="counter.isOver">
               {{ counter.length }}/{{ counter.maxLength }}
-              <span class="visually-hidden">characters</span>
+              <span class="visually-hidden">{{ 'taskForm.characters' | translate }}</span>
             </span>
           }
         </div>
       </div>
 
       <div class="form-field">
-        <label class="form-label" for="task-description">Description</label>
+        <label class="form-label" for="task-description">{{
+          'taskForm.description' | translate
+        }}</label>
         <textarea
           class="form-input form-textarea"
           id="task-description"
           name="description"
           formControlName="description"
           autocomplete="off"
-          placeholder="Enter a Description"
+          [placeholder]="'taskForm.descriptionPlaceholder' | translate"
           [attr.aria-invalid]="!!errors().description"
           aria-describedby="description-error description-count"
           (input)="clearError('description')"
@@ -55,12 +62,12 @@
           <app-form-error
             class="field-error"
             id="description-error"
-            [message]="errors().description"
+            [message]="errors().description | translate: { max: maxLengths.description }"
           />
           @if (counters().description; as counter) {
             <span class="char-count" id="description-count" [class.is-over]="counter.isOver">
               {{ counter.length }}/{{ counter.maxLength }}
-              <span class="visually-hidden">characters</span>
+              <span class="visually-hidden">{{ 'taskForm.characters' | translate }}</span>
             </span>
           }
         </div>
@@ -68,9 +75,12 @@
 
       <div class="form-field">
         <label class="form-label" for="task-due-date"
-          >Due date<span class="required-mark" aria-hidden="true">*</span></label
+          >{{ 'taskForm.dueDate' | translate
+          }}<span class="required-mark" aria-hidden="true">*</span></label
         >
-        <span id="due-date-format" class="visually-hidden">Format: dd/mm/yyyy</span>
+        <span id="due-date-format" class="visually-hidden">{{
+          'taskForm.dateHint' | translate
+        }}</span>
         <div class="input-wrapper">
           <input
             class="form-input date-input"
@@ -79,7 +89,7 @@
             name="dueDate"
             formControlName="dueDate"
             autocomplete="off"
-            placeholder="dd/mm/yyyy"
+            [placeholder]="'taskForm.datePlaceholder' | translate"
             aria-required="true"
             [attr.aria-invalid]="!!errors().dueDate"
             aria-describedby="due-date-format due-date-error"
@@ -89,7 +99,7 @@
           <button
             class="calendar-button"
             type="button"
-            aria-label="Open calendar"
+            [attr.aria-label]="'taskForm.openCalendar' | translate"
             (click)="datePicker.showPicker()"
           ></button>
           <input
@@ -104,13 +114,13 @@
             (change)="applyPickedDate(datePicker.value)"
           />
         </div>
-        <app-form-error id="due-date-error" [message]="errors().dueDate" />
+        <app-form-error id="due-date-error" [message]="errors().dueDate | translate" />
       </div>
     </div>
 
     <div class="form-column form-column-side">
       <div class="form-field">
-        <p class="form-label" id="priority-label">Priority</p>
+        <p class="form-label" id="priority-label">{{ 'taskForm.priority' | translate }}</p>
         <app-priority-select [control]="form.controls.priority" />
       </div>
 
@@ -133,25 +143,27 @@
   <div class="form-actions">
     @if (isEditMode()) {
       <button class="ok-button" appButton type="submit" [disabled]="form.invalid || isSaving()">
-        Ok
+        {{ 'taskForm.ok' | translate }}
         <span class="button-icon check-icon"></span>
       </button>
     } @else {
-      <p class="required-hint"><span class="required-mark">*</span>This field is required</p>
+      <p class="required-hint">
+        <span class="required-mark">*</span>{{ 'taskForm.requiredHint' | translate }}
+      </p>
       <div class="action-buttons">
         @if (isOverlay()) {
           <button appButton variant="secondary" type="button" (click)="closed.emit()">
-            Cancel
+            {{ 'taskForm.cancel' | translate }}
             <span class="button-icon clear-icon"></span>
           </button>
         } @else {
           <button appButton variant="secondary" type="button" (click)="clearForm()">
-            Clear
+            {{ 'taskForm.clear' | translate }}
             <span class="button-icon clear-icon"></span>
           </button>
         }
         <button appButton type="submit" [disabled]="form.invalid || isSaving()">
-          Create Task
+          {{ 'taskForm.create' | translate }}
           <span class="button-icon check-icon"></span>
         </button>
       </div>

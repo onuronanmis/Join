@@ -2,10 +2,11 @@ export const TASK_MAX_LENGTHS = { title: 40, description: 250 };
 
 export const COUNTER_THRESHOLD = 0.8;
 
-export const TASK_ERROR_MESSAGES: Record<string, string> = {
-  required: 'This field is required',
-  dateFormat: 'Use the format dd/mm/yyyy',
-  pastDate: 'The date must not be in the past',
+export const TASK_ERROR_KEYS: Record<string, string> = {
+  required: 'taskForm.required',
+  dateFormat: 'taskForm.dateFormat',
+  pastDate: 'taskForm.pastDate',
+  maxlength: 'taskForm.maxLength',
 };
 
 export const NO_TASK_ERRORS = { title: '', description: '', dueDate: '' };

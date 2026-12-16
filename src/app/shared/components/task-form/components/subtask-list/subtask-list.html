@@ -1,4 +1,4 @@
-<label class="label" for="subtask-field">Subtasks</label>
+<label class="label" for="subtask-field">{{ 'subtaskList.label' | translate }}</label>
 <div class="field">
   <input
     #subtaskInput
@@ -7,7 +7,7 @@
     type="text"
     name="subtask"
     autocomplete="off"
-    placeholder="Add new subtask"
+    [placeholder]="'subtaskList.placeholder' | translate"
     [value]="draft()"
     (input)="draft.set(subtaskInput.value)"
     (keydown.enter)="handleEnter($event)"
@@ -17,7 +17,7 @@
       <button
         class="icon-button"
         type="button"
-        aria-label="Clear subtask"
+        [attr.aria-label]="'subtaskList.clear' | translate"
         (click)="clearDraft(); subtaskInput.focus()"
       >
         <span class="icon close-icon" aria-hidden="true"></span>
@@ -26,7 +26,7 @@
       <button
         class="icon-button"
         type="button"
-        aria-label="Add subtask"
+        [attr.aria-label]="'subtaskList.add' | translate"
         (click)="addSubtask(); subtaskInput.focus()"
       >
         <span class="icon check-icon" aria-hidden="true"></span>
@@ -35,11 +35,13 @@
   }
 </div>
 @if (subtasks().length > 0) {
-  <ul class="list" aria-label="Subtasks">
+  <ul class="list" [attr.aria-label]="'subtaskList.label' | translate">
     @for (subtask of subtasks(); track $index) {
       @if (editingIndex() === $index) {
         <li class="item is-editing">
-          <label class="visually-hidden" [for]="'subtask-edit-' + $index">Edit subtask</label>
+          <label class="visually-hidden" [for]="'subtask-edit-' + $index">{{
+            'subtaskList.edit' | translate
+          }}</label>
           <input
             #editField
             class="edit-input"
@@ -56,7 +58,7 @@
             <button
               class="icon-button"
               type="button"
-              aria-label="Delete subtask"
+              [attr.aria-label]="'subtaskList.delete' | translate"
               (click)="deleteSubtask($index)"
             >
               <span class="icon delete-icon" aria-hidden="true"></span>
@@ -65,7 +67,7 @@
             <button
               class="icon-button"
               type="button"
-              aria-label="Save subtask"
+              [attr.aria-label]="'subtaskList.save' | translate"
               (click)="saveEdit($index)"
             >
               <span class="icon check-icon" aria-hidden="true"></span>
@@ -79,7 +81,7 @@
             <button
               class="icon-button item-button"
               type="button"
-              aria-label="Edit subtask"
+              [attr.aria-label]="'subtaskList.edit' | translate"
               (click)="startEdit($index)"
             >
               <span class="icon edit-icon" aria-hidden="true"></span>
@@ -88,7 +90,7 @@
             <button
               class="icon-button item-button"
               type="button"
-              aria-label="Delete subtask"
+              [attr.aria-label]="'subtaskList.delete' | translate"
               (click)="deleteSubtask($index)"
             >
               <span class="icon delete-icon" aria-hidden="true"></span>

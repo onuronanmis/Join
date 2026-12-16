@@ -1,13 +1,13 @@
 <section class="content add-task-page">
-  <h1 class="add-task-title">Add Task</h1>
+  <h1 class="add-task-title">{{ 'addTask.title' | translate }}</h1>
   <app-task-form [status]="status()" (saved)="openBoard()" />
 </section>
 
 @if (isLeaveConfirmOpen()) {
   <app-confirm-dialog
-    heading="Discard changes?"
-    message="Your changes have not been saved and will be lost."
-    confirmLabel="Discard"
+    [heading]="'discardDialog.heading' | translate"
+    [message]="'discardDialog.message' | translate"
+    confirmLabel="discardDialog.confirm"
     (confirmed)="answerLeave(true)"
     (cancelled)="answerLeave(false)"
   />

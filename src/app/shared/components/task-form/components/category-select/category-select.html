@@ -1,4 +1,6 @@
-<label class="label" for="category-field">Category<span class="required">*</span></label>
+<label class="label" for="category-field"
+  >{{ 'categorySelect.label' | translate }}<span class="required">*</span></label
+>
 <div class="select">
   <div class="box" [class.is-open]="isOpen()">
     <button
@@ -14,11 +16,18 @@
       [attr.aria-describedby]="hasError() ? 'category-error' : null"
       (click)="toggleList()"
     >
-      <span class="value">{{ selectedLabelKey() ?? 'Select task category' | translate }}</span>
+      <span class="value">{{
+        selectedLabelKey() ?? 'categorySelect.placeholder' | translate
+      }}</span>
       <span class="arrow-icon" aria-hidden="true" [class.is-open]="isOpen()"></span>
     </button>
     @if (isOpen()) {
-      <div id="category-list" class="list" role="listbox" aria-label="Categories">
+      <div
+        id="category-list"
+        class="list"
+        role="listbox"
+        [attr.aria-label]="'categorySelect.categories' | translate"
+      >
         @for (category of categories; track category.value) {
           <button
             class="option"
@@ -36,6 +45,6 @@
 </div>
 <p id="category-error" class="error" aria-live="polite">
   @if (hasError()) {
-    This field is required
+    {{ 'categorySelect.required' | translate }}
   }
 </p>

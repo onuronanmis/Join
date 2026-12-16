@@ -12,6 +12,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CanLeave } from '../../../core/guards/unsaved-changes';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { UnsavedChanges } from './unsaved-changes';
@@ -27,7 +28,7 @@ export type OverlayVariant = 'contact' | 'plain';
     '(document:keydown.escape)': 'requestClose()',
     '(animationend)': 'finishClosing($event)',
   },
-  imports: [CdkTrapFocus, ConfirmDialog],
+  imports: [CdkTrapFocus, ConfirmDialog, TranslatePipe],
   selector: 'app-overlay',
   styleUrl: './overlay.scss',
   templateUrl: './overlay.html',

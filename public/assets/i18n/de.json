@@ -3,7 +3,7 @@
     "logIn": "Anmelden",
     "signUp": "Registrieren",
     "summary": "Übersicht",
-    "addTask": "Aufgabe hinzufügen",
+    "addTask": "Neue Aufgabe",
     "board": "Board",
     "contacts": "Kontakte",
     "privacyPolicy": "Datenschutz",
@@ -102,8 +102,63 @@
     "deleteHeading": "„{{ title }}“ löschen?",
     "deleteMessage": "Die Aufgabe und ihre Unteraufgaben werden für alle gelöscht. Das lässt sich nicht rückgängig machen."
   },
+  "addTask": {
+    "title": "Neue Aufgabe"
+  },
+  "taskForm": {
+    "title": "Titel",
+    "titlePlaceholder": "Titel eingeben",
+    "description": "Beschreibung",
+    "descriptionPlaceholder": "Beschreibung eingeben",
+    "dueDate": "Fällig am",
+    "datePlaceholder": "tt.mm.jjjj",
+    "dateHint": "Format: tt.mm.jjjj",
+    "openCalendar": "Kalender öffnen",
+    "priority": "Priorität",
+    "characters": "Zeichen",
+    "required": "Dieses Feld ist erforderlich",
+    "dateFormat": "Bitte im Format tt.mm.jjjj eingeben",
+    "pastDate": "Das Datum liegt in der Vergangenheit",
+    "maxLength": "Max. {{ max }} Zeichen",
+    "requiredHint": "Pflichtfeld",
+    "clear": "Leeren",
+    "cancel": "Abbrechen",
+    "create": "Erstellen",
+    "ok": "Ok"
+  },
+  "assignedToSelect": {
+    "label": "Zugewiesen an",
+    "placeholder": "Kontakte auswählen",
+    "toggle": "Kontaktliste ein- oder ausblenden",
+    "contacts": "Kontakte",
+    "assigned": "Zugewiesene Kontakte",
+    "you": "(Du)"
+  },
+  "categorySelect": {
+    "label": "Kategorie",
+    "placeholder": "Kategorie auswählen",
+    "categories": "Kategorien",
+    "required": "Dieses Feld ist erforderlich"
+  },
+  "subtaskList": {
+    "label": "Unteraufgaben",
+    "placeholder": "Neue Unteraufgabe",
+    "clear": "Eingabe leeren",
+    "add": "Unteraufgabe hinzufügen",
+    "edit": "Unteraufgabe bearbeiten",
+    "save": "Unteraufgabe speichern",
+    "delete": "Unteraufgabe löschen"
+  },
+  "overlay": {
+    "close": "Schließen"
+  },
   "confirmDialog": {
     "cancel": "Abbrechen",
     "delete": "Löschen"
+  },
+  "discardDialog": {
+    "heading": "Änderungen verwerfen?",
+    "message": "Deine Änderungen wurden nicht gespeichert und gehen verloren.",
+    "confirm": "Verwerfen"
   }
 }
