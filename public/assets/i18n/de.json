@@ -160,5 +160,43 @@
     "heading": "Änderungen verwerfen?",
     "message": "Deine Änderungen wurden nicht gespeichert und gehen verloren.",
     "confirm": "Verwerfen"
+  },
+  "contacts": {
+    "title": "Kontakte",
+    "subtitle": "Besser im Team",
+    "backToList": "Zurück zur Kontaktliste",
+    "addTitle": "Kontakt anlegen",
+    "editTitle": "Kontakt bearbeiten",
+    "addSubtitle": "Aufgaben sind im Team besser!"
+  },
+  "contactList": {
+    "add": "Neuer Kontakt",
+    "you": "(Du)"
+  },
+  "contactDetail": {
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "information": "Kontaktinformationen",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "options": "Kontaktoptionen"
+  },
+  "contactForm": {
+    "name": "Name",
+    "email": "E-Mail",
+    "phone": "Telefon",
+    "delete": "Löschen",
+    "cancel": "Abbrechen",
+    "create": "Kontakt erstellen",
+    "save": "Speichern",
+    "required": "Dieses Feld ist erforderlich.",
+    "nameFormat": "Vor- und Nachname ohne Zahlen eingeben.",
+    "emailFormat": "Gültige E-Mail-Adresse eingeben.",
+    "emailTaken": "Diese E-Mail ist bereits vergeben.",
+    "phoneFormat": "Nur Ziffern, optional + am Anfang."
+  },
+  "deleteContactDialog": {
+    "heading": "„{{ name }}“ löschen?",
+    "message": "Der Kontakt wird auch aus allen Aufgaben entfernt. Das lässt sich nicht rückgängig machen."
   }
 }

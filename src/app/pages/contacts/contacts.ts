@@ -8,6 +8,7 @@ import {
   signal,
   viewChild,
 } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CanLeave } from '../../core/guards/unsaved-changes';
 import { ContactService } from '../../core/services/contact.service';
 import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-dialog';
@@ -21,7 +22,15 @@ import { ContactList } from './components/contact-list/contact-list';
 
 @Component({
   host: { '(document:keydown)': 'handleKeydown($event)' },
-  imports: [ConfirmDialog, ContactDetail, ContactForm, ContactList, Overlay, PageTitle],
+  imports: [
+    ConfirmDialog,
+    ContactDetail,
+    ContactForm,
+    ContactList,
+    Overlay,
+    PageTitle,
+    TranslatePipe,
+  ],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
   templateUrl: './contacts.html',
@@ -48,9 +57,9 @@ export class Contacts implements CanLeave {
     this.contacts().find((contact) => contact.id === this.selectedId()),
   );
 
-  /** The overlay title, depending on whether a contact is added or edited. */
+  /** The translation key of the overlay title for adding or editing a contact. */
   protected readonly overlayTitle = computed(() =>
-    this.editedContact() ? 'Edit contact' : 'Add contact',
+    this.editedContact() ? 'contacts.editTitle' : 'contacts.addTitle',
   );
 
   canLeave(): boolean | Promise<boolean> {

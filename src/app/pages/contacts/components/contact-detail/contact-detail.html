@@ -8,21 +8,25 @@
       <div class="actions">
         <button class="action-button" type="button" (click)="editRequested.emit()">
           <span class="action-icon edit-icon"></span>
-          <span class="action-label" data-label="Edit">Edit</span>
+          <span class="action-label" [attr.data-label]="'contactDetail.edit' | translate">{{
+            'contactDetail.edit' | translate
+          }}</span>
         </button>
         <button class="action-button" type="button" (click)="deleteRequested.emit()">
           <span class="action-icon delete-icon"></span>
-          <span class="action-label" data-label="Delete">Delete</span>
+          <span class="action-label" [attr.data-label]="'contactDetail.delete' | translate">{{
+            'contactDetail.delete' | translate
+          }}</span>
         </button>
       </div>
     </div>
   </div>
 
-  <h3 class="info-title">Contact Information</h3>
+  <h3 class="info-title">{{ 'contactDetail.information' | translate }}</h3>
 
   <dl class="info-list">
     <div class="info-item">
-      <dt class="info-label">Email</dt>
+      <dt class="info-label">{{ 'contactDetail.email' | translate }}</dt>
       <dd>
         <a class="info-link email-link" [href]="'mailto:' + contact().email">{{
           contact().email
@@ -31,7 +35,7 @@
     </div>
 
     <div class="info-item">
-      <dt class="info-label">Phone</dt>
+      <dt class="info-label">{{ 'contactDetail.phone' | translate }}</dt>
       <dd>
         <a class="info-link" [href]="'tel:' + contact().phone">{{ contact().phone }}</a>
       </dd>
@@ -44,7 +48,7 @@
     #optionsButton
     class="options-button"
     type="button"
-    aria-label="Contact options"
+    [attr.aria-label]="'contactDetail.options' | translate"
     [attr.aria-expanded]="isMenuOpen()"
     (click)="toggleMenu($event)"
   >
@@ -55,11 +59,11 @@
     <div class="options-menu">
       <button class="menu-item" type="button" (click)="editRequested.emit()">
         <span class="action-icon edit-icon"></span>
-        Edit
+        {{ 'contactDetail.edit' | translate }}
       </button>
       <button class="menu-item" type="button" (click)="requestDeleteFromMenu()">
         <span class="action-icon delete-icon"></span>
-        Delete
+        {{ 'contactDetail.delete' | translate }}
       </button>
     </div>
   }

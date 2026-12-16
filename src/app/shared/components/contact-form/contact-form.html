@@ -10,7 +10,7 @@
 
   <div class="contact-form-fields">
     <div class="form-field">
-      <label class="visually-hidden" for="name">Name</label>
+      <label class="visually-hidden" for="name">{{ 'contactForm.name' | translate }}</label>
       <div class="input-wrapper">
         <input
           id="name"
@@ -18,7 +18,7 @@
           name="name"
           formControlName="name"
           autocomplete="name"
-          placeholder="Name"
+          [placeholder]="'contactForm.name' | translate"
           aria-required="true"
           [attr.aria-invalid]="!!errors().name"
           aria-describedby="name-error"
@@ -27,11 +27,11 @@
         />
         <span class="input-icon person-icon"></span>
       </div>
-      <app-form-error id="name-error" [message]="errors().name" />
+      <app-form-error id="name-error" [message]="errors().name | translate" />
     </div>
 
     <div class="form-field">
-      <label class="visually-hidden" for="email">Email</label>
+      <label class="visually-hidden" for="email">{{ 'contactForm.email' | translate }}</label>
       <div class="input-wrapper">
         <input
           id="email"
@@ -39,7 +39,7 @@
           name="email"
           formControlName="email"
           autocomplete="email"
-          placeholder="Email"
+          [placeholder]="'contactForm.email' | translate"
           aria-required="true"
           [attr.aria-invalid]="!!errors().email"
           aria-describedby="email-error"
@@ -48,11 +48,11 @@
         />
         <span class="input-icon mail-icon"></span>
       </div>
-      <app-form-error id="email-error" [message]="errors().email" />
+      <app-form-error id="email-error" [message]="errors().email | translate" />
     </div>
 
     <div class="form-field">
-      <label class="visually-hidden" for="phone">Phone</label>
+      <label class="visually-hidden" for="phone">{{ 'contactForm.phone' | translate }}</label>
       <div class="input-wrapper">
         <input
           id="phone"
@@ -60,7 +60,7 @@
           name="phone"
           formControlName="phone"
           autocomplete="tel"
-          placeholder="Phone"
+          [placeholder]="'contactForm.phone' | translate"
           aria-required="true"
           [attr.aria-invalid]="!!errors().phone"
           aria-describedby="phone-error"
@@ -69,7 +69,7 @@
         />
         <span class="input-icon phone-icon"></span>
       </div>
-      <app-form-error id="phone-error" [message]="errors().phone" />
+      <app-form-error id="phone-error" [message]="errors().phone | translate" />
     </div>
   </div>
 
@@ -82,7 +82,7 @@
         [disabled]="isSaving()"
         (click)="isDeleteConfirmOpen.set(true)"
       >
-        Delete
+        {{ 'contactForm.delete' | translate }}
       </button>
     } @else {
       <button
@@ -92,13 +92,13 @@
         type="button"
         (click)="closed.emit()"
       >
-        Cancel
+        {{ 'contactForm.cancel' | translate }}
         <span class="button-icon cancel-icon"></span>
       </button>
     }
 
     <button appButton type="submit" [disabled]="form.invalid || isSaving()">
-      {{ contact() ? 'Save' : 'Create contact' }}
+      {{ (contact() ? 'contactForm.save' : 'contactForm.create') | translate }}
       <span class="button-icon check-icon"></span>
     </button>
   </div>
@@ -106,8 +106,8 @@
 
 @if (isDeleteConfirmOpen()) {
   <app-confirm-dialog
-    heading="Delete {{ contact()?.name }}?"
-    message="The contact will also be removed from all tasks. This cannot be undone."
+    [heading]="'deleteContactDialog.heading' | translate: { name: contact()?.name }"
+    [message]="'deleteContactDialog.message' | translate"
     (confirmed)="delete()"
     (cancelled)="isDeleteConfirmOpen.set(false)"
   />

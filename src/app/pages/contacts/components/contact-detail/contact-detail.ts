@@ -1,4 +1,5 @@
 import { Component, ElementRef, input, output, signal, viewChild } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Contact } from '../../../../shared/models/contact.model';
 
@@ -7,7 +8,7 @@ import { Contact } from '../../../../shared/models/contact.model';
     '(document:click)': 'closeMenu()',
     '(document:keydown.escape)': 'handleEscape()',
   },
-  imports: [Avatar],
+  imports: [Avatar, TranslatePipe],
   selector: 'app-contact-detail',
   styleUrl: './contact-detail.scss',
   templateUrl: './contact-detail.html',

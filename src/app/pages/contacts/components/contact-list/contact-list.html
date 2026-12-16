@@ -7,7 +7,7 @@
     variant="primary"
     (click)="addRequested.emit()"
   >
-    <span class="add-button-label">Add new contact</span>
+    <span class="add-button-label">{{ 'contactList.add' | translate }}</span>
     <img src="/assets/icons/contact_list_add.svg" alt="" width="32" height="32" />
   </button>
 </div>
@@ -32,7 +32,7 @@
                 <span class="contact-name">
                   {{ contact.name }}
                   @if (contact.id === ownContactId()) {
-                    (You)
+                    {{ 'contactList.you' | translate }}
                   }
                 </span>
                 <span class="contact-email">{{ contact.email }}</span>

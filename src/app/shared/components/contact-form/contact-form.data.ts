@@ -1,9 +1,9 @@
-export const ERROR_MESSAGES: Record<string, string> = {
-  required: 'This field is required.',
-  nameFormat: 'Enter first and last name without numbers.',
-  emailFormat: 'Enter a valid email address.',
-  emailTaken: 'This email is already in use.',
-  phoneFormat: 'Digits only, optional + first.',
+export const ERROR_KEYS: Record<string, string> = {
+  required: 'contactForm.required',
+  nameFormat: 'contactForm.nameFormat',
+  emailFormat: 'contactForm.emailFormat',
+  emailTaken: 'contactForm.emailTaken',
+  phoneFormat: 'contactForm.phoneFormat',
 };
 
 export const NO_ERRORS = { name: '', email: '', phone: '' };

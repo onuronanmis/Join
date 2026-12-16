@@ -7,14 +7,17 @@
   />
 
   <section class="contact-view">
-    <app-page-title heading="Contacts" subheading="Better with a team" />
+    <app-page-title
+      [heading]="'contacts.title' | translate"
+      [subheading]="'contacts.subtitle' | translate"
+    />
 
     @if (selectedContact()) {
       <button
         #backButton
         class="back-button"
         type="button"
-        aria-label="Back to contact list"
+        [attr.aria-label]="'contacts.backToList' | translate"
         (click)="showList()"
       >
         <span class="back-icon" aria-hidden="true"></span>
@@ -35,8 +38,8 @@
 
 @if (isOverlayOpen()) {
   <app-overlay
-    [title]="overlayTitle()"
-    [subtitle]="editedContact() ? '' : 'Tasks are better with a team!'"
+    [title]="overlayTitle() | translate"
+    [subtitle]="editedContact() ? '' : ('contacts.addSubtitle' | translate)"
     (closed)="closeOverlay()"
   >
     <app-contact-form
@@ -50,8 +53,8 @@
 
 @if (contactToDelete(); as contact) {
   <app-confirm-dialog
-    heading="Delete {{ contact.name }}?"
-    message="The contact will also be removed from all tasks. This cannot be undone."
+    [heading]="'deleteContactDialog.heading' | translate: { name: contact.name }"
+    [message]="'deleteContactDialog.message' | translate"
     (confirmed)="confirmDelete(contact.id)"
     (cancelled)="contactToDelete.set(undefined)"
   />

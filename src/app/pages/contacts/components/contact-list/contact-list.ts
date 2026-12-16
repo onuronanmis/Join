@@ -8,13 +8,14 @@ import {
   viewChild,
   viewChildren,
 } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { ContactService } from '../../../../core/services/contact.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Button } from '../../../../shared/components/button/button';
 import { Contact } from '../../../../shared/models/contact.model';
 
 @Component({
-  imports: [Avatar, Button],
+  imports: [Avatar, Button, TranslatePipe],
   selector: 'app-contact-list',
   styleUrl: './contact-list.scss',
   templateUrl: './contact-list.html',
