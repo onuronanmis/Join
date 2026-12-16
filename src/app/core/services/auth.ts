@@ -204,7 +204,7 @@ export class AuthService {
     const code = isAuthApiError(error) ? (error.code ?? null) : null;
     this.errorCode.set(code);
     if (code && EXPECTED_ERROR_CODES.includes(code)) return;
-    this.toastService.showToast('Something went wrong. Please try again.');
+    this.toastService.showToast('toast.error');
   }
 
   /**

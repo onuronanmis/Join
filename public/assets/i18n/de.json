@@ -198,5 +198,14 @@
   "deleteContactDialog": {
     "heading": "„{{ name }}“ löschen?",
     "message": "Der Kontakt wird auch aus allen Aufgaben entfernt. Das lässt sich nicht rückgängig machen."
+  },
+  "toast": {
+    "contactCreated": "Kontakt erfolgreich erstellt",
+    "contactUpdated": "Kontakt erfolgreich aktualisiert",
+    "contactDeleted": "Kontakt erfolgreich gelöscht",
+    "taskAdded": "Aufgabe erstellt",
+    "taskUpdated": "Aufgabe aktualisiert",
+    "taskDeleted": "Aufgabe gelöscht",
+    "error": "Fehler aufgetreten. Bitte versuche es erneut."
   }
 }

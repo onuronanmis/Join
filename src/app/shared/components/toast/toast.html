@@ -6,7 +6,7 @@
     animate.enter="toast-enter"
     animate.leave="toast-leave"
   >
-    <span>{{ toastService.message() }}</span>
+    <span>{{ toastService.message() | translate }}</span>
     @if (toastService.icon(); as icon) {
       <span class="toast-icon" aria-hidden="true" [style.mask-image]="'url(' + icon + ')'"></span>
     }

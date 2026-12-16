@@ -198,5 +198,14 @@
   "deleteContactDialog": {
     "heading": "Delete {{ name }}?",
     "message": "The contact will also be removed from all tasks. This cannot be undone."
+  },
+  "toast": {
+    "contactCreated": "Contact successfully created",
+    "contactUpdated": "Contact successfully updated",
+    "contactDeleted": "Contact successfully deleted",
+    "taskAdded": "Task added to board",
+    "taskUpdated": "Task updated",
+    "taskDeleted": "Task deleted",
+    "error": "Something went wrong. Please try again."
   }
 }

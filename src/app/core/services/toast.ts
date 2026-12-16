@@ -10,7 +10,7 @@ export class ToastService {
 
   /**
    * Shows a toast message for 1.5 seconds and replaces a message that is still visible.
-   * @param text The message to show.
+   * @param text The translation key of the message. A text without a key is shown as it is.
    * @param icon Optional path of an icon shown to the right of the text.
    */
   showToast(text: string, icon?: string): void {
