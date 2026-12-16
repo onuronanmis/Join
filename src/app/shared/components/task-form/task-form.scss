@@ -77,7 +77,7 @@
   }
 
   &[aria-invalid='true'] {
-    border-color: var(--color-error);
+    border-color: var(--color-error-strong);
   }
 
   &:-webkit-autofill {
@@ -117,7 +117,7 @@
   flex-shrink: 0;
 
   &.is-over {
-    color: var(--color-error);
+    color: var(--color-error-strong);
   }
 }
 
