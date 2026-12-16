@@ -198,13 +198,13 @@
 :host(.intro-active) {
   .login-logo {
     z-index: 1;
-    animation: logo-move-to-corner 0.5s ease-in-out 0.3s both;
+    animation: logo-move-to-corner 1s ease-in-out 0.5s both;
   }
 
   .login-card,
   .sign-up-hint,
   .login-footer {
-    animation: content-fade-in 0.3s ease-out 0.8s both;
+    animation: content-fade-in 0.4s ease-out 1.5s both;
   }
 }
 
@@ -302,7 +302,7 @@
       z-index: 1;
       background-color: var(--color-brand);
       content: '';
-      animation: intro-fade-out 0.3s ease-out 0.6s both;
+      animation: intro-fade-out 0.4s ease-out 1.2s both;
     }
 
     .login-logo {
@@ -312,8 +312,8 @@
     .login-logo-white {
       display: block;
       animation:
-        logo-move-to-corner 0.5s ease-in-out 0.3s both,
-        intro-fade-out 0.3s ease-out 0.6s both;
+        logo-move-to-corner 1s ease-in-out 0.5s both,
+        intro-fade-out 0.4s ease-out 1.2s both;
     }
   }
 }
