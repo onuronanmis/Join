@@ -63,7 +63,7 @@
   @include focus-ring;
 
   &.has-error {
-    border-color: var(--color-error);
+    border-color: var(--color-error-strong);
   }
 }
 
@@ -114,10 +114,15 @@
 }
 
 .error {
-  min-height: 0.9rem;
+  min-height: 1.2rem;
   margin-top: 0.25rem;
 
-  font-size: var(--font-size-xs);
+  font-size: var(--font-size-m);
   line-height: 1.2;
-  color: var(--color-error);
+  color: var(--color-error-strong);
+
+  @include below-tablet {
+    min-height: 0.9rem;
+    font-size: var(--font-size-xs);
+  }
 }
