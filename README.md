@@ -30,6 +30,7 @@ Join is a group project from the web development course at the Developer Akademi
 
 - **Shared live:** When a teammate moves a card, you see it without reloading the page.
 - **Easy to move:** Drag a card into another column. On a phone or with the keyboard, a "Move to" menu does the same.
+- **Quick with the keyboard:** Press `N` for a new task or contact, `/` to search the board, `E` to edit and `Ctrl + Enter` to save.
 - **All details in one place:** Due date, priority, category, subtasks and assigned contacts.
 - **Late tasks stand out:** Cards past their due date get an "Overdue" label.
 - **No lost text:** Join asks before you leave a form with unsaved changes.

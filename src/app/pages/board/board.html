@@ -12,6 +12,7 @@
         placeholder="Find Task"
         autocomplete="off"
         (input)="searchTerm.set(search.value)"
+        (keydown.escape)="handleSearchEscape(search)"
       />
       <span class="search-icon">
         <span class="magnifier-icon" aria-hidden="true"></span>

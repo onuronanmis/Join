@@ -105,7 +105,7 @@ export class ContactForm implements UnsavedChanges {
 
   /** Saves the form if it is valid and emits the saved contact. */
   protected async save(): Promise<void> {
-    if (this.form.invalid) {
+    if (this.form.invalid || this.isSaving()) {
       return;
     }
 

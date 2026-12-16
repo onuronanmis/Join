@@ -194,6 +194,7 @@ export class TaskForm implements UnsavedChanges {
    */
   protected async submitForm(): Promise<void> {
     if (this.form.invalid || this.isSaving()) return;
+    this.subtaskList()?.savePendingInput();
     const savedTask = await this.saveTask();
     if (!savedTask) return;
     if (!this.isEditMode()) this.clearForm();
