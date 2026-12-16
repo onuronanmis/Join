@@ -1,6 +1,5 @@
 @use 'mixins' as *;
 
-/* Page */
 .sign-up-page {
   position: relative;
   display: flex;
@@ -11,7 +10,6 @@
   background-color: var(--color-page);
 }
 
-/* Logo */
 .sign-up-logo {
   position: absolute;
   top: 5rem;
@@ -20,7 +18,6 @@
   height: auto;
 }
 
-/* Card */
 .sign-up-card {
   position: relative;
   display: flex;
@@ -75,7 +72,6 @@
   background-color: var(--color-accent);
 }
 
-/* Form */
 .sign-up-form {
   display: flex;
   flex-direction: column;
@@ -150,7 +146,6 @@
   mask-image: url('/assets/icons/login_mail.svg');
 }
 
-/* Privacy */
 .privacy-field {
   display: flex;
   align-items: center;
@@ -203,14 +198,12 @@
   @include focus-ring;
 }
 
-/* Actions */
 .sign-up-actions {
   display: flex;
   justify-content: center;
   margin-top: 1rem;
 }
 
-/* Footer */
 .sign-up-footer {
   position: absolute;
   bottom: 2rem;

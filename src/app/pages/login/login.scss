@@ -1,6 +1,5 @@
 @use 'mixins' as *;
 
-/* Page */
 .login-page {
   position: relative;
   display: flex;
@@ -11,7 +10,6 @@
   background-color: var(--color-page);
 }
 
-/* Logo */
 .login-logo {
   position: absolute;
   top: 5rem;
@@ -24,7 +22,6 @@
   display: none;
 }
 
-/* Card */
 .login-card {
   display: flex;
   flex-direction: column;
@@ -53,7 +50,6 @@
   background-color: var(--color-accent);
 }
 
-/* Form */
 .login-form {
   display: flex;
   flex-direction: column;
@@ -114,7 +110,6 @@
   pointer-events: none;
 }
 
-/* Actions */
 .login-actions {
   display: flex;
   flex-wrap: wrap;
@@ -123,7 +118,6 @@
   margin-top: 1rem;
 }
 
-/* Sign up hint */
 .sign-up-hint {
   position: absolute;
   top: 4.1875rem;
@@ -163,7 +157,6 @@
   @include focus-ring;
 }
 
-/* Footer */
 .login-footer {
   position: absolute;
   bottom: 2rem;
@@ -194,7 +187,6 @@
   @include focus-ring;
 }
 
-/* Start animation */
 :host(.intro-active) {
   .login-logo {
     z-index: 1;
@@ -230,7 +222,6 @@
   }
 }
 
-/* Responsive */
 @include below-desktop {
   .login-logo {
     top: 2.5rem;
