@@ -1,4 +1,11 @@
-<form class="task-form" [formGroup]="form" novalidate (ngSubmit)="submitForm()">
+<form
+  class="task-form"
+  [formGroup]="form"
+  novalidate
+  (ngSubmit)="submitForm()"
+  (keydown.control.enter)="$event.preventDefault(); submitForm()"
+  (keydown.meta.enter)="$event.preventDefault(); submitForm()"
+>
   <div class="form-columns" [class.form-columns-single]="isEditMode()">
     <div class="form-column">
       <div class="form-field">

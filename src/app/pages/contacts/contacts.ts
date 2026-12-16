@@ -14,11 +14,13 @@ import { ConfirmDialog } from '../../shared/components/confirm-dialog/confirm-di
 import { ContactForm } from '../../shared/components/contact-form/contact-form';
 import { Overlay } from '../../shared/components/overlay/overlay';
 import { PageTitle } from '../../shared/components/page-title/page-title';
+import { getShortcut } from '../../shared/keyboard';
 import { Contact } from '../../shared/models/contact.model';
 import { ContactDetail } from './components/contact-detail/contact-detail';
 import { ContactList } from './components/contact-list/contact-list';
 
 @Component({
+  host: { '(document:keydown)': 'handleKeydown($event)' },
   imports: [ConfirmDialog, ContactDetail, ContactForm, ContactList, Overlay, PageTitle],
   selector: 'app-contacts',
   styleUrl: './contacts.scss',
@@ -53,6 +55,18 @@ export class Contacts implements CanLeave {
 
   canLeave(): boolean | Promise<boolean> {
     return this.overlay()?.canLeave() ?? true;
+  }
+
+  protected handleKeydown(event: KeyboardEvent): void {
+    if (this.isOverlayOpen() || this.contactToDelete()) return;
+    const shortcut = getShortcut(event);
+    const contact = this.selectedContact();
+
+    if (shortcut === 'n') this.openAddOverlay();
+    else if (shortcut === 'e' && contact) this.openEditOverlay(contact);
+    else if (shortcut === 'delete' && contact) this.contactToDelete.set(contact);
+    else return;
+    event.preventDefault();
   }
 
   /**
