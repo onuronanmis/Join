@@ -9,10 +9,11 @@ import {
   output,
   viewChild,
 } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
 import { Button } from '../button/button';
 
 @Component({
-  imports: [Button],
+  imports: [Button, TranslatePipe],
   selector: 'app-confirm-dialog',
   styleUrl: './confirm-dialog.scss',
   templateUrl: './confirm-dialog.html',
@@ -20,7 +21,7 @@ import { Button } from '../button/button';
 export class ConfirmDialog {
   readonly heading = input.required<string>();
   readonly message = input.required<string>();
-  readonly confirmLabel = input('Delete');
+  readonly confirmLabel = input('confirmDialog.delete');
   readonly confirmed = output<void>();
   readonly cancelled = output<void>();
 

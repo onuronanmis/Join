@@ -1,6 +1,6 @@
 <app-overlay
   variant="plain"
-  [title]="isEditing() ? 'Edit task' : 'Task details'"
+  [title]="(isEditing() ? 'taskDetail.editTitle' : 'taskDetail.title') | translate"
   (closed)="closed.emit()"
 >
   @if (isEditing()) {
@@ -10,7 +10,7 @@
   } @else {
     <article class="task-detail">
       <span class="category" [class.is-technical]="task().category === 'technical-task'">
-        {{ categoryLabel() }}
+        {{ categoryLabelKey() | translate }}
       </span>
 
       <h2 class="title">{{ task().title }}</h2>
@@ -20,17 +20,17 @@
       }
 
       <dl class="details">
-        <dt class="detail-label">Due date:</dt>
+        <dt class="detail-label">{{ 'taskDetail.dueDate' | translate }}</dt>
         <dd [class.is-overdue]="isOverdue()">
           <time [attr.datetime]="task().dueDate">{{ formattedDueDate() }}</time>
           @if (isOverdue()) {
-            (overdue)
+            {{ 'taskDetail.overdue' | translate }}
           }
         </dd>
 
-        <dt class="detail-label">Priority:</dt>
+        <dt class="detail-label">{{ 'taskDetail.priority' | translate }}</dt>
         <dd class="priority">
-          {{ priorityLabel() }}
+          {{ priorityLabelKey() | translate }}
           <img
             [src]="'/assets/icons/shared_prio_' + task().priority + '.svg'"
             alt=""
@@ -42,14 +42,14 @@
 
       @if (assignedContacts().length > 0) {
         <section class="section">
-          <h3 class="section-title">Assigned To:</h3>
+          <h3 class="section-title">{{ 'taskDetail.assignedTo' | translate }}</h3>
           @if (soleContact(); as contact) {
             <div class="contact sole-contact">
               <app-avatar [name]="contact.name" [color]="contact.color" size="medium" />
               <span class="contact-name">
                 {{ contact.name }}
                 @if (contact.id === ownContactId()) {
-                  (You)
+                  {{ 'taskDetail.you' | translate }}
                 }
               </span>
             </div>
@@ -58,7 +58,7 @@
               <button
                 class="contacts-field"
                 type="button"
-                aria-label="Toggle assigned contacts"
+                [attr.aria-label]="'taskDetail.toggleContacts' | translate"
                 aria-controls="assigned-contacts"
                 [attr.aria-expanded]="isContactsOpen()"
                 (click)="toggleContacts()"
@@ -76,7 +76,9 @@
                     <span class="field-avatar more">+{{ hiddenCount() }}</span>
                   }
                 </span>
-                <span class="field-count">{{ assignedContacts().length }} assigned</span>
+                <span class="field-count">{{
+                  'taskDetail.assignedCount' | translate: { count: assignedContacts().length }
+                }}</span>
                 <span
                   class="arrow-icon"
                   aria-hidden="true"
@@ -91,7 +93,7 @@
                       <span class="contact-name">
                         {{ contact.name }}
                         @if (contact.id === ownContactId()) {
-                          (You)
+                          {{ 'taskDetail.you' | translate }}
                         }
                       </span>
                     </li>
@@ -105,7 +107,7 @@
 
       @if (task().subtasks.length > 0) {
         <section class="section">
-          <h3 class="section-title">Subtasks</h3>
+          <h3 class="section-title">{{ 'taskDetail.subtasks' | translate }}</h3>
           <ul class="subtasks">
             @for (subtask of task().subtasks; track $index) {
               <li>
@@ -137,14 +139,18 @@
           (click)="isDeleteConfirmOpen.set(true)"
         >
           <span class="action-icon delete-icon"></span>
-          <span class="action-label" data-label="Delete">Delete</span>
+          <span class="action-label" [attr.data-label]="'taskDetail.delete' | translate">{{
+            'taskDetail.delete' | translate
+          }}</span>
         </button>
 
         <span class="divider" aria-hidden="true"></span>
 
         <button class="action-button" type="button" (click)="isEditing.set(true)">
           <span class="action-icon edit-icon"></span>
-          <span class="action-label" data-label="Edit">Edit</span>
+          <span class="action-label" [attr.data-label]="'taskDetail.edit' | translate">{{
+            'taskDetail.edit' | translate
+          }}</span>
         </button>
       </div>
     </article>
@@ -153,8 +159,8 @@
 
 @if (isDeleteConfirmOpen()) {
   <app-confirm-dialog
-    heading="Delete {{ task().title }}?"
-    message="The task and its subtasks will be removed for everyone. This cannot be undone."
+    [heading]="'taskDetail.deleteHeading' | translate: { title: task().title }"
+    [message]="'taskDetail.deleteMessage' | translate"
     (confirmed)="deleteTask()"
     (cancelled)="isDeleteConfirmOpen.set(false)"
   />

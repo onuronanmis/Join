@@ -8,7 +8,9 @@
       [attr.aria-pressed]="selectedValue() === priority.value"
       (click)="selectPriority(priority.value)"
     >
-      <span class="priority-label" [attr.data-label]="priority.label">{{ priority.label }}</span>
+      <span class="priority-label" [attr.data-label]="priority.labelKey | translate">{{
+        priority.labelKey | translate
+      }}</span>
       <img
         class="priority-icon"
         [src]="getIconPath(priority.value)"

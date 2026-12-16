@@ -1,11 +1,13 @@
 <div class="column-header">
-  <h2>{{ column().label }}</h2>
+  <h2>{{ column().labelKey | translate }}</h2>
 
   @if (column().value !== 'done') {
     <button
       class="add-button"
       type="button"
-      [attr.aria-label]="'Add task to ' + column().label"
+      [attr.aria-label]="
+        'boardColumn.addTask' | translate: { column: (column().labelKey | translate) }
+      "
       (click)="addRequested.emit()"
     ></button>
   }
@@ -35,7 +37,9 @@
       <li class="skeleton" aria-hidden="true"></li>
       <li class="skeleton" aria-hidden="true"></li>
     } @else {
-      <li class="empty-hint">No tasks {{ column().label }}</li>
+      <li class="empty-hint">
+        {{ 'boardColumn.empty' | translate: { column: (column().labelKey | translate) } }}
+      </li>
     }
   }
 </ul>

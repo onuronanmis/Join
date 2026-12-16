@@ -1,15 +1,15 @@
 <div class="content">
   <header class="board-header">
-    <h1>Board</h1>
+    <h1>{{ 'board.title' | translate }}</h1>
 
     <label class="search">
-      <span class="visually-hidden">Find task</span>
+      <span class="visually-hidden">{{ 'board.search' | translate }}</span>
       <input
         #search
         class="search-input"
         type="text"
         name="search"
-        placeholder="Find Task"
+        [placeholder]="'board.searchPlaceholder' | translate"
         autocomplete="off"
         (input)="searchTerm.set(search.value)"
         (keydown.escape)="handleSearchEscape(search)"
@@ -24,23 +24,23 @@
       class="add-button"
       type="button"
       variant="primary"
-      aria-label="Add task"
+      [attr.aria-label]="'board.addTaskLabel' | translate"
       (click)="openAddTask('todo')"
     >
-      <span class="add-button-label">Add task</span>
+      <span class="add-button-label">{{ 'board.addTask' | translate }}</span>
       <img src="/assets/icons/board_add.svg" alt="" width="32" height="32" />
     </button>
   </header>
 
   @if (hasLoadError()) {
     <div class="load-error" role="alert">
-      <p>Tasks could not be loaded</p>
+      <p>{{ 'board.loadError' | translate }}</p>
       <button appButton type="button" variant="secondary" (click)="retryLoading()">
-        Try again
+        {{ 'board.retry' | translate }}
       </button>
     </div>
   } @else if (hasNoResults()) {
-    <p class="no-results" role="status">No results found</p>
+    <p class="no-results" role="status">{{ 'board.noResults' | translate }}</p>
   } @else {
     <div class="columns" cdkDropListGroup [cdkDropListGroupDisabled]="isBelowDesktop()">
       @for (column of columns(); track column.value) {
@@ -57,9 +57,13 @@
 </div>
 
 @if (newTaskStatus(); as status) {
-  <app-overlay variant="plain" title="Add Task" (closed)="newTaskStatus.set(undefined)">
+  <app-overlay
+    variant="plain"
+    [title]="'board.newTask' | translate"
+    (closed)="newTaskStatus.set(undefined)"
+  >
     <div class="add-task">
-      <h2>Add Task</h2>
+      <h2>{{ 'board.newTask' | translate }}</h2>
       <app-task-form
         [status]="status"
         [isOverlay]="true"

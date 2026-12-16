@@ -3,6 +3,7 @@ import { BreakpointObserver } from '@angular/cdk/layout';
 import { Component, ElementRef, computed, inject, signal, viewChild } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { CanLeave } from '../../core/guards/unsaved-changes';
 import { CardMotionService } from '../../core/services/card-motion';
 import { TaskService } from '../../core/services/task.service';
@@ -18,7 +19,7 @@ const BELOW_DESKTOP = '(width < 1024px)';
 
 @Component({
   host: { '(document:keydown)': 'handleKeydown($event)' },
-  imports: [BoardColumn, Button, CdkDropListGroup, Overlay, TaskForm, TaskDetail],
+  imports: [BoardColumn, Button, CdkDropListGroup, Overlay, TaskForm, TaskDetail, TranslatePipe],
   selector: 'app-board',
   styleUrl: './board.scss',
   templateUrl: './board.html',

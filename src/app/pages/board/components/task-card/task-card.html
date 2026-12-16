@@ -1,13 +1,13 @@
 <div class="card-header">
   <span class="category" [class.is-technical]="task().category === 'technical-task'">
-    {{ categoryLabel() }}
+    {{ categoryLabelKey() | translate }}
   </span>
 
   <button
     #moveButton
     class="move-button"
     type="button"
-    aria-label="Move task to another column"
+    [attr.aria-label]="'taskCard.move' | translate"
     [attr.aria-expanded]="isMoveMenuOpen()"
     (click)="toggleMoveMenu($event)"
   ></button>
@@ -24,7 +24,7 @@
 
 <div class="text">
   @if (isOverdue()) {
-    <span class="overdue">Overdue</span>
+    <span class="overdue">{{ 'taskCard.overdue' | translate }}</span>
   }
 
   <h3>
@@ -46,9 +46,13 @@
         [style.width.%]="(doneCount() / task().subtasks.length) * 100"
       ></div>
     </div>
-    <span>{{ doneCount() }}/{{ task().subtasks.length }} Subtasks</span>
+    <span
+      >{{ doneCount() }}/{{ task().subtasks.length }} {{ 'taskCard.subtasks' | translate }}</span
+    >
     <span class="progress-tooltip" aria-hidden="true">
-      {{ doneCount() }} of {{ task().subtasks.length }} subtasks done
+      {{
+        'taskCard.subtasksDone' | translate: { done: doneCount(), total: task().subtasks.length }
+      }}
     </span>
   </div>
 }
@@ -68,6 +72,6 @@
     width="32"
     height="32"
     [src]="'/assets/icons/shared_prio_' + task().priority + '.svg'"
-    [alt]="'Priority: ' + priorityLabel()"
+    [alt]="'taskCard.priority' | translate: { priority: (priorityLabelKey() | translate) }"
   />
 </div>

@@ -45,5 +45,65 @@
   "landscapeBlocker": {
     "title": "Bitte drehe dein Gerät",
     "text": "Join funktioniert am besten im Hochformat."
+  },
+  "taskStatus": {
+    "todo": "Zu erledigen",
+    "inProgress": "In Arbeit",
+    "awaitFeedback": "Feedback offen",
+    "done": "Erledigt"
+  },
+  "taskPriority": {
+    "urgent": "Dringend",
+    "medium": "Mittel",
+    "low": "Niedrig"
+  },
+  "taskCategory": {
+    "technicalTask": "Technische Aufgabe",
+    "userStory": "User Story"
+  },
+  "board": {
+    "title": "Board",
+    "search": "Aufgabe suchen",
+    "searchPlaceholder": "Aufgabe suchen",
+    "addTask": "Erstellen",
+    "addTaskLabel": "Aufgabe erstellen",
+    "newTask": "Neue Aufgabe",
+    "loadError": "Aufgaben konnten nicht geladen werden",
+    "retry": "Erneut versuchen",
+    "noResults": "Keine Ergebnisse gefunden"
+  },
+  "boardColumn": {
+    "addTask": "Neue Aufgabe in „{{ column }}“",
+    "empty": "Keine Aufgaben"
+  },
+  "moveMenu": {
+    "title": "Verschieben nach"
+  },
+  "taskCard": {
+    "move": "Aufgabe in eine andere Spalte verschieben",
+    "overdue": "Überfällig",
+    "subtasks": "erledigt",
+    "subtasksDone": "{{ done }} von {{ total }} Unteraufgaben erledigt",
+    "priority": "Priorität: {{ priority }}"
+  },
+  "taskDetail": {
+    "title": "Aufgabendetails",
+    "editTitle": "Aufgabe bearbeiten",
+    "dueDate": "Fällig am:",
+    "overdue": "(überfällig)",
+    "priority": "Priorität:",
+    "assignedTo": "Zugewiesen an:",
+    "you": "(Du)",
+    "toggleContacts": "Zugewiesene Kontakte ein- oder ausblenden",
+    "assignedCount": "{{ count }} zugewiesen",
+    "subtasks": "Unteraufgaben",
+    "delete": "Löschen",
+    "edit": "Bearbeiten",
+    "deleteHeading": "„{{ title }}“ löschen?",
+    "deleteMessage": "Die Aufgabe und ihre Unteraufgaben werden für alle gelöscht. Das lässt sich nicht rückgängig machen."
+  },
+  "confirmDialog": {
+    "cancel": "Abbrechen",
+    "delete": "Löschen"
   }
 }

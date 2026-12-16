@@ -1,12 +1,13 @@
 import { Component, input } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { startWith, switchMap } from 'rxjs';
 import { PRIORITIES } from '../../../../models/task.data';
 import { TaskPriority } from '../../../../models/task.model';
 
 @Component({
-  imports: [],
+  imports: [TranslatePipe],
   selector: 'app-priority-select',
   styleUrl: './priority-select.scss',
   templateUrl: './priority-select.html',
