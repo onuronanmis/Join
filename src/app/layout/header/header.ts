@@ -10,6 +10,7 @@ import {
   viewChildren,
 } from '@angular/core';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth';
 import { ThemeService } from '../../core/services/theme';
 import { THEME_OPTIONS } from '../../shared/models/theme.data';
@@ -25,7 +26,7 @@ const HEADER_LOGOS: Record<Theme, string> = {
     '(document:click)': 'closeOnOutsideClick($event)',
     '(document:keydown.escape)': 'handleEscape()',
   },
-  imports: [RouterLink],
+  imports: [RouterLink, TranslatePipe],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',

@@ -4,5 +4,5 @@ export type Theme = Exclude<ThemeMode, 'system'>;
 
 export interface ThemeOption {
   value: ThemeMode;
-  label: string;
+  labelKey: string;
 }

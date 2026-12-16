@@ -1,5 +1,5 @@
 <header class="header-bar">
-  <p class="header-title">Kanban Project Management Tool</p>
+  <p class="header-title">{{ 'header.title' | translate }}</p>
   <img
     class="header-logo"
     [src]="logoSrc()"
@@ -9,14 +9,14 @@
   />
   @if (!authService.isLoggedOut()) {
     <div class="header-actions">
-      <a class="help-link" routerLink="/help" aria-label="Help">
+      <a class="help-link" routerLink="/help" [attr.aria-label]="'header.help' | translate">
         <span class="help-icon" aria-hidden="true"></span>
       </a>
       <button
         #menuButton
         class="initials-button"
         type="button"
-        aria-label="Open user menu"
+        [attr.aria-label]="'header.openMenu' | translate"
         [attr.aria-expanded]="isMenuOpen()"
         (click)="toggleMenu()"
       >
@@ -25,23 +25,25 @@
       @if (isMenuOpen()) {
         <nav
           class="user-menu"
-          aria-label="User menu"
+          [attr.aria-label]="'header.menu' | translate"
           animate.enter="user-menu-enter"
           animate.leave="user-menu-leave"
         >
           <ul class="user-menu-list menu-view" [class.is-hidden]="isAppearanceOpen()">
             <li class="user-menu-help">
-              <a class="user-menu-link" routerLink="/help" (click)="closeMenu()">Help</a>
+              <a class="user-menu-link" routerLink="/help" (click)="closeMenu()">{{
+                'header.help' | translate
+              }}</a>
             </li>
             <li>
-              <a class="user-menu-link" routerLink="/legal-notice" (click)="closeMenu()"
-                >Legal Notice</a
-              >
+              <a class="user-menu-link" routerLink="/legal-notice" (click)="closeMenu()">{{
+                'header.legalNotice' | translate
+              }}</a>
             </li>
             <li>
-              <a class="user-menu-link" routerLink="/privacy-policy" (click)="closeMenu()"
-                >Privacy Policy</a
-              >
+              <a class="user-menu-link" routerLink="/privacy-policy" (click)="closeMenu()">{{
+                'header.privacyPolicy' | translate
+              }}</a>
             </li>
             <li>
               <button
@@ -50,23 +52,23 @@
                 type="button"
                 (click)="openAppearance()"
               >
-                Appearance
+                {{ 'header.appearance' | translate }}
                 <span class="chevron-icon" aria-hidden="true"></span>
               </button>
             </li>
             <li>
               <button class="user-menu-link menu-row" type="button" (click)="logOut()">
-                Log out
+                {{ 'header.logOut' | translate }}
               </button>
             </li>
           </ul>
           <div class="menu-view" [class.is-hidden]="!isAppearanceOpen()">
             <button class="user-menu-link menu-row" type="button" (click)="closeAppearance()">
               <span class="back-icon" aria-hidden="true"></span>
-              Appearance
+              {{ 'header.appearance' | translate }}
             </button>
             <fieldset class="theme-list">
-              <legend class="visually-hidden">Appearance</legend>
+              <legend class="visually-hidden">{{ 'header.appearance' | translate }}</legend>
               @for (option of themeOptions; track option.value) {
                 <label class="user-menu-link menu-row menu-choice">
                   <input
@@ -78,7 +80,7 @@
                     [checked]="theme.mode() === option.value"
                     (change)="theme.setMode(option.value)"
                   />
-                  {{ option.label }}
+                  {{ option.labelKey | translate }}
                   <span class="check-icon" aria-hidden="true"></span>
                 </label>
               }

@@ -9,5 +9,41 @@
     "privacyPolicy": "Datenschutz",
     "legalNotice": "Impressum",
     "help": "Hilfe"
+  },
+  "navigation": {
+    "summary": "Übersicht",
+    "addTask": "Erstellen",
+    "board": "Board",
+    "contacts": "Kontakte",
+    "logIn": "Anmelden"
+  },
+  "navbar": {
+    "ariaLabel": "Hauptnavigation",
+    "privacyPolicy": "Datenschutz",
+    "legalNotice": "Impressum"
+  },
+  "footer": {
+    "ariaLabel": "Mobile Navigation",
+    "privacyPolicy": "Datenschutz",
+    "legalNotice": "Impressum"
+  },
+  "header": {
+    "title": "Kanban-Projektmanagement-Tool",
+    "help": "Hilfe",
+    "openMenu": "Benutzermenü öffnen",
+    "menu": "Benutzermenü",
+    "legalNotice": "Impressum",
+    "privacyPolicy": "Datenschutz",
+    "appearance": "Darstellung",
+    "logOut": "Abmelden"
+  },
+  "theme": {
+    "light": "Hell",
+    "dark": "Dunkel",
+    "system": "System"
+  },
+  "landscapeBlocker": {
+    "title": "Bitte drehe dein Gerät",
+    "text": "Join funktioniert am besten im Hochformat."
   }
 }

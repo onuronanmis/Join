@@ -1,4 +1,4 @@
-<nav class="footer-bar" aria-label="Mobile navigation">
+<nav class="footer-bar" [attr.aria-label]="'footer.ariaLabel' | translate">
   <ul class="footer-list">
     @for (item of navigationItems(); track item.path) {
       <li class="footer-item">
@@ -10,7 +10,7 @@
           ariaCurrentWhenActive="page"
         >
           <img class="footer-icon" [src]="item.icon" alt="" width="30" height="30" />
-          {{ item.label }}
+          {{ item.labelKey | translate }}
         </a>
       </li>
     }
@@ -21,7 +21,7 @@
           routerLink="/privacy-policy"
           routerLinkActive="footer-link-active"
           ariaCurrentWhenActive="page"
-          >Privacy Policy</a
+          >{{ 'footer.privacyPolicy' | translate }}</a
         >
       </li>
       <li class="footer-item">
@@ -30,7 +30,7 @@
           routerLink="/legal-notice"
           routerLinkActive="footer-link-active"
           ariaCurrentWhenActive="page"
-          >Legal Notice</a
+          >{{ 'footer.legalNotice' | translate }}</a
         >
       </li>
     }

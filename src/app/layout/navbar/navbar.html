@@ -1,4 +1,4 @@
-<nav class="navbar-panel" aria-label="Main navigation">
+<nav class="navbar-panel" [attr.aria-label]="'navbar.ariaLabel' | translate">
   <img
     class="navbar-logo"
     src="/assets/icons/login_logo_white.svg"
@@ -17,7 +17,7 @@
           ariaCurrentWhenActive="page"
         >
           <img class="menu-icon" [src]="item.icon" alt="" width="30" height="30" />
-          {{ item.label }}
+          {{ item.labelKey | translate }}
         </a>
       </li>
     }
@@ -29,7 +29,7 @@
         routerLink="/privacy-policy"
         routerLinkActive="menu-link-active"
         ariaCurrentWhenActive="page"
-        >Privacy Policy</a
+        >{{ 'navbar.privacyPolicy' | translate }}</a
       >
     </li>
     <li>
@@ -38,7 +38,7 @@
         routerLink="/legal-notice"
         routerLinkActive="menu-link-active"
         ariaCurrentWhenActive="page"
-        >Legal notice</a
+        >{{ 'navbar.legalNotice' | translate }}</a
       >
     </li>
   </ul>
