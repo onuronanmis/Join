@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
   FormBuilder,
@@ -7,6 +8,9 @@ import {
   Validators,
 } from '@angular/forms';
 import { RouterLink } from '@angular/router';
+import { map } from 'rxjs';
+import { AuthService } from '../../core/services/auth';
+import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
 import {
@@ -45,12 +49,13 @@ function matchPasswordValidator(control: AbstractControl): ValidationErrors | nu
 }
 
 @Component({
-  imports: [FormError, PasswordInput, ReactiveFormsModule, RouterLink],
+  imports: [Button, FormError, PasswordInput, ReactiveFormsModule, RouterLink],
   selector: 'app-sign-up',
   styleUrl: './sign-up.scss',
   templateUrl: './sign-up.html',
 })
 export class SignUp {
+  protected readonly authService = inject(AuthService);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
   protected readonly errors = signal(NO_ERRORS);
@@ -62,6 +67,11 @@ export class SignUp {
     confirmPassword: ['', [requiredTrimmed, matchPasswordValidator]],
     acceptPrivacy: [false, Validators.requiredTrue],
   });
+
+  protected readonly isFormValid = toSignal(
+    this.form.statusChanges.pipe(map((status) => status === 'VALID')),
+    { initialValue: false },
+  );
 
   /**
    * Shows or removes the error of a field. Runs on blur.
