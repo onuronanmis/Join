@@ -1,6 +1,8 @@
 import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 const EMAIL_PATTERN = /^[^\s@.]+(\.[^\s@.]+)*@([^\s@.]+\.)+[a-z]{2,}$/i;
+const UPPERCASE_PATTERN = /\p{Lu}/u;
+const DIGIT_PATTERN = /\d/;
 
 /**
  * Reads the value of a form control as text.
@@ -72,4 +74,18 @@ export function uniqueEmailValidator(getTakenEmails: () => string[]): ValidatorF
 
     return getTakenEmails().includes(email) ? { emailTaken: true } : null;
   };
+}
+
+/**
+ * Checks that a password contains at least one uppercase letter and one digit.
+ * @param control The form control to check.
+ * @returns `{ passwordStrength: true }` if one of them is missing, otherwise `null`.
+ */
+export function passwordStrengthValidator(control: AbstractControl): ValidationErrors | null {
+  const password = getText(control);
+
+  if (!password) return null;
+
+  const isStrong = UPPERCASE_PATTERN.test(password) && DIGIT_PATTERN.test(password);
+  return isStrong ? null : { passwordStrength: true };
 }
