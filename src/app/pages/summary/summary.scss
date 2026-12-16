@@ -6,7 +6,7 @@
 
   @include below-desktop {
     padding-top: 3rem;
-    padding-left: 1rem;
+    padding-inline: 1rem;
   }
 }
 
@@ -96,6 +96,12 @@
   width: 35rem;
   max-width: 100%;
   margin-top: 3.5rem;
+
+  @include below-tablet {
+    gap: 0.75rem;
+    width: 100%;
+    margin-top: 1.5rem;
+  }
 }
 
 .tile {
@@ -131,16 +137,29 @@
   }
 
   @include focus-ring;
+
+  @include below-tablet {
+    min-width: 0;
+    height: 7.5rem;
+  }
 }
 
 .tile-status {
   grid-column: span 3;
   gap: 1.125rem;
+
+  @include below-tablet {
+    gap: 0.5rem;
+  }
 }
 
 .tile-urgent {
   grid-column: span 6;
   justify-content: space-evenly;
+
+  @include below-tablet {
+    padding-inline: 0.75rem;
+  }
 }
 
 .tile-small {
@@ -148,12 +167,20 @@
   flex-direction: column;
   gap: 0.25rem;
   text-align: center;
+
+  @include below-tablet {
+    padding-inline: 0.25rem;
+  }
 }
 
 .metric-group {
   display: flex;
   align-items: center;
   gap: 1.125rem;
+
+  @include below-tablet {
+    gap: 0.5rem;
+  }
 }
 
 .metric {
@@ -177,6 +204,16 @@
     width: 3.75rem;
     height: 3.75rem;
     background-color: var(--color-priority-urgent);
+  }
+
+  @include below-tablet {
+    width: 3rem;
+    height: 3rem;
+
+    &.is-urgent {
+      width: 2.75rem;
+      height: 2.75rem;
+    }
   }
 }
 
@@ -204,11 +241,20 @@
   font-weight: 600;
   line-height: 1.2;
   color: var(--color-text);
+
+  @include below-tablet {
+    font-size: var(--font-size-xxl);
+  }
 }
 
 .label {
   font-size: var(--font-size-l);
   color: var(--color-text-strong);
+  overflow-wrap: anywhere;
+
+  @include below-tablet {
+    font-size: var(--font-size-s);
+  }
 }
 
 .deadline {
@@ -222,13 +268,28 @@
   border-left: 2px solid var(--color-border);
   margin-block: 2.25rem;
   color: var(--color-text-strong);
+
+  @include below-tablet {
+    gap: 0.25rem;
+    min-width: 0;
+    padding-left: 0.75rem;
+    margin-block: 1.5rem;
+  }
 }
 
 .deadline-date {
   font-size: var(--font-size-button);
   font-weight: 700;
+
+  @include below-tablet {
+    font-size: var(--font-size-m);
+  }
 }
 
 .deadline-label {
   font-size: var(--font-size-m);
+
+  @include below-tablet {
+    font-size: var(--font-size-s);
+  }
 }
