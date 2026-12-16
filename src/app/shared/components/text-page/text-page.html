@@ -4,7 +4,7 @@
     <button
       class="back-button"
       type="button"
-      aria-label="Go back"
+      [attr.aria-label]="'textPage.back' | translate"
       [class.is-visible]="isBackVisibleOnDesktop()"
       (click)="navigateBack()"
     >

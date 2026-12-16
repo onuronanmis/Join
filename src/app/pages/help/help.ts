@@ -1,10 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { TranslatePipe } from '@ngx-translate/core';
+import { LanguageService } from '../../core/services/language';
 import { TextPage } from '../../shared/components/text-page/text-page';
 
 @Component({
-  imports: [TextPage],
+  imports: [TextPage, TranslatePipe],
   selector: 'app-help',
   styleUrl: './help.scss',
   templateUrl: './help.html',
 })
-export class Help {}
+export class Help {
+  protected readonly language = inject(LanguageService).language;
+}

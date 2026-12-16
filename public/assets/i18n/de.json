@@ -207,5 +207,8 @@
     "taskUpdated": "Aufgabe aktualisiert",
     "taskDeleted": "Aufgabe gelöscht",
     "error": "Fehler aufgetreten. Bitte versuche es erneut."
+  },
+  "textPage": {
+    "back": "Zurück"
   }
 }
