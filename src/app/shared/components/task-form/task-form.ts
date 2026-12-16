@@ -19,7 +19,9 @@ import {
   ValidatorFn,
   Validators,
 } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
+import { LanguageService } from '../../../core/services/language';
 import { TaskService } from '../../../core/services/task.service';
 import { Subtask } from '../../models/subtask.model';
 import { Task, TaskCategory, TaskPriority, TaskStatus } from '../../models/task.model';
@@ -41,7 +43,7 @@ import { SubtaskList } from './components/subtask-list/subtask-list';
 import {
   COUNTER_THRESHOLD,
   NO_TASK_ERRORS,
-  TASK_ERROR_MESSAGES,
+  TASK_ERROR_KEYS,
   TASK_MAX_LENGTHS,
   TaskErrorField,
 } from './task-form.data';
@@ -55,6 +57,7 @@ import {
     CategorySelect,
     PrioritySelect,
     SubtaskList,
+    TranslatePipe,
   ],
   providers: [{ provide: UnsavedChanges, useExisting: TaskForm }],
   selector: 'app-task-form',
@@ -69,6 +72,7 @@ export class TaskForm implements UnsavedChanges {
   readonly closed = output<void>();
 
   private readonly formBuilder = inject(FormBuilder).nonNullable;
+  private readonly languageService = inject(LanguageService);
   private readonly taskService = inject(TaskService);
 
   protected readonly isSaving = this.taskService.isSaving;
@@ -76,6 +80,7 @@ export class TaskForm implements UnsavedChanges {
   protected readonly isEditMode = computed(() => !!this.task());
 
   protected readonly errors = signal(NO_TASK_ERRORS);
+  protected readonly maxLengths = TASK_MAX_LENGTHS;
   protected readonly today = toIsoDate(new Date());
 
   protected readonly form = this.formBuilder.group({
@@ -106,7 +111,7 @@ export class TaskForm implements UnsavedChanges {
     effect(() => {
       this.taskId();
       const task = untracked(this.task);
-      if (task) this.fillForm(task);
+      if (task) untracked(() => this.fillForm(task));
     });
   }
 
@@ -115,20 +120,19 @@ export class TaskForm implements UnsavedChanges {
    * @param field The name of the form field.
    */
   protected updateError(field: TaskErrorField): void {
-    const message = this.getErrorMessage(this.form.controls[field].errors);
-    this.errors.update((errors) => ({ ...errors, [field]: message }));
+    const errorKey = this.getErrorKey(this.form.controls[field].errors);
+    this.errors.update((errors) => ({ ...errors, [field]: errorKey }));
   }
 
   /**
-   * Returns the message for the first error of a field.
+   * Returns the translation key for the first error of a field.
    * @param errors The errors of the form control.
-   * @returns The message, or an empty string if the field is valid.
+   * @returns The translation key, or an empty string if the field is valid.
    */
-  private getErrorMessage(errors: ValidationErrors | null): string {
+  private getErrorKey(errors: ValidationErrors | null): string {
     if (!errors) return '';
     const [errorKey] = Object.keys(errors);
-    if (errorKey === 'maxlength') return `Max. ${errors['maxlength'].requiredLength} characters`;
-    return TASK_ERROR_MESSAGES[errorKey] ?? '';
+    return TASK_ERROR_KEYS[errorKey] ?? '';
   }
 
   /**
@@ -168,7 +172,7 @@ export class TaskForm implements UnsavedChanges {
    */
   protected applyPickedDate(isoDate: string): void {
     if (!isoDate) return;
-    this.form.controls.dueDate.setValue(toDisplayDate(isoDate));
+    this.form.controls.dueDate.setValue(toDisplayDate(isoDate, this.languageService.language()));
     this.updateError('dueDate');
   }
 
@@ -241,7 +245,7 @@ export class TaskForm implements UnsavedChanges {
    * @param task The task to edit.
    */
   private fillForm(task: Task): void {
-    const dueDate = toDisplayDate(task.dueDate);
+    const dueDate = toDisplayDate(task.dueDate, this.languageService.language());
     this.form.patchValue({ ...task, description: task.description ?? '', dueDate });
     this.form.controls.category.disable();
     this.form.controls.dueDate.setValidators([
@@ -255,7 +259,7 @@ export class TaskForm implements UnsavedChanges {
 
   /**
    * Checks that the due date is not in the past, but accepts the given date.
-   * @param allowedDate The date that is always valid, as dd/mm/yyyy.
+   * @param allowedDate The date that is always valid, as shown in the form.
    * @returns The validator.
    */
   private allowDate(allowedDate: string): ValidatorFn {

@@ -12,6 +12,7 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import { CanLeave } from '../../../../core/guards/unsaved-changes';
 import { ContactService } from '../../../../core/services/contact.service';
+import { LanguageService } from '../../../../core/services/language';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { ConfirmDialog } from '../../../../shared/components/confirm-dialog/confirm-dialog';
 import { Overlay } from '../../../../shared/components/overlay/overlay';
@@ -19,6 +20,7 @@ import { TaskForm } from '../../../../shared/components/task-form/task-form';
 import { getShortcut } from '../../../../shared/keyboard';
 import { CATEGORIES, MAX_VISIBLE_AVATARS, PRIORITIES } from '../../../../shared/models/task.data';
 import { Task } from '../../../../shared/models/task.model';
+import { toDisplayDate } from '../../../../shared/validators/task.validators';
 import { TaskService } from '../../../../core/services/task.service';
 import { isOverdue } from '../../overdue';
 
@@ -38,6 +40,7 @@ export class TaskDetail implements CanLeave {
   readonly closed = output<void>();
 
   private readonly contactService = inject(ContactService);
+  private readonly languageService = inject(LanguageService);
   private readonly taskService = inject(TaskService);
   protected readonly ownContactId = this.contactService.ownContactId;
   protected readonly isSaving = this.taskService.isSaving;
@@ -62,12 +65,10 @@ export class TaskDetail implements CanLeave {
       this.task().priority,
   );
 
-  /** The due date as `dd/mm/yyyy`. */
-  protected readonly formattedDueDate = computed(() => {
-    const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(this.task().dueDate);
-
-    return match ? `${match[3]}/${match[2]}/${match[1]}` : this.task().dueDate;
-  });
+  /** The due date as `dd/mm/yyyy`, in German as `dd.mm.yyyy`. */
+  protected readonly formattedDueDate = computed(() =>
+    toDisplayDate(this.task().dueDate, this.languageService.language()),
+  );
 
   protected readonly isOverdue = computed(() => isOverdue(this.task()));
 

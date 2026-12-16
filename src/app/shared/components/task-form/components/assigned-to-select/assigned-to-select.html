@@ -1,4 +1,4 @@
-<label class="label" for="assigned-to-field">Assigned to</label>
+<label class="label" for="assigned-to-field">{{ 'assignedToSelect.label' | translate }}</label>
 <div class="select">
   <div class="box" [class.is-open]="isOpen()">
     <div class="field" [class.is-open]="isOpen()">
@@ -13,7 +13,7 @@
         aria-autocomplete="list"
         aria-controls="assigned-to-list"
         [attr.aria-expanded]="isOpen()"
-        [placeholder]="isOpen() ? '' : 'Select contacts to assign'"
+        [placeholder]="isOpen() ? '' : ('assignedToSelect.placeholder' | translate)"
         [value]="searchTerm()"
         (click)="openList()"
         (input)="handleSearch(search.value)"
@@ -22,7 +22,7 @@
       <button
         class="arrow"
         type="button"
-        aria-label="Toggle contact list"
+        [attr.aria-label]="'assignedToSelect.toggle' | translate"
         aria-controls="assigned-to-list"
         [attr.aria-expanded]="isOpen()"
         (click)="toggleList()"
@@ -36,7 +36,7 @@
         class="list"
         role="listbox"
         aria-multiselectable="true"
-        aria-label="Contacts"
+        [attr.aria-label]="'assignedToSelect.contacts' | translate"
       >
         @for (contact of filteredContacts(); track contact.id) {
           <button
@@ -51,7 +51,7 @@
             <span class="name">
               {{ contact.name }}
               @if (contact.id === ownContactId()) {
-                (You)
+                {{ 'assignedToSelect.you' | translate }}
               }
             </span>
             <span class="checkbox" [class.is-checked]="isSelected(contact.id)"></span>
@@ -62,7 +62,7 @@
   </div>
 </div>
 @if (visibleContacts().length > 0) {
-  <ul class="assigned" aria-label="Assigned contacts">
+  <ul class="assigned" [attr.aria-label]="'assignedToSelect.assigned' | translate">
     @for (contact of visibleContacts(); track contact.id) {
       <li>
         <app-avatar [name]="contact.name" [color]="contact.color" />

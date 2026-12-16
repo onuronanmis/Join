@@ -1,6 +1,7 @@
 import { Component, ElementRef, computed, inject, input, signal, viewChild } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { startWith, switchMap } from 'rxjs';
 import { ContactService } from '../../../../../core/services/contact.service';
 import { MAX_VISIBLE_AVATARS } from '../../../../models/task.data';
@@ -11,7 +12,7 @@ import { Avatar } from '../../../avatar/avatar';
     '(document:click)': 'handleDocumentClick($event)',
     '(keydown.escape)': 'handleEscape($event)',
   },
-  imports: [Avatar],
+  imports: [Avatar, TranslatePipe],
   selector: 'app-assigned-to-select',
   styleUrl: './assigned-to-select.scss',
   templateUrl: './assigned-to-select.html',

@@ -30,7 +30,12 @@
     </header>
   }
 
-  <button class="close-button" type="button" aria-label="Close" (click)="requestClose()">
+  <button
+    class="close-button"
+    type="button"
+    [attr.aria-label]="'overlay.close' | translate"
+    (click)="requestClose()"
+  >
     <span class="close-icon"></span>
   </button>
 
@@ -41,9 +46,9 @@
 
 @if (isDiscardConfirmOpen()) {
   <app-confirm-dialog
-    heading="Discard changes?"
-    message="Your changes have not been saved and will be lost."
-    confirmLabel="Discard"
+    [heading]="'discardDialog.heading' | translate"
+    [message]="'discardDialog.message' | translate"
+    confirmLabel="discardDialog.confirm"
     (confirmed)="answerLeave(true)"
     (cancelled)="answerLeave(false)"
   />

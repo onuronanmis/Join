@@ -1,11 +1,12 @@
 import { Component, ElementRef, effect, input, signal, viewChild } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { startWith, switchMap } from 'rxjs';
 import { Subtask } from '../../../../models/subtask.model';
 
 @Component({
-  imports: [],
+  imports: [TranslatePipe],
   selector: 'app-subtask-list',
   styleUrl: './subtask-list.scss',
   templateUrl: './subtask-list.html',

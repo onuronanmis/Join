@@ -102,8 +102,63 @@
     "deleteHeading": "Delete {{ title }}?",
     "deleteMessage": "The task and its subtasks will be removed for everyone. This cannot be undone."
   },
+  "addTask": {
+    "title": "Add Task"
+  },
+  "taskForm": {
+    "title": "Title",
+    "titlePlaceholder": "Enter a title",
+    "description": "Description",
+    "descriptionPlaceholder": "Enter a Description",
+    "dueDate": "Due date",
+    "datePlaceholder": "dd/mm/yyyy",
+    "dateHint": "Format: dd/mm/yyyy",
+    "openCalendar": "Open calendar",
+    "priority": "Priority",
+    "characters": "characters",
+    "required": "This field is required",
+    "dateFormat": "Use the format dd/mm/yyyy",
+    "pastDate": "The date must not be in the past",
+    "maxLength": "Max. {{ max }} characters",
+    "requiredHint": "This field is required",
+    "clear": "Clear",
+    "cancel": "Cancel",
+    "create": "Create Task",
+    "ok": "Ok"
+  },
+  "assignedToSelect": {
+    "label": "Assigned to",
+    "placeholder": "Select contacts to assign",
+    "toggle": "Toggle contact list",
+    "contacts": "Contacts",
+    "assigned": "Assigned contacts",
+    "you": "(You)"
+  },
+  "categorySelect": {
+    "label": "Category",
+    "placeholder": "Select task category",
+    "categories": "Categories",
+    "required": "This field is required"
+  },
+  "subtaskList": {
+    "label": "Subtasks",
+    "placeholder": "Add new subtask",
+    "clear": "Clear subtask",
+    "add": "Add subtask",
+    "edit": "Edit subtask",
+    "save": "Save subtask",
+    "delete": "Delete subtask"
+  },
+  "overlay": {
+    "close": "Close"
+  },
   "confirmDialog": {
     "cancel": "Cancel",
     "delete": "Delete"
+  },
+  "discardDialog": {
+    "heading": "Discard changes?",
+    "message": "Your changes have not been saved and will be lost.",
+    "confirm": "Discard"
   }
 }
