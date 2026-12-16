@@ -1,4 +1,5 @@
-import { Component, computed, inject } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
 import { TaskService } from '../../core/services/task.service';
@@ -12,17 +13,23 @@ const DEADLINE_FORMAT: Intl.DateTimeFormatOptions = {
 };
 
 @Component({
-  imports: [PageTitle, RouterLink],
+  imports: [NgTemplateOutlet, PageTitle, RouterLink],
   selector: 'app-summary',
   styleUrl: './summary.scss',
   templateUrl: './summary.html',
 })
 export class Summary {
   private readonly tasks = inject(TaskService).tasks;
+  private readonly authService = inject(AuthService);
 
-  protected readonly userName = inject(AuthService).userName;
-
+  protected readonly isGuest = this.authService.isGuest;
+  protected readonly userName = this.authService.userName;
   protected readonly greeting = this.getGreeting(new Date().getHours());
+  protected readonly isIntroVisible = signal(this.authService.isFreshLogin());
+
+  constructor() {
+    this.authService.clearFreshLogin();
+  }
 
   private readonly openTasks = computed(() =>
     this.tasks().filter((task) => task.status !== 'done'),
@@ -49,6 +56,10 @@ export class Summary {
       .sort();
     return nextDate ? this.formatDeadline(nextDate) : null;
   });
+
+  protected hideIntro(): void {
+    this.isIntroVisible.set(false);
+  }
 
   private getGreeting(hour: number): string {
     if (hour < 12) return 'Good morning';
