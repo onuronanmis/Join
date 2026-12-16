@@ -54,7 +54,7 @@
   }
 
   &[aria-invalid='true'] {
-    border-color: var(--color-error);
+    border-color: var(--color-error-strong);
   }
 
   &:-webkit-autofill {

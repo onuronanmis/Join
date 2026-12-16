@@ -60,6 +60,7 @@ export class SignUp {
     email: ['', [requiredTrimmed, contactEmailValidator]],
     password: ['', [requiredTrimmed, Validators.minLength(MIN_PASSWORD_LENGTH)]],
     confirmPassword: ['', [requiredTrimmed, matchPasswordValidator]],
+    acceptPrivacy: [false, Validators.requiredTrue],
   });
 
   /**

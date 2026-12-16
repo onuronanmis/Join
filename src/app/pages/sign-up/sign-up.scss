@@ -150,6 +150,59 @@
   mask-image: url('/assets/icons/login_mail.svg');
 }
 
+/* Privacy */
+.privacy-field {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+
+  &:has(.privacy-checkbox:focus-visible) {
+    border-radius: var(--element-radius-xs);
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+}
+
+.privacy-checkbox {
+  flex-shrink: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: var(--element-radius-xs);
+  background-color: var(--color-text-strong);
+  mask: url('/assets/icons/shared_checkbox_unchecked.svg') center / contain no-repeat;
+  appearance: none;
+  cursor: pointer;
+  transition: background-color var(--transition);
+
+  &:checked {
+    mask-image: url('/assets/icons/shared_checkbox_checked.svg');
+  }
+
+  @include hover {
+    background-color: var(--color-interactive);
+  }
+}
+
+.privacy-label {
+  font-size: var(--font-size-m);
+  color: var(--color-text-muted);
+  cursor: pointer;
+}
+
+.privacy-link {
+  border-radius: var(--element-radius-xs);
+  color: var(--color-accent);
+  text-decoration: none;
+
+  @include hover {
+    text-decoration: underline;
+  }
+
+  @include focus-ring;
+}
+
 /* Footer */
 .sign-up-footer {
   position: absolute;
