@@ -4,6 +4,7 @@ import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
 import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
+import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
 import { requiredTrimmed } from '../../shared/validators/contact.validators';
 
@@ -14,7 +15,7 @@ const CREDENTIALS_MESSAGE = 'Check your email and password. Please try again.';
 
 @Component({
   host: { '[class.intro-active]': 'isIntroActive' },
-  imports: [Button, FormError, PasswordInput, ReactiveFormsModule, RouterLink],
+  imports: [Button, FormError, LanguageSwitch, PasswordInput, ReactiveFormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',

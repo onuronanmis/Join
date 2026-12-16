@@ -11,5 +11,8 @@
     >
       {{ option.label }}
     </button>
+    @if (!$last) {
+      <span class="language-divider" aria-hidden="true"></span>
+    }
   }
 </div>

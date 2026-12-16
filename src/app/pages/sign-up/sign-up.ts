@@ -13,6 +13,7 @@ import { AuthService } from '../../core/services/auth';
 import { ToastService } from '../../core/services/toast';
 import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
+import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
 import {
   contactEmailValidator,
@@ -55,7 +56,7 @@ function matchPasswordValidator(control: AbstractControl): ValidationErrors | nu
 }
 
 @Component({
-  imports: [Button, FormError, PasswordInput, ReactiveFormsModule, RouterLink],
+  imports: [Button, FormError, LanguageSwitch, PasswordInput, ReactiveFormsModule, RouterLink],
   selector: 'app-sign-up',
   styleUrl: './sign-up.scss',
   templateUrl: './sign-up.html',

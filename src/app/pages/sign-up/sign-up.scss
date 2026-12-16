@@ -214,7 +214,11 @@
   position: absolute;
   bottom: 2rem;
   left: 50%;
+  width: max-content;
   translate: -50% 0;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
 }
 
 .legal-list {
@@ -291,8 +295,15 @@
 
   .sign-up-footer {
     position: static;
+    width: auto;
     margin-top: auto;
     translate: none;
+  }
+
+  .footer-language {
+    position: absolute;
+    top: 2.5rem;
+    right: 1rem;
   }
 
   .legal-list {
