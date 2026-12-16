@@ -1,5 +1,11 @@
 import { Component, inject, signal } from '@angular/core';
-import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
+import {
+  AbstractControl,
+  FormBuilder,
+  ReactiveFormsModule,
+  ValidationErrors,
+  Validators,
+} from '@angular/forms';
 import { RouterLink } from '@angular/router';
 import { FormError } from '../../shared/components/form-error/form-error';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
@@ -18,6 +24,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   nameFormat: 'Enter first and last name without numbers.',
   emailFormat: 'Enter a valid email address.',
   minlength: `Use at least ${MIN_PASSWORD_LENGTH} characters.`,
+  passwordMismatch: "Your passwords don't match. Please try again.",
 };
 
 const NO_ERRORS: Record<SignUpField, string> = {
@@ -26,6 +33,16 @@ const NO_ERRORS: Record<SignUpField, string> = {
   password: '',
   confirmPassword: '',
 };
+
+/**
+ * Checks that the confirm password matches the password of the same form.
+ * @param control The confirm password control.
+ * @returns `{ passwordMismatch: true }` if both differ, otherwise `null`.
+ */
+function matchPasswordValidator(control: AbstractControl): ValidationErrors | null {
+  const password = control.parent?.get('password')?.value;
+  return !control.value || control.value === password ? null : { passwordMismatch: true };
+}
 
 @Component({
   imports: [FormError, PasswordInput, ReactiveFormsModule, RouterLink],
@@ -42,7 +59,7 @@ export class SignUp {
     name: ['', [requiredTrimmed, fullNameValidator]],
     email: ['', [requiredTrimmed, contactEmailValidator]],
     password: ['', [requiredTrimmed, Validators.minLength(MIN_PASSWORD_LENGTH)]],
-    confirmPassword: ['', requiredTrimmed],
+    confirmPassword: ['', [requiredTrimmed, matchPasswordValidator]],
   });
 
   /**
@@ -60,6 +77,14 @@ export class SignUp {
    * @param field The name of the form field.
    */
   protected clearError(field: SignUpField): void {
+    if (field === 'password') this.recheckConfirmPassword();
     if (this.form.controls[field].valid) this.updateError(field);
+  }
+
+  /** Checks the confirm password again after the password changed. */
+  private recheckConfirmPassword(): void {
+    const confirmPassword = this.form.controls.confirmPassword;
+    confirmPassword.updateValueAndValidity();
+    if (confirmPassword.valid) this.updateError('confirmPassword');
   }
 }
