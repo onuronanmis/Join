@@ -80,6 +80,7 @@ export class Login {
     this.updateError('password');
   }
 
+  /** Logs in as guest and opens the summary. */
   protected async logInAsGuest(): Promise<void> {
     const isLoggedIn = await this.authService.logInAsGuest();
     if (isLoggedIn) await this.router.navigateByUrl('/summary');
