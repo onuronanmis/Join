@@ -76,14 +76,16 @@
         <app-form-error id="sign-up-confirm-password-error" [message]="errors().confirmPassword" />
       </div>
       <div class="privacy-field">
-        <input
-          class="privacy-checkbox"
-          id="sign-up-privacy"
-          type="checkbox"
-          name="accept-privacy"
-          formControlName="acceptPrivacy"
-          aria-required="true"
-        />
+        <span class="checkbox-hover-area">
+          <input
+            class="privacy-checkbox"
+            id="sign-up-privacy"
+            type="checkbox"
+            name="accept-privacy"
+            formControlName="acceptPrivacy"
+            aria-required="true"
+          />
+        </span>
         <label class="privacy-label" for="sign-up-privacy">
           I accept the <a class="privacy-link" routerLink="/privacy-policy">Privacy policy</a>
         </label>

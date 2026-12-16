@@ -29,7 +29,7 @@
   padding: 3rem 4rem;
   border-radius: var(--element-radius-overlay);
   background-color: var(--color-surface);
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-form);
 }
 
 .back-link {
@@ -94,14 +94,14 @@
   width: 100%;
   height: 3rem;
   padding: 0.75rem 3.5rem 0.75rem 1.3125rem;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--element-radius-m);
   font-size: var(--font-size-l);
   color: var(--color-text);
   background-color: var(--color-surface);
 
   &::placeholder {
-    color: var(--color-text-faint);
+    color: var(--color-text-muted);
   }
 
   &:focus {
@@ -159,6 +159,17 @@
   }
 }
 
+.checkbox-hover-area {
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  transition: background-color var(--transition);
+
+  @include hover {
+    background-color: var(--color-surface-hover);
+  }
+}
+
 .privacy-checkbox {
   flex-shrink: 0;
   width: 1.5rem;
@@ -169,14 +180,9 @@
   mask: url('/assets/icons/shared_checkbox_unchecked.svg') center / contain no-repeat;
   appearance: none;
   cursor: pointer;
-  transition: background-color var(--transition);
 
   &:checked {
     mask-image: url('/assets/icons/shared_checkbox_checked.svg');
-  }
-
-  @include hover {
-    background-color: var(--color-interactive);
   }
 }
 
@@ -188,7 +194,7 @@
 
 .privacy-link {
   border-radius: var(--element-radius-xs);
-  color: var(--color-accent);
+  color: var(--color-interactive);
   text-decoration: none;
 
   @include hover {
