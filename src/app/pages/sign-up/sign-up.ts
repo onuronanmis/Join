@@ -17,12 +17,13 @@ import { PasswordInput } from '../../shared/components/password-input/password-i
 import {
   contactEmailValidator,
   fullNameValidator,
+  passwordStrengthValidator,
   requiredTrimmed,
 } from '../../shared/validators/contact.validators';
 
 type SignUpField = 'name' | 'email' | 'password' | 'confirmPassword';
 
-const MIN_PASSWORD_LENGTH = 6;
+const MIN_PASSWORD_LENGTH = 8;
 const EMAIL_TAKEN_CODES: readonly string[] = ['user_already_exists', 'email_exists'];
 const EMAIL_TAKEN_MESSAGE = 'This email is already registered.';
 const SUCCESS_MESSAGE = 'You Signed Up successfully';
@@ -32,6 +33,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   nameFormat: 'Enter first and last name without numbers.',
   emailFormat: 'Enter a valid email address.',
   minlength: `Use at least ${MIN_PASSWORD_LENGTH} characters.`,
+  passwordStrength: 'Use at least one uppercase letter and one number.',
   passwordMismatch: "Your passwords don't match. Please try again.",
 };
 
@@ -69,7 +71,10 @@ export class SignUp {
   protected readonly form = this.formBuilder.group({
     name: ['', [requiredTrimmed, fullNameValidator]],
     email: ['', [requiredTrimmed, contactEmailValidator]],
-    password: ['', [requiredTrimmed, Validators.minLength(MIN_PASSWORD_LENGTH)]],
+    password: [
+      '',
+      [requiredTrimmed, Validators.minLength(MIN_PASSWORD_LENGTH), passwordStrengthValidator],
+    ],
     confirmPassword: ['', [requiredTrimmed, matchPasswordValidator]],
     acceptPrivacy: [false, Validators.requiredTrue],
   });
