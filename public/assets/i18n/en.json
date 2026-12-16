@@ -9,5 +9,41 @@
     "privacyPolicy": "Privacy Policy",
     "legalNotice": "Legal Notice",
     "help": "Help"
+  },
+  "navigation": {
+    "summary": "Summary",
+    "addTask": "Add Task",
+    "board": "Board",
+    "contacts": "Contacts",
+    "logIn": "Log In"
+  },
+  "navbar": {
+    "ariaLabel": "Main navigation",
+    "privacyPolicy": "Privacy Policy",
+    "legalNotice": "Legal notice"
+  },
+  "footer": {
+    "ariaLabel": "Mobile navigation",
+    "privacyPolicy": "Privacy Policy",
+    "legalNotice": "Legal Notice"
+  },
+  "header": {
+    "title": "Kanban Project Management Tool",
+    "help": "Help",
+    "openMenu": "Open user menu",
+    "menu": "User menu",
+    "legalNotice": "Legal Notice",
+    "privacyPolicy": "Privacy Policy",
+    "appearance": "Appearance",
+    "logOut": "Log out"
+  },
+  "theme": {
+    "light": "Light",
+    "dark": "Dark",
+    "system": "System"
+  },
+  "landscapeBlocker": {
+    "title": "Please rotate your device",
+    "text": "Join works best in portrait mode."
   }
 }
