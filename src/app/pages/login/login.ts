@@ -14,6 +14,7 @@ type LoginField = 'email' | 'password';
 
 const REQUIRED_MESSAGE = 'This field is required.';
 const CREDENTIALS_MESSAGE = 'Check your email and password. Please try again.';
+const INTRO_END_ANIMATION = 'content-fade-in';
 
 const LOGIN_LOGOS: Record<Theme, string> = {
   light: '/assets/icons/login_logo.svg',
@@ -21,7 +22,10 @@ const LOGIN_LOGOS: Record<Theme, string> = {
 };
 
 @Component({
-  host: { '[class.intro-active]': 'isIntroActive' },
+  host: {
+    '[class.intro-active]': 'isIntroActive()',
+    '(animationend)': 'endIntro($event)',
+  },
   imports: [Button, FormError, LanguageSwitch, PasswordInput, ReactiveFormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.scss',
@@ -30,7 +34,7 @@ const LOGIN_LOGOS: Record<Theme, string> = {
 export class Login {
   private static hasPlayedIntro = false;
 
-  protected readonly isIntroActive = !Login.hasPlayedIntro;
+  protected readonly isIntroActive = signal(!Login.hasPlayedIntro);
   protected readonly authService = inject(AuthService);
   private readonly theme = inject(ThemeService);
   protected readonly logoSrc = computed(() => LOGIN_LOGOS[this.theme.activeTheme()]);
@@ -52,6 +56,15 @@ export class Login {
   /** Marks the start animation as played, so it runs only once per app load. */
   constructor() {
     Login.hasPlayedIntro = true;
+  }
+
+  /**
+   * Ends the start animation after the content has faded in, so a resize does not replay it.
+   * @param event The animationend event from inside the login page.
+   */
+  protected endIntro(event: AnimationEvent): void {
+    if (!event.animationName.endsWith(INTRO_END_ANIMATION)) return;
+    this.isIntroActive.set(false);
   }
 
   /**
