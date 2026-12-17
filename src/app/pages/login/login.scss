@@ -7,12 +7,8 @@
   justify-content: center;
   min-height: 100dvh;
   margin-inline: auto;
-  padding: 9rem 1rem 6rem;
+  padding: clamp(9rem, 34rem - 31.25vw, 14rem) 1rem clamp(6rem, 31rem - 31.25vw, 11rem);
   background-color: var(--color-page);
-
-  @include below-desktop {
-    padding-block: 14rem 11rem;
-  }
 }
 
 .login-logo {
