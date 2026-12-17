@@ -299,6 +299,11 @@
     font-size: var(--font-size-h2);
   }
 
+  :host-context([lang='de']) .sign-up-title {
+    font-size: clamp(1.75rem, 16.5vw - 1.5rem, var(--font-size-h2));
+    line-height: 3.525rem;
+  }
+
   .title-line {
     width: 5.5rem;
     margin-top: -0.75rem;

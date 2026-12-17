@@ -1,14 +1,14 @@
 <main class="sign-up-page">
   <img class="sign-up-logo" [src]="logoSrc()" alt="Join logo" />
   <section class="sign-up-card" aria-labelledby="sign-up-title">
-    <a class="back-link" routerLink="/" aria-label="Back to log in">
+    <a class="back-link" routerLink="/" [attr.aria-label]="'signUp.back' | translate">
       <span class="back-icon"></span>
     </a>
-    <h1 class="sign-up-title" id="sign-up-title">Sign up</h1>
+    <h1 class="sign-up-title" id="sign-up-title">{{ 'signUp.title' | translate }}</h1>
     <span class="title-line"></span>
     <form class="sign-up-form" [formGroup]="form" novalidate (ngSubmit)="signUp()">
       <div class="form-field">
-        <label class="visually-hidden" for="sign-up-name">Name</label>
+        <label class="visually-hidden" for="sign-up-name">{{ 'signUp.name' | translate }}</label>
         <div class="text-wrapper">
           <input
             class="text-field"
@@ -17,7 +17,7 @@
             name="name"
             formControlName="name"
             autocomplete="name"
-            placeholder="Name"
+            [placeholder]="'signUp.name' | translate"
             aria-required="true"
             [attr.aria-invalid]="!!errors().name"
             aria-describedby="sign-up-name-error"
@@ -26,10 +26,10 @@
           />
           <span class="field-icon person-icon"></span>
         </div>
-        <app-form-error id="sign-up-name-error" [message]="errors().name" />
+        <app-form-error id="sign-up-name-error" [message]="errors().name | translate" />
       </div>
       <div class="form-field">
-        <label class="visually-hidden" for="sign-up-email">Email</label>
+        <label class="visually-hidden" for="sign-up-email">{{ 'signUp.email' | translate }}</label>
         <div class="text-wrapper">
           <input
             class="text-field"
@@ -38,7 +38,7 @@
             name="email"
             formControlName="email"
             autocomplete="email"
-            placeholder="Email"
+            [placeholder]="'signUp.email' | translate"
             aria-required="true"
             [attr.aria-invalid]="!!errors().email"
             aria-describedby="sign-up-email-error"
@@ -47,7 +47,7 @@
           />
           <span class="field-icon mail-icon"></span>
         </div>
-        <app-form-error id="sign-up-email-error" [message]="errors().email" />
+        <app-form-error id="sign-up-email-error" [message]="errors().email | translate" />
       </div>
       <div class="form-field">
         <app-password-input
@@ -59,21 +59,27 @@
           (input)="clearError('password')"
           (focusout)="updatePasswordErrors()"
         />
-        <app-form-error id="sign-up-password-error" [message]="errors().password" />
+        <app-form-error
+          id="sign-up-password-error"
+          [message]="errors().password | translate: { min: minPasswordLength }"
+        />
       </div>
       <div class="form-field confirm-field">
         <app-password-input
           [control]="form.controls.confirmPassword"
           inputId="sign-up-confirm-password"
           name="confirm-password"
-          placeholder="Confirm Password"
+          placeholder="signUp.confirmPassword"
           autocomplete="new-password"
           [hasError]="!!errors().confirmPassword"
           describedBy="sign-up-confirm-password-error"
           (input)="clearError('confirmPassword')"
           (focusout)="updateError('confirmPassword')"
         />
-        <app-form-error id="sign-up-confirm-password-error" [message]="errors().confirmPassword" />
+        <app-form-error
+          id="sign-up-confirm-password-error"
+          [message]="errors().confirmPassword | translate"
+        />
       </div>
       <div class="privacy-field">
         <span class="checkbox-hover-area">
@@ -87,21 +93,32 @@
           />
         </span>
         <label class="privacy-label" for="sign-up-privacy">
-          I accept the <a class="privacy-link" routerLink="/privacy-policy">Privacy policy</a>
+          {{ 'signUp.acceptPrivacy' | translate }}
+          <a class="privacy-link" routerLink="/privacy-policy">{{
+            'signUp.privacyPolicy' | translate
+          }}</a>
         </label>
       </div>
       <div class="sign-up-actions">
         <button appButton type="submit" [disabled]="!isFormValid() || authService.isSaving()">
-          Sign up
+          {{ 'signUp.submit' | translate }}
         </button>
       </div>
     </form>
   </section>
   <footer class="sign-up-footer">
-    <nav class="legal-nav" aria-label="Legal">
+    <nav class="legal-nav" [attr.aria-label]="'signUp.legal' | translate">
       <ul class="legal-list">
-        <li><a class="legal-link" routerLink="/privacy-policy">Privacy Policy</a></li>
-        <li><a class="legal-link" routerLink="/legal-notice">Legal notice</a></li>
+        <li>
+          <a class="legal-link" routerLink="/privacy-policy">
+            {{ 'navbar.privacyPolicy' | translate }}
+          </a>
+        </li>
+        <li>
+          <a class="legal-link" routerLink="/legal-notice">
+            {{ 'navbar.legalNotice' | translate }}
+          </a>
+        </li>
       </ul>
     </nav>
     <app-language-switch class="footer-language" />
