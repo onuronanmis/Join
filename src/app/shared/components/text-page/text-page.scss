@@ -31,7 +31,7 @@
 .title {
   min-width: 0;
 
-  font-size: min(var(--font-size-title), 12vw);
+  font-size: min(var(--font-size-title), 14.5vw - 0.75rem);
   font-weight: 700;
 }
 

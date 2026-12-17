@@ -19,6 +19,6 @@
   }
 
   .add-task-title {
-    font-size: var(--font-size-h2);
+    font-size: min(var(--font-size-h2), 12.5vw);
   }
 }

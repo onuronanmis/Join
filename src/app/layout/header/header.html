@@ -1,12 +1,6 @@
 <header class="header-bar">
   <p class="header-title">{{ 'header.title' | translate }}</p>
-  <img
-    class="header-logo"
-    [src]="logoSrc()"
-    alt="Join"
-    width="32"
-    height="40"
-  />
+  <img class="header-logo" [src]="logoSrc()" alt="Join" width="32" height="40" />
   @if (!authService.isLoggedOut()) {
     <div class="header-actions">
       <a class="help-link" routerLink="/help" [attr.aria-label]="'header.help' | translate">
@@ -29,7 +23,7 @@
           animate.enter="user-menu-enter"
           animate.leave="user-menu-leave"
         >
-          <ul class="user-menu-list menu-view" [class.is-hidden]="activeView() !== null">
+          <ul class="menu-view" [class.is-hidden]="activeView() !== null">
             <li class="user-menu-help">
               <a class="user-menu-link" routerLink="/help" (click)="closeMenu()">{{
                 'header.help' | translate
