@@ -36,6 +36,7 @@ import {
 import { Button } from '../button/button';
 import { FormError } from '../form-error/form-error';
 import { UnsavedChanges } from '../overlay/unsaved-changes';
+import { StableText } from '../stable-text/stable-text';
 import { AssignedToSelect } from './components/assigned-to-select/assigned-to-select';
 import { CategorySelect } from './components/category-select/category-select';
 import { PrioritySelect } from './components/priority-select/priority-select';
@@ -56,6 +57,7 @@ import {
     AssignedToSelect,
     CategorySelect,
     PrioritySelect,
+    StableText,
     SubtaskList,
     TranslatePipe,
   ],

@@ -180,6 +180,12 @@
   gap: 1rem;
 }
 
+.action-buttons button {
+  @include below-tablet {
+    padding-inline: min(0.75rem, 2.75vw);
+  }
+}
+
 .button-icon {
   width: 1.5rem;
   height: 1.5rem;

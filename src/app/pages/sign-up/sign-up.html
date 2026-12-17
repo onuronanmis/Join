@@ -102,7 +102,7 @@
       </div>
       <div class="sign-up-actions">
         <button appButton type="submit" [disabled]="!isFormValid() || authService.isSaving()">
-          {{ 'signUp.submit' | translate }}
+          <app-stable-text key="signUp.submit" />
         </button>
       </div>
     </form>

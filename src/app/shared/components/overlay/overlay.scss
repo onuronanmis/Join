@@ -58,7 +58,11 @@
   h2 {
     font-size: var(--font-size-title);
     font-weight: 700;
-    line-height: 1.2;
+    line-height: calc(var(--font-size-title) * 1.2);
+
+    &:lang(de) {
+      font-size: calc(var(--font-size-title) * 0.84);
+    }
   }
 
   p {

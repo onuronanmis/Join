@@ -12,10 +12,11 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { ContactService } from '../../../../core/services/contact.service';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Button } from '../../../../shared/components/button/button';
+import { StableText } from '../../../../shared/components/stable-text/stable-text';
 import { Contact } from '../../../../shared/models/contact.model';
 
 @Component({
-  imports: [Avatar, Button, TranslatePipe],
+  imports: [Avatar, Button, StableText, TranslatePipe],
   selector: 'app-contact-list',
   styleUrl: './contact-list.scss',
   templateUrl: './contact-list.html',

@@ -51,7 +51,7 @@
     "text": "Join funktioniert am besten im Hochformat."
   },
   "taskStatus": {
-    "todo": "Zu erledigen",
+    "todo": "To-do",
     "inProgress": "In Arbeit",
     "awaitFeedback": "Feedback offen",
     "done": "Erledigt"
@@ -169,9 +169,9 @@
     "title": "Kontakte",
     "subtitle": "Besser im Team",
     "backToList": "Zurück zur Kontaktliste",
-    "addTitle": "Kontakt anlegen",
-    "editTitle": "Kontakt bearbeiten",
-    "addSubtitle": "Aufgaben sind im Team besser!"
+    "addTitle": "Neuer Kontakt",
+    "editTitle": "Bearbeiten",
+    "addSubtitle": "Im Team geht alles besser!"
   },
   "contactList": {
     "add": "Neuer Kontakt",
@@ -191,7 +191,7 @@
     "phone": "Telefon",
     "delete": "Löschen",
     "cancel": "Abbrechen",
-    "create": "Kontakt erstellen",
+    "create": "Erstellen",
     "save": "Speichern",
     "required": "Dieses Feld ist erforderlich.",
     "nameFormat": "Vor- und Nachname ohne Zahlen eingeben.",
@@ -252,8 +252,9 @@
     "passwordMismatch": "Die Passwörter stimmen nicht überein."
   },
   "summary": {
+    "title": "Join 360",
     "subtitle": "Kennzahlen auf einen Blick",
-    "todo": "Zu erledigen",
+    "todo": "To-do",
     "done": "Erledigt",
     "urgent": "Dringend",
     "upcomingDeadline": "Nächste Frist",

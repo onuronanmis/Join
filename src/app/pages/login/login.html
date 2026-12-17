@@ -1,8 +1,8 @@
 <main class="login-page">
   <img class="login-logo" [src]="logoSrc()" alt="Join logo" />
   <aside class="sign-up-hint">
-    <p class="sign-up-text">{{ 'login.signUpHint' | translate }}</p>
-    <a class="sign-up-link" routerLink="/sign-up">{{ 'login.signUp' | translate }}</a>
+    <p class="sign-up-text"><app-stable-text key="login.signUpHint" /></p>
+    <a class="sign-up-link" routerLink="/sign-up"><app-stable-text key="login.signUp" /></a>
   </aside>
   <section class="login-card" aria-labelledby="login-title">
     <h1 class="login-title" id="login-title">{{ 'login.title' | translate }}</h1>
@@ -43,7 +43,7 @@
       </div>
       <div class="login-actions">
         <button appButton type="submit" [disabled]="authService.isSaving()">
-          {{ 'login.submit' | translate }}
+          <app-stable-text key="login.submit" />
         </button>
         <button
           appButton
@@ -52,7 +52,7 @@
           [disabled]="authService.isSaving()"
           (click)="logInAsGuest()"
         >
-          {{ 'login.guest' | translate }}
+          <app-stable-text key="login.guest" />
         </button>
       </div>
     </form>

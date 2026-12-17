@@ -135,6 +135,7 @@
 .sign-up-text {
   margin: 0;
   font-size: var(--font-size-l);
+  text-align: right;
   color: var(--color-text);
 }
 
@@ -144,6 +145,7 @@
   font-size: var(--font-size-m);
   font-weight: 700;
   color: var(--color-text-inverse);
+  text-align: center;
   text-decoration: none;
   background-color: var(--color-brand);
   transition:
@@ -280,7 +282,11 @@
   .sign-up-hint {
     position: static;
     order: 1;
-    gap: 1.25rem;
+    gap: min(1.25rem, 4vw);
+  }
+
+  .sign-up-link {
+    padding-inline: 0.75rem;
   }
 
   .login-footer {

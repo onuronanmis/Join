@@ -7,10 +7,7 @@
   />
 
   <section class="contact-view">
-    <app-page-title
-      [heading]="'contacts.title' | translate"
-      [subheading]="'contacts.subtitle' | translate"
-    />
+    <app-page-title headingKey="contacts.title" subheadingKey="contacts.subtitle" />
 
     @if (selectedContact()) {
       <button
