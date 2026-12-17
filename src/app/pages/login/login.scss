@@ -267,9 +267,7 @@
   }
 
   .login-actions {
-    flex-direction: column;
-    align-items: center;
-    gap: 1.3125rem;
+    row-gap: 1.3125rem;
 
     button {
       min-width: 11.25rem;
