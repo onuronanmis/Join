@@ -3,17 +3,17 @@
 .login-page {
   position: relative;
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
   min-height: 100dvh;
   margin-inline: auto;
-  padding: clamp(9rem, 34rem - 31.25vw, 14rem) 1rem clamp(6rem, 31rem - 31.25vw, 11rem);
+  padding: clamp(12.5rem, 100svh - 34.3rem, 17.1875rem) 1rem 6rem;
   background-color: var(--color-page);
 }
 
 .login-logo {
   position: absolute;
-  top: 5rem;
+  top: 4.1875rem;
   left: 4.8125rem;
   width: 6.25rem;
   height: auto;
@@ -34,7 +34,7 @@
 
 .login-title {
   margin: 0;
-  font-size: var(--font-size-title);
+  font-size: 3.8125rem;
   font-weight: 700;
   color: var(--color-text);
 }
@@ -228,6 +228,7 @@
 @include below-tablet {
   .login-page {
     flex-direction: column;
+    align-items: center;
     justify-content: flex-start;
     gap: 1.5rem;
     padding: 8rem 1rem 1.5rem;
