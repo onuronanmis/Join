@@ -1,8 +1,11 @@
 <div align="center">
 
-<img src="public/favicon.svg" width="72" height="72" alt="">
-
-# Join
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/logo_dark.svg">
+  <img src="docs/images/logo_light.svg" height="72" alt="Join">
+</picture>
+</h1>
 
 **One Kanban board, shared live by the whole team.**
 
