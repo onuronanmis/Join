@@ -26,6 +26,7 @@ import { FormError } from '../form-error/form-error';
 import { UnsavedChanges } from '../overlay/unsaved-changes';
 import { ERROR_KEYS, NO_ERRORS } from './contact-form.data';
 
+/** The form for adding a contact, or for editing one if `contact` is set. */
 @Component({
   imports: [ReactiveFormsModule, TranslatePipe, Avatar, Button, ConfirmDialog, FormError],
   providers: [{ provide: UnsavedChanges, useExisting: ContactForm }],
@@ -37,9 +38,13 @@ export class ContactForm implements UnsavedChanges {
   private readonly contactService = inject(ContactService);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
+  /** The contact to edit, or `undefined` to add a new one. */
   readonly contact = input<Contact>();
+  /** Emits the contact after it was saved. */
   readonly saved = output<Contact>();
+  /** Emits after the contact was deleted. */
   readonly deleted = output<void>();
+  /** Emits when the form should be closed without saving. */
   readonly closed = output<void>();
 
   protected readonly isSaving = this.contactService.isSaving;
@@ -61,6 +66,7 @@ export class ContactForm implements UnsavedChanges {
 
   /** The id of the edited contact, or `undefined` for a new one. */
   private readonly contactId = computed(() => this.contact()?.id);
+  /** The values the form started with, used to find unsaved changes. */
   private startValues = this.readValues();
 
   /** Fills or clears the form only when another contact is opened. */

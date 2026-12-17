@@ -6,8 +6,10 @@ import { PRIORITIES } from '../../../../shared/models/task.data';
 import { Task, TaskOption, TaskStatus } from '../../../../shared/models/task.model';
 import { TaskCard } from '../task-card/task-card';
 
+/** The delay in ms before dragging starts. On touch it keeps scrolling possible. */
 const DRAG_DELAY = { mouse: 0, touch: 250 };
 
+/** A board column with its task cards, which can be dragged into other columns. */
 @Component({
   standalone: true,
   imports: [CdkDrag, CdkDropList, TaskCard, TranslatePipe],
@@ -18,10 +20,14 @@ const DRAG_DELAY = { mouse: 0, touch: 250 };
 export class BoardColumn {
   protected readonly taskService = inject(TaskService);
 
+  /** The status and the label of the column. */
   readonly column = input.required<TaskOption<TaskStatus>>();
   readonly tasks = input.required<readonly Task[]>();
+  /** The tasks whose cards glide to their new column. */
   readonly glidingTaskIds = input.required<readonly number[]>();
+  /** Emits when the add button of the column is clicked. */
   readonly addRequested = output<void>();
+  /** Emits the id of the clicked task. */
   readonly taskSelected = output<number>();
   protected readonly dragDelay = DRAG_DELAY;
 

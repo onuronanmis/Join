@@ -15,6 +15,7 @@ import { Button } from '../../../../shared/components/button/button';
 import { StableText } from '../../../../shared/components/stable-text/stable-text';
 import { Contact } from '../../../../shared/models/contact.model';
 
+/** The list of all contacts, grouped by the first letter of their name. */
 @Component({
   imports: [Avatar, Button, StableText, TranslatePipe],
   selector: 'app-contact-list',
@@ -23,8 +24,11 @@ import { Contact } from '../../../../shared/models/contact.model';
 })
 export class ContactList {
   readonly contacts = input.required<Contact[]>();
+  /** The id of the highlighted contact, if one is selected. */
   readonly selectedId = input<number>();
+  /** Emits the id of the clicked contact. */
   readonly selected = output<number>();
+  /** Emits when the add button is clicked. */
   readonly addRequested = output<void>();
 
   private readonly addButton = viewChild.required('addButton', {

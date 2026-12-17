@@ -3,6 +3,7 @@ import { Component, DOCUMENT, inject, input } from '@angular/core';
 import { Router } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 
+/** The frame for text pages like help and the legal pages, with a heading and a back button. */
 @Component({
   imports: [TranslatePipe],
   selector: 'app-text-page',
@@ -11,6 +12,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 })
 export class TextPage {
   readonly heading = input.required<string>();
+  /** Whether the back button is also shown on desktop, not only on smaller screens. */
   readonly isBackVisibleOnDesktop = input(false);
 
   private readonly location = inject(Location);

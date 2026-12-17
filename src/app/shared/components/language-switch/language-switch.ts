@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { LanguageService } from '../../../core/services/language';
 import { LANGUAGE_OPTIONS } from '../../models/language.data';
 
+/** The switch between German and English. */
 @Component({
   host: {
     '[class.is-inverse]': 'isInverse()',
@@ -15,5 +16,6 @@ import { LANGUAGE_OPTIONS } from '../../models/language.data';
 export class LanguageSwitch {
   protected readonly languageService = inject(LanguageService);
   protected readonly options = LANGUAGE_OPTIONS;
+  /** Whether the switch uses light colors for a dark background. */
   readonly isInverse = input(false);
 }

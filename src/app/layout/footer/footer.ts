@@ -4,6 +4,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth';
 import { LOG_IN_ITEM, NAVIGATION_ITEMS } from '../navigation-items.data';
 
+/** The navigation at the bottom of the screen on tablets and phones. */
 @Component({
   imports: [RouterLink, RouterLinkActive, TranslatePipe],
   selector: 'app-footer',

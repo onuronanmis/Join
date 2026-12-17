@@ -4,6 +4,7 @@ import { Footer } from '../footer/footer';
 import { Header } from '../header/header';
 import { Navbar } from '../navbar/navbar';
 
+/** The frame around all inner pages: navigation, header and the page content. */
 @Component({
   imports: [RouterOutlet, Header, Navbar, Footer],
   selector: 'app-main-layout',

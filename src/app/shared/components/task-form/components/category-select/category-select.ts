@@ -6,6 +6,7 @@ import { map, startWith, switchMap } from 'rxjs';
 import { CATEGORIES } from '../../../../models/task.data';
 import { TaskCategory } from '../../../../models/task.model';
 
+/** A dropdown for the category of a task. */
 @Component({
   host: {
     '(document:click)': 'handleDocumentClick($event)',
@@ -20,6 +21,7 @@ export class CategorySelect {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly field = viewChild.required<ElementRef<HTMLButtonElement>>('field');
 
+  /** The form control with the category, or `null` if none is selected. */
   readonly control = input.required<FormControl<TaskCategory | null>>();
 
   protected readonly categories = CATEGORIES;

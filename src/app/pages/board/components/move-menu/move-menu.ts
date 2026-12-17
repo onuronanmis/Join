@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { TASK_STATUSES } from '../../../../shared/models/task.data';
 import { TaskStatus } from '../../../../shared/models/task.model';
 
+/** The menu that moves a task to another column without dragging. */
 @Component({
   imports: [TranslatePipe],
   selector: 'app-move-menu',
@@ -10,7 +11,9 @@ import { TaskStatus } from '../../../../shared/models/task.model';
   templateUrl: './move-menu.html',
 })
 export class MoveMenu {
+  /** The current status of the task. */
   readonly status = input.required<TaskStatus>();
+  /** Emits the status of the chosen column. */
   readonly moved = output<TaskStatus>();
 
   /** All other columns, each with the arrow direction it lies in. */

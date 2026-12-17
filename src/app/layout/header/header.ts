@@ -20,6 +20,7 @@ import { LANGUAGE_OPTIONS } from '../../shared/models/language.data';
 import { THEME_OPTIONS } from '../../shared/models/theme.data';
 import { Theme } from '../../shared/models/theme.model';
 
+/** A sub-view of the user menu. Without one, the main menu is shown. */
 type MenuView = 'appearance' | 'language';
 
 const HEADER_LOGOS: Record<Theme, string> = {
@@ -27,6 +28,7 @@ const HEADER_LOGOS: Record<Theme, string> = {
   dark: '/assets/icons/login_logo_white.svg',
 };
 
+/** The header with the help link and the user menu for theme, language and logout. */
 @Component({
   host: {
     '(document:click)': 'closeOnOutsideClick($event)',
@@ -53,6 +55,7 @@ export class Header {
   protected readonly languageOptions = LANGUAGE_OPTIONS;
   /** The logo that fits the active theme. */
   protected readonly logoSrc = computed(() => HEADER_LOGOS[this.theme.activeTheme()]);
+  /** The open sub-view of the user menu, or `null` for the main menu. */
   protected readonly activeView = signal<MenuView | null>(null);
   /** The initials of the user, or `G` for guests. */
   protected readonly initials = computed(() => {

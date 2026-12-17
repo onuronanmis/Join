@@ -49,6 +49,7 @@ import {
   TaskErrorField,
 } from './task-form.data';
 
+/** The form for creating a task, or for editing one if `task` is set. */
 @Component({
   imports: [
     ReactiveFormsModule,
@@ -67,10 +68,15 @@ import {
   templateUrl: './task-form.html',
 })
 export class TaskForm implements UnsavedChanges {
+  /** The task to edit, or `undefined` to create a new one. */
   readonly task = input<Task>();
+  /** The status a new task starts with. */
   readonly status = input<TaskStatus>('todo');
+  /** Whether the form is shown in an overlay, with a cancel button instead of a clear button. */
   readonly isOverlay = input(false);
+  /** Emits after the task was saved. */
   readonly saved = output<void>();
+  /** Emits when the form should be closed without saving. */
   readonly closed = output<void>();
 
   private readonly formBuilder = inject(FormBuilder).nonNullable;
@@ -107,6 +113,7 @@ export class TaskForm implements UnsavedChanges {
   /** The id of the edited task, or `undefined` for a new one. */
   private readonly taskId = computed(() => this.task()?.id);
   private readonly subtaskList = viewChild(SubtaskList);
+  /** The values the form started with, used to find unsaved changes. */
   private startValues = this.readValues();
 
   /** Fills the form only when another task is opened, so live updates never overwrite typing. */

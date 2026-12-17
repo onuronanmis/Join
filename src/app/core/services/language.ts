@@ -7,12 +7,14 @@ const LANGUAGE_STORAGE_KEY = 'join-language';
 const DEFAULT_LANGUAGE: LanguageCode = 'en';
 const LANGUAGES: readonly LanguageCode[] = ['de', 'en'];
 
+/** Manages the language of the app and remembers the choice in the browser. */
 @Service()
 export class LanguageService {
   private readonly document = inject(DOCUMENT);
   private readonly translateService = inject(TranslateService);
   private readonly selectedLanguage = signal<LanguageCode>(DEFAULT_LANGUAGE);
 
+  /** The active language. */
   readonly language = this.selectedLanguage.asReadonly();
 
   /**

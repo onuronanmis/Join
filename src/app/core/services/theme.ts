@@ -4,6 +4,7 @@ import { Theme, ThemeMode } from '../../shared/models/theme.model';
 const THEME_STORAGE_KEY = 'join-theme';
 const DARK_SCHEME_QUERY = '(prefers-color-scheme: dark)';
 
+/** Manages light, dark and system mode and remembers the choice in the browser. */
 @Service()
 export class ThemeService {
   private readonly document = inject(DOCUMENT);
@@ -11,6 +12,7 @@ export class ThemeService {
   private readonly isSystemDark = signal(this.darkQuery.matches);
   private readonly selectedMode = signal<ThemeMode>(this.loadMode());
 
+  /** The mode chosen by the user, which can also be `system`. */
   readonly mode = this.selectedMode.asReadonly();
   /** The theme shown on the page, with `system` resolved to light or dark. */
   readonly activeTheme = computed(() => this.resolveTheme(this.mode(), this.isSystemDark()));

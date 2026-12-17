@@ -11,8 +11,10 @@ import { ToastService } from './toast';
 
 const TASK_SELECT = '*, subtasks(*), task_assignees(contact_id)';
 const TASK_TABLES = ['tasks', 'subtasks', 'task_assignees'];
+/** The waiting time that bundles several live changes into one reload. */
 const RELOAD_DELAY_MS = 300;
 
+/** Holds the shared tasks, saves changes in Supabase and follows live updates. */
 @Service()
 export class TaskService {
   private readonly supabase = inject(SupabaseService).client;
@@ -22,10 +24,13 @@ export class TaskService {
 
   readonly tasks = signal<Task[]>([]);
   readonly isSaving = signal(false);
+  /** The state of the last loading. It stays `ready` if only a later reload fails. */
   readonly loadState = signal<'loading' | 'ready' | 'error'>('loading');
 
   private reloadTimer?: ReturnType<typeof setTimeout>;
+  /** Whether new task lists are held back, for example while a card is dragged. */
   private isPaused = false;
+  /** Whether a new task list arrived while updates were paused. */
   private hasMissedUpdate = false;
 
   /** Listens to live changes of the tasks while someone is logged in. */

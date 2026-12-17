@@ -7,6 +7,7 @@ import { Contact } from '../../shared/models/contact.model';
 import { TaskService } from './task.service';
 import { ToastService } from './toast';
 
+/** Holds the shared contacts, saves changes in Supabase and follows live updates. */
 @Injectable({
   providedIn: 'root',
 })

@@ -5,6 +5,7 @@ import { AuthService } from '../../core/services/auth';
 import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
 import { LOG_IN_ITEM, NAVIGATION_ITEMS } from '../navigation-items.data';
 
+/** The sidebar with the main navigation on desktop. */
 @Component({
   imports: [LanguageSwitch, RouterLink, RouterLinkActive, TranslatePipe],
   selector: 'app-navbar',

@@ -17,6 +17,7 @@ import { BoardColumn } from './components/board-column/board-column';
 import { TaskDetail } from './components/task-detail/task-detail';
 const BELOW_DESKTOP = '(width < 1024px)';
 
+/** The Kanban board with search, task columns and the overlays for adding and showing tasks. */
 @Component({
   host: { '(document:keydown)': 'handleKeydown($event)' },
   imports: [BoardColumn, Button, CdkDropListGroup, Overlay, TaskForm, TaskDetail, TranslatePipe],
@@ -38,10 +39,12 @@ export class Board implements CanLeave {
   /** Whether the viewport is narrower than the desktop breakpoint. */
   protected readonly isBelowDesktop = computed(() => this.belowDesktop()?.matches ?? false);
 
+  /** The status for a new task. The add task overlay is open while it is set. */
   protected readonly newTaskStatus = signal<TaskStatus | undefined>(undefined);
 
   protected readonly searchTerm = signal('');
 
+  /** The id of the task in the detail overlay, if one is open. */
   protected readonly selectedTaskId = signal<number | undefined>(undefined);
 
   /** The task shown in the detail overlay, if one is selected. */

@@ -1,6 +1,7 @@
 import { Component, computed, input } from '@angular/core';
 import { AvatarSize } from '../../models/avatar.model';
 
+/** A round avatar with the initials of a contact, or a grey placeholder without a name. */
 @Component({
   host: {
     'aria-hidden': 'true',

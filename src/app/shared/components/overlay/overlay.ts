@@ -17,8 +17,10 @@ import { CanLeave } from '../../../core/guards/unsaved-changes';
 import { ConfirmDialog } from '../confirm-dialog/confirm-dialog';
 import { UnsavedChanges } from './unsaved-changes';
 
+/** The look of the overlay: with the Join brand panel or as a plain panel. */
 export type OverlayVariant = 'contact' | 'plain';
 
+/** A modal overlay that holds the focus and asks before unsaved changes are lost. */
 @Component({
   host: {
     '[attr.title]': 'null',
@@ -34,15 +36,20 @@ export type OverlayVariant = 'contact' | 'plain';
   templateUrl: './overlay.html',
 })
 export class Overlay implements CanLeave {
+  /** The title in the brand panel, also used as the accessible name. */
   readonly title = input.required<string>();
   readonly subtitle = input<string>();
   readonly variant = input<OverlayVariant>('contact');
+  /** Emits once the overlay is closed, for the plain variant after its animation. */
   readonly closed = output<void>();
 
   private readonly dialog = viewChild.required<ElementRef<HTMLElement>>('dialog');
+  /** The form inside the overlay, if there is one. */
   private readonly form = contentChild(UnsavedChanges, { descendants: true });
   private readonly previousFocus = inject(DOCUMENT).activeElement;
+  /** Whether the mouse was pressed on the backdrop, so dragging out does not close the overlay. */
   private wasPressedOnBackdrop = false;
+  /** Answers the promise of `canLeave` once the user has decided. */
   private resolveLeave?: (canLeave: boolean) => void;
 
   protected readonly isClosing = signal(false);

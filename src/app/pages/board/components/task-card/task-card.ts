@@ -8,6 +8,7 @@ import { Task, TaskStatus } from '../../../../shared/models/task.model';
 import { MoveMenu } from '../move-menu/move-menu';
 import { isOverdue } from '../../overdue';
 
+/** A task card on the board with category, subtask progress, assignees and priority. */
 @Component({
   host: {
     '(click)': 'closeMoveMenu()',
