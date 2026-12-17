@@ -18,10 +18,6 @@
   height: auto;
 }
 
-.login-logo-white {
-  display: none;
-}
-
 .login-card {
   display: flex;
   flex-direction: column;
@@ -224,13 +220,6 @@
   }
 }
 
-@keyframes intro-fade-out {
-  to {
-    opacity: 0;
-    visibility: hidden;
-  }
-}
-
 @include below-desktop {
   .login-logo {
     top: 2.5rem;
@@ -318,34 +307,6 @@
   .legal-list {
     gap: 1rem;
   }
-
-  :host(.intro-active) {
-    .login-page::before {
-      position: fixed;
-      inset: 0;
-      z-index: 1;
-      background-color: var(--color-page);
-      content: '';
-      animation: intro-fade-out 0.4s ease-out 1.2s both;
-    }
-
-    .login-logo {
-      z-index: 2;
-    }
-  }
-
-  :host-context([data-theme='dark']) {
-    .login-page::before {
-      background-color: var(--color-brand);
-    }
-
-    .login-logo-white {
-      display: block;
-      animation:
-        logo-move-to-corner 1s ease-in-out 0.5s both,
-        intro-fade-out 0.4s ease-out 1.2s both;
-    }
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -355,11 +316,6 @@
     .sign-up-hint,
     .login-footer {
       animation: none;
-    }
-
-    .login-logo-white,
-    .login-page::before {
-      display: none;
     }
   }
 }
