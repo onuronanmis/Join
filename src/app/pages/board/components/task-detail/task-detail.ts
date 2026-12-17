@@ -24,6 +24,7 @@ import { toDisplayDate } from '../../../../shared/validators/task.validators';
 import { TaskService } from '../../../../core/services/task.service';
 import { isOverdue } from '../../overdue';
 
+/** The overlay that shows a task and lets the user edit or delete it. */
 @Component({
   host: {
     '(document:click)': 'handleDocumentClick($event)',

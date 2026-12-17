@@ -10,6 +10,7 @@ const EXPECTED_ERROR_CODES: readonly string[] = [
   'email_exists',
 ];
 
+/** Handles sign-up, login, guest login and logout, and provides the current session. */
 @Injectable({
   providedIn: 'root',
 })
@@ -19,9 +20,12 @@ export class AuthService {
   private readonly toastService = inject(ToastService);
 
   readonly session = signal<Session | null>(null);
+  /** Whether the stored session was checked, so guards and data services can start. */
   readonly isReady = signal(false);
   readonly isSaving = signal(false);
+  /** The Supabase error code of the last request, or `null` if there is none. */
   readonly errorCode = signal<string | null>(null);
+  /** Whether the user has just logged in, so the summary shows the greeting intro. */
   readonly isFreshLogin = signal(false);
   /** Whether a user or guest is logged in. */
   readonly isLoggedIn = computed(() => this.session() !== null);

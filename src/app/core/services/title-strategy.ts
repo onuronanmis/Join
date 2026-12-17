@@ -7,6 +7,7 @@ import { LanguageService } from './language';
 
 const TITLE_PREFIX = 'Join | ';
 
+/** Translates the page titles of the routes and adds the prefix `Join | `. */
 @Service()
 export class TranslatedTitleStrategy extends TitleStrategy {
   private readonly title = inject(Title);

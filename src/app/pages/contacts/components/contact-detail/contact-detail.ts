@@ -3,6 +3,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { Avatar } from '../../../../shared/components/avatar/avatar';
 import { Contact } from '../../../../shared/models/contact.model';
 
+/** The details of the selected contact with the actions to edit and delete it. */
 @Component({
   host: {
     '(document:click)': 'closeMenu()',
@@ -15,7 +16,9 @@ import { Contact } from '../../../../shared/models/contact.model';
 })
 export class ContactDetail {
   readonly contact = input.required<Contact>();
+  /** Emits when the contact should be edited. */
   readonly editRequested = output<void>();
+  /** Emits when the contact should be deleted, before the user has confirmed it. */
   readonly deleteRequested = output<void>();
 
   protected readonly isMenuOpen = signal(false);

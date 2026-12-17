@@ -31,6 +31,7 @@ type SignUpField = 'name' | 'email' | 'password' | 'confirmPassword';
 const MIN_PASSWORD_LENGTH = 8;
 const EMAIL_TAKEN_CODES: readonly string[] = ['user_already_exists', 'email_exists'];
 const EMAIL_TAKEN_KEY = 'signUp.emailTaken';
+const PASSWORD_RULES_KEY = 'signUp.passwordRules';
 const SUCCESS_KEY = 'toast.signedUp';
 
 const SIGN_UP_LOGOS: Record<Theme, string> = {
@@ -42,8 +43,6 @@ const ERROR_KEYS: Record<string, string> = {
   required: 'signUp.required',
   nameFormat: 'signUp.nameFormat',
   emailFormat: 'signUp.emailFormat',
-  minlength: 'signUp.minLength',
-  passwordStrength: 'signUp.passwordStrength',
   passwordMismatch: 'signUp.passwordMismatch',
 };
 
@@ -64,6 +63,7 @@ function matchPasswordValidator(control: AbstractControl): ValidationErrors | nu
   return !control.value || control.value === password ? null : { passwordMismatch: true };
 }
 
+/** The sign-up page for creating a new account. */
 @Component({
   imports: [
     Button,
@@ -89,6 +89,7 @@ export class SignUp {
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
   protected readonly minPasswordLength = MIN_PASSWORD_LENGTH;
+  /** The translation key of the error below each field, or an empty string. */
   protected readonly errors = signal(NO_ERRORS);
 
   protected readonly form = this.formBuilder.group({
@@ -109,13 +110,13 @@ export class SignUp {
   );
 
   /**
-   * Shows or removes the error of a field. Runs on blur.
+   * Shows or removes the error of a field. The password always shows all its rules. Runs on blur.
    * @param field The name of the form field.
    */
   protected updateError(field: SignUpField): void {
     const [errorKey] = Object.keys(this.form.controls[field].errors ?? {});
-    const key = errorKey ? ERROR_KEYS[errorKey] : '';
-    this.errors.update((errors) => ({ ...errors, [field]: key }));
+    const messageKey = field === 'password' ? PASSWORD_RULES_KEY : ERROR_KEYS[errorKey];
+    this.errors.update((errors) => ({ ...errors, [field]: errorKey ? messageKey : '' }));
   }
 
   /**

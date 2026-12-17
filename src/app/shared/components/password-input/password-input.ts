@@ -4,6 +4,7 @@ import { FormControl, ReactiveFormsModule } from '@angular/forms';
 import { TranslatePipe } from '@ngx-translate/core';
 import { startWith, switchMap } from 'rxjs';
 
+/** A password field with a button that shows or hides the password. */
 @Component({
   imports: [ReactiveFormsModule, TranslatePipe],
   selector: 'app-password-input',
@@ -16,9 +17,12 @@ export class PasswordInput {
   readonly name = input('password');
   readonly placeholder = input('passwordInput.password');
   readonly autocomplete = input('current-password');
+  /** Whether the field is marked as invalid. */
   readonly hasError = input(false);
+  /** The id of the element that describes the field, like its error message. */
   readonly describedBy = input<string>();
 
+  /** The current text of the form control. */
   private readonly value = toSignal(
     toObservable(this.control).pipe(
       switchMap((control) => control.valueChanges.pipe(startWith(control.value))),
@@ -28,6 +32,7 @@ export class PasswordInput {
 
   /** Whether the field contains text. */
   protected readonly hasText = computed(() => this.value().length > 0);
+  /** Whether the password is shown as plain text. */
   protected readonly isVisible = signal(false);
   /** The type of the field: `text` while the password is shown, otherwise `password`. */
   protected readonly inputType = computed(() =>

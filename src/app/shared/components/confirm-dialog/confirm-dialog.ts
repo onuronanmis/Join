@@ -12,6 +12,7 @@ import {
 import { TranslatePipe } from '@ngx-translate/core';
 import { Button } from '../button/button';
 
+/** A dialog that asks the user to confirm an action, like deleting a task. */
 @Component({
   imports: [Button, TranslatePipe],
   selector: 'app-confirm-dialog',
@@ -21,12 +22,14 @@ import { Button } from '../button/button';
 export class ConfirmDialog {
   readonly heading = input.required<string>();
   readonly message = input.required<string>();
+  /** The translation key of the confirm button. */
   readonly confirmLabel = input('confirmDialog.delete');
   readonly confirmed = output<void>();
   readonly cancelled = output<void>();
 
   private readonly dialog = viewChild.required<ElementRef<HTMLDialogElement>>('dialog');
   private readonly previousFocus = inject(DOCUMENT).activeElement;
+  /** Whether the mouse was pressed on the backdrop, so dragging out does not close the dialog. */
   private wasPressedOnBackdrop = false;
 
   /** Opens the dialog after the first render and gives the focus back when it closes. */

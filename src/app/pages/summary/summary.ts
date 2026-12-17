@@ -20,6 +20,7 @@ const DATE_LOCALES: Record<LanguageCode, string> = {
   en: 'en-US',
 };
 
+/** The start page after the login with a greeting and the key figures of the board. */
 @Component({
   imports: [NgTemplateOutlet, PageTitle, RouterLink, TranslatePipe],
   selector: 'app-summary',
@@ -34,6 +35,7 @@ export class Summary {
   protected readonly isGuest = this.authService.isGuest;
   protected readonly userName = this.authService.userName;
   protected readonly greetingKey = this.getGreetingKey(new Date().getHours());
+  /** Whether the greeting is shown first, only right after the login. */
   protected readonly isIntroVisible = signal(this.authService.isFreshLogin());
 
   /** Clears the fresh login, so the greeting intro is shown only once. */

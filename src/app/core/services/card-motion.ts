@@ -1,6 +1,7 @@
 import { ApplicationRef, DOCUMENT, Service, inject, signal } from '@angular/core';
 import { Task } from '../../shared/models/task.model';
 
+/** Animates cards on the board that change their column, with the View Transitions API. */
 @Service()
 export class CardMotionService {
   private readonly document = inject(DOCUMENT);
@@ -8,6 +9,7 @@ export class CardMotionService {
   private readonly movedIds = signal<readonly number[]>([]);
   private activeTransition?: ViewTransition;
 
+  /** The ids of the tasks whose cards are moving right now. */
   readonly movedTaskIds = this.movedIds.asReadonly();
 
   /**

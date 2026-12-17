@@ -1,5 +1,6 @@
 export const TASK_MAX_LENGTHS = { title: 40, description: 250 };
 
+/** The share of the maximum length from which the character counter is shown. */
 export const COUNTER_THRESHOLD = 0.8;
 
 export const TASK_ERROR_KEYS: Record<string, string> = {

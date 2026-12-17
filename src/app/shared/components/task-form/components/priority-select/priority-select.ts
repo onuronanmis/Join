@@ -6,6 +6,7 @@ import { startWith, switchMap } from 'rxjs';
 import { PRIORITIES } from '../../../../models/task.data';
 import { TaskPriority } from '../../../../models/task.model';
 
+/** The three buttons for the priority of a task. */
 @Component({
   imports: [TranslatePipe],
   selector: 'app-priority-select',

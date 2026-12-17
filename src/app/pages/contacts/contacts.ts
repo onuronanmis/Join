@@ -20,6 +20,7 @@ import { Contact } from '../../shared/models/contact.model';
 import { ContactDetail } from './components/contact-detail/contact-detail';
 import { ContactList } from './components/contact-list/contact-list';
 
+/** The contacts page with the list, the details and the overlay for adding and editing. */
 @Component({
   host: { '(document:keydown)': 'handleKeydown($event)' },
   imports: [
@@ -44,12 +45,15 @@ export class Contacts implements CanLeave {
 
   protected readonly contacts = this.contactService.contacts;
 
+  /** The id of the contact in the detail view, if one is selected. */
   protected readonly selectedId = signal<number | undefined>(undefined);
 
   protected readonly isOverlayOpen = signal(false);
 
+  /** The contact in the edit overlay, or `undefined` when a new one is added. */
   protected readonly editedContact = signal<Contact | undefined>(undefined);
 
+  /** The contact to delete. The confirmation is open while it is set. */
   protected readonly contactToDelete = signal<Contact | undefined>(undefined);
 
   /** The contact shown in the detail view, if one is selected. */

@@ -225,6 +225,7 @@
     "signUp": "Registrieren",
     "legal": "Rechtliches",
     "required": "Dieses Feld ist erforderlich",
+    "emailFormat": "Gültige E-Mail-Adresse eingeben",
     "wrongCredentials": "E-Mail oder Passwort ist falsch"
   },
   "passwordInput": {
@@ -247,8 +248,7 @@
     "nameFormat": "Vor- und Nachname ohne Zahlen eingeben",
     "emailFormat": "Gültige E-Mail-Adresse eingeben",
     "emailTaken": "Diese E-Mail ist bereits registriert",
-    "minLength": "Mindestens {{ min }} Zeichen verwenden",
-    "passwordStrength": "Großbuchstabe und Zahl verwenden",
+    "passwordRules": "Mind. {{ min }} Zeichen, Großbuchstabe und Zahl",
     "passwordMismatch": "Die Passwörter stimmen nicht überein"
   },
   "summary": {

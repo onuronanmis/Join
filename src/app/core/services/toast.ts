@@ -1,10 +1,13 @@
 import { Injectable, signal } from '@angular/core';
 
+/** Controls the short message that confirms an action or reports an error. */
 @Injectable({
   providedIn: 'root',
 })
 export class ToastService {
+  /** The translation key or text of the visible toast, or an empty string if none is shown. */
   readonly message = signal('');
+  /** The path of the icon next to the message, if there is one. */
   readonly icon = signal<string | undefined>(undefined);
   private timeoutId: ReturnType<typeof setTimeout> | null = null;
 

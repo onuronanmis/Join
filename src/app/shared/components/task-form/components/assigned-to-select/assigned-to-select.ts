@@ -7,6 +7,7 @@ import { ContactService } from '../../../../../core/services/contact.service';
 import { MAX_VISIBLE_AVATARS } from '../../../../models/task.data';
 import { Avatar } from '../../../avatar/avatar';
 
+/** A dropdown with search that assigns contacts to a task. */
 @Component({
   host: {
     '(document:click)': 'handleDocumentClick($event)',
@@ -22,6 +23,7 @@ export class AssignedToSelect {
   private readonly elementRef = inject<ElementRef<HTMLElement>>(ElementRef);
   private readonly search = viewChild.required<ElementRef<HTMLInputElement>>('search');
 
+  /** The form control with the ids of the assigned contacts. */
   readonly control = input.required<FormControl<number[]>>();
 
   protected readonly isOpen = signal(false);

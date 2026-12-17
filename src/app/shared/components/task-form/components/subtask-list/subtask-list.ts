@@ -5,6 +5,7 @@ import { TranslatePipe } from '@ngx-translate/core';
 import { startWith, switchMap } from 'rxjs';
 import { Subtask } from '../../../../models/subtask.model';
 
+/** The input for new subtasks and the list to edit and delete them. */
 @Component({
   imports: [TranslatePipe],
   selector: 'app-subtask-list',
@@ -13,8 +14,11 @@ import { Subtask } from '../../../../models/subtask.model';
 })
 export class SubtaskList {
   readonly control = input.required<FormControl<Subtask[]>>();
+  /** The text of the new subtask. */
   protected readonly draft = signal('');
+  /** The position of the subtask that is being edited, or `null` if there is none. */
   protected readonly editingIndex = signal<number | null>(null);
+  /** The changed text of the subtask that is being edited. */
   protected readonly editDraft = signal('');
   /** The subtasks stored in the form control. */
   protected readonly subtasks = toSignal(

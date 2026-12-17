@@ -8,6 +8,7 @@ import { TaskForm } from '../../shared/components/task-form/task-form';
 import { TASK_STATUSES } from '../../shared/models/task.data';
 import { TaskStatus } from '../../shared/models/task.model';
 
+/** The page for creating a task. It asks before unsaved changes are lost. */
 @Component({
   imports: [ConfirmDialog, TaskForm, TranslatePipe],
   selector: 'app-add-task',
@@ -19,6 +20,7 @@ export class AddTask implements CanLeave {
   private readonly router = inject(Router);
   private readonly queryParams = toSignal(this.route.queryParamMap);
   private readonly taskForm = viewChild.required(TaskForm);
+  /** Answers the promise of `canLeave` once the user has decided. */
   private resolveLeave?: (canLeave: boolean) => void;
 
   protected readonly isLeaveConfirmOpen = signal(false);

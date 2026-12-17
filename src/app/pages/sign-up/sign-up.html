@@ -55,14 +55,21 @@
           inputId="sign-up-password"
           autocomplete="new-password"
           [hasError]="!!errors().password"
-          describedBy="sign-up-password-error"
+          describedBy="sign-up-password-hint sign-up-password-error"
           (input)="clearError('password')"
           (focusout)="updatePasswordErrors()"
         />
-        <app-form-error
-          id="sign-up-password-error"
-          [message]="errors().password | translate: { min: minPasswordLength }"
-        />
+        <div class="password-message">
+          @if (!errors().password && form.controls.password.invalid) {
+            <p class="password-hint" id="sign-up-password-hint">
+              {{ 'signUp.passwordRules' | translate: { min: minPasswordLength } }}
+            </p>
+          }
+          <app-form-error
+            id="sign-up-password-error"
+            [message]="errors().password | translate: { min: minPasswordLength }"
+          />
+        </div>
       </div>
       <div class="form-field confirm-field">
         <app-password-input

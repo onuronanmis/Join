@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { TranslatePipe } from '@ngx-translate/core';
 
+/** Asks phone users in landscape mode to rotate their device. */
 @Component({
   imports: [TranslatePipe],
   selector: 'app-landscape-blocker',
