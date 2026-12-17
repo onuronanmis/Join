@@ -102,6 +102,7 @@ export class SignUp {
     acceptPrivacy: [false, Validators.requiredTrue],
   });
 
+  /** Whether all fields are valid and the privacy policy is accepted. */
   protected readonly isFormValid = toSignal(
     this.form.statusChanges.pipe(map((status) => status === 'VALID')),
     { initialValue: false },
