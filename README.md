@@ -35,9 +35,11 @@ Join is a group project from the web development course at the Developer Akademi
 - **Easy to move:** Drag a card into another column. On a phone or with the keyboard, a "Move to" menu does the same.
 - **Quick with the keyboard:** Press `N` for a new task or contact, `/` to search the board, `E` to edit and `Ctrl + Enter` to save.
 - **All details in one place:** Due date, priority, category, subtasks and assigned contacts.
+- **The big picture:** The summary counts the tasks in every column and the urgent ones, and shows the next deadline.
 - **Late tasks stand out:** Cards past their due date get an "Overdue" label.
 - **No lost text:** Join asks before you leave a form with unsaved changes.
 - **Light or dark:** Choose a theme in the user menu, or let Join follow your system.
+- **English or German:** Switch the language in the user menu, or on the login page before you log in.
 
 You don't need an account to look around, "Guest Log in" is enough. Everyone shares the same board, so please don't enter anything private.
 
@@ -84,7 +86,7 @@ Moving a card or checking off a subtask is easy to undo, so Join shows it right 
 
 <br>
 
-Our colors are named after their job, not their look: `--color-surface` instead of `--white`. The dark theme gives 34 color and shadow variables new values, and every component follows. Only the logo in the header is swapped. A small script in `index.html` sets the theme before the first paint, so the page does not flash white.
+Our colors are named after their job, not their look: `--color-surface` instead of `--white`. The dark theme gives 34 color and shadow variables new values, and every component follows. Only the logos in the header and on the login and sign-up pages are swapped. A small script in `index.html` sets the theme before the first paint, so the page does not flash white.
 
 </details>
 
@@ -163,7 +165,7 @@ To follow one feature through the code, start at [`task.service.ts`](src/app/cor
 ## How we work
 
 - Every change gets its own branch and reaches `main` through a pull request.
-- A function does one job in at most 14 lines, a file has at most 400.
+- A function does one job in about 14 lines, a file has at most 400.
 - Components never talk to Supabase, only services do.
 - Colors, shadows and breakpoints come from `src/styles/`, never from a single component.
 
