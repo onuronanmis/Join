@@ -26,8 +26,10 @@ export class PasswordInput {
     { initialValue: '' },
   );
 
+  /** Whether the field contains text. */
   protected readonly hasText = computed(() => this.value().length > 0);
   protected readonly isVisible = signal(false);
+  /** The type of the field: `text` while the password is shown, otherwise `password`. */
   protected readonly inputType = computed(() =>
     this.isVisible() && this.hasText() ? 'text' : 'password',
   );

@@ -96,6 +96,10 @@ export class SubtaskList {
     this.editingIndex.set(null);
   }
 
+  /**
+   * Checks whether a subtask was typed or edited but not saved yet.
+   * @returns `true` if there is unsaved input.
+   */
   hasPendingInput(): boolean {
     const index = this.editingIndex();
     const isEditChanged =
@@ -103,6 +107,7 @@ export class SubtaskList {
     return !!this.draft().trim() || isEditChanged;
   }
 
+  /** Saves an open edit and adds the typed subtask. */
   savePendingInput(): void {
     const index = this.editingIndex();
     if (index !== null) this.saveEdit(index);

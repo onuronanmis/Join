@@ -10,6 +10,12 @@ export class CardMotionService {
 
   readonly movedTaskIds = this.movedIds.asReadonly();
 
+  /**
+   * Shows new tasks and lets the cards that changed their column glide to their new place.
+   * @param current The tasks that are on the board now.
+   * @param next The tasks to show.
+   * @param render Puts the new tasks on the board.
+   */
   moveCards(current: Task[], next: Task[], render: () => void): void {
     const movedIds = this.getMovedIds(current, next);
     if (!movedIds.length || !('startViewTransition' in this.document)) return render();
@@ -19,6 +25,12 @@ export class CardMotionService {
     this.playTransition(render);
   }
 
+  /**
+   * Finds the tasks that changed their column.
+   * @param current The tasks that are on the board now.
+   * @param next The tasks to show.
+   * @returns The ids of the moved tasks.
+   */
   private getMovedIds(current: Task[], next: Task[]): number[] {
     const statuses = new Map(current.map(({ id, status }) => [id, status]));
     return next
@@ -26,6 +38,10 @@ export class CardMotionService {
       .map(({ id }) => id);
   }
 
+  /**
+   * Puts the new tasks on the board inside a view transition.
+   * @param render Puts the new tasks on the board.
+   */
   private playTransition(render: () => void): void {
     const transition = this.document.startViewTransition(() => {
       render();
@@ -36,6 +52,10 @@ export class CardMotionService {
     void transition.finished.then(() => this.finishTransition(transition));
   }
 
+  /**
+   * Clears the moved tasks, unless a newer transition is already running.
+   * @param transition The transition that has ended.
+   */
   private finishTransition(transition: ViewTransition): void {
     if (transition === this.activeTransition) this.movedIds.set([]);
   }

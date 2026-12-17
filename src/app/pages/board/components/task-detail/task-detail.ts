@@ -70,6 +70,7 @@ export class TaskDetail implements CanLeave {
     toDisplayDate(this.task().dueDate, this.languageService.language()),
   );
 
+  /** Whether the due date has passed and the task is not done. */
   protected readonly isOverdue = computed(() => isOverdue(this.task()));
 
   /** The contacts assigned to the task. */
@@ -100,10 +101,18 @@ export class TaskDetail implements CanLeave {
     effect(() => this.contactsList()?.nativeElement.scrollIntoView({ block: 'nearest' }));
   }
 
+  /**
+   * Asks for confirmation if the edit form has unsaved changes.
+   * @returns `true` if the page can be left, or a promise with the answer of the user.
+   */
   canLeave(): boolean | Promise<boolean> {
     return this.overlay().canLeave();
   }
 
+  /**
+   * Handles the shortcuts `e` to edit and `Delete` to delete the task.
+   * @param event The keydown event.
+   */
   protected handleKeydown(event: KeyboardEvent): void {
     if (this.isEditing() || this.isDeleteConfirmOpen() || this.isSaving()) return;
     const shortcut = getShortcut(event);

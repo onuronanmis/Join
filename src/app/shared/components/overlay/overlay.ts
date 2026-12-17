@@ -78,17 +78,26 @@ export class Overlay implements CanLeave {
     }
   }
 
+  /** Closes the overlay, unless the user wants to keep editing unsaved changes. */
   protected async requestClose(): Promise<void> {
     if (this.isClosing()) return;
     if (await this.canLeave()) this.close();
   }
 
+  /**
+   * Asks for confirmation if the form inside the overlay has unsaved changes.
+   * @returns `true` if the overlay can be closed, or a promise with the answer of the user.
+   */
   canLeave(): boolean | Promise<boolean> {
     if (this.isClosing() || !this.form()?.hasUnsavedChanges()) return true;
     this.isDiscardConfirmOpen.set(true);
     return new Promise((resolve) => (this.resolveLeave = resolve));
   }
 
+  /**
+   * Closes the confirmation and passes the answer on.
+   * @param canLeave `true` if the changes may be discarded.
+   */
   protected answerLeave(canLeave: boolean): void {
     this.isDiscardConfirmOpen.set(false);
     this.resolveLeave?.(canLeave);

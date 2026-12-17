@@ -15,6 +15,10 @@ export class LanguageService {
 
   readonly language = this.selectedLanguage.asReadonly();
 
+  /**
+   * Loads all translations and applies the saved language. A failed request does not stop the app.
+   * @returns An observable that the app waits for before it starts.
+   */
   init(): Observable<unknown> {
     return this.loadTranslations().pipe(
       switchMap(() => this.translateService.setFallbackLang(DEFAULT_LANGUAGE)),
@@ -23,22 +27,39 @@ export class LanguageService {
     );
   }
 
+  /**
+   * Switches the language and remembers it in the browser.
+   * @param language The language to use.
+   */
   setLanguage(language: LanguageCode): void {
     if (language === this.language()) return;
     this.applyLanguage(language);
     localStorage.setItem(LANGUAGE_STORAGE_KEY, language);
   }
 
+  /**
+   * Loads the texts of all languages, so switching needs no further request.
+   * @returns An observable that emits once all texts are loaded.
+   */
   private loadTranslations(): Observable<unknown> {
     return forkJoin(LANGUAGES.map((language) => this.translateService.reloadLang(language)));
   }
 
+  /**
+   * Sets the language of the texts and the `lang` attribute of the page.
+   * @param language The language to use.
+   * @returns An observable that emits once the texts are in use.
+   */
   private applyLanguage(language: LanguageCode): Observable<unknown> {
     this.selectedLanguage.set(language);
     this.document.documentElement.lang = language;
     return this.translateService.use(language);
   }
 
+  /**
+   * Reads the saved language from the browser.
+   * @returns The saved language, or the default language if none is saved.
+   */
   private loadLanguage(): LanguageCode {
     const stored = localStorage.getItem(LANGUAGE_STORAGE_KEY);
     return LANGUAGES.find((language) => language === stored) ?? DEFAULT_LANGUAGE;

@@ -25,6 +25,7 @@ export class BoardColumn {
   readonly taskSelected = output<number>();
   protected readonly dragDelay = DRAG_DELAY;
 
+  /** Whether the tasks are still loading. */
   protected readonly isLoading = computed(() => this.taskService.loadState() === 'loading');
 
   /** The sort position of every task, used as CSS `order` of its card. */
@@ -33,6 +34,7 @@ export class BoardColumn {
     return new Map(sorted.map((task, index) => [task.id, index]));
   });
 
+  /** Resumes live updates when the column is removed, in case a card was still being dragged. */
   constructor() {
     inject(DestroyRef).onDestroy(() => this.taskService.resumeUpdates());
   }

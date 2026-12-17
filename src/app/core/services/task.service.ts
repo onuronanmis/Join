@@ -28,6 +28,7 @@ export class TaskService {
   private isPaused = false;
   private hasMissedUpdate = false;
 
+  /** Listens to live changes of the tasks while someone is logged in. */
   private readonly liveUpdates = effect((onCleanup) => {
     if (!this.authService.userId()) return;
     const channel = this.subscribeToChanges();
@@ -46,6 +47,7 @@ export class TaskService {
     });
   }
 
+  /** Shows the loading state and loads all tasks. */
   async startLoading(): Promise<void> {
     this.loadState.set('loading');
     await this.loadTasks();
@@ -62,10 +64,12 @@ export class TaskService {
     }
   }
 
+  /** Holds back new task lists, for example while a card is dragged. */
   pauseUpdates(): void {
     this.isPaused = true;
   }
 
+  /** Allows updates again and loads the tasks if an update was missed. */
   resumeUpdates(): void {
     this.isPaused = false;
     if (!this.hasMissedUpdate) return;
@@ -165,6 +169,7 @@ export class TaskService {
     );
   }
 
+  /** Shows the tasks on the board, or notes a missed update while updates are paused. */
   private showTasks(tasks: Task[]): void {
     this.hasMissedUpdate = this.isPaused;
     if (this.isPaused) return;
@@ -176,6 +181,7 @@ export class TaskService {
     return this.tasks().find((task) => task.id === id);
   }
 
+  /** Subscribes to all task tables and reloads the tasks after every change. */
   private subscribeToChanges(): RealtimeChannel {
     const channel = this.supabase.channel('task-changes');
     for (const table of TASK_TABLES) {
@@ -188,11 +194,13 @@ export class TaskService {
     });
   }
 
+  /** Reloads the tasks after a short delay, so several changes need only one request. */
   private scheduleReload(): void {
     clearTimeout(this.reloadTimer);
     this.reloadTimer = setTimeout(() => void this.loadTasks(), RELOAD_DELAY_MS);
   }
 
+  /** Replaces a task on the board, or adds it if it is new. */
   private upsertTask(changed: Task): void {
     this.tasks.update((tasks) =>
       tasks.some((task) => task.id === changed.id)
