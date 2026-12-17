@@ -210,6 +210,7 @@
     "taskAdded": "Aufgabe erstellt",
     "taskUpdated": "Aufgabe aktualisiert",
     "taskDeleted": "Aufgabe gelöscht",
+    "signedUp": "Erfolgreich registriert",
     "error": "Fehler aufgetreten. Bitte versuche es erneut."
   },
   "textPage": {
@@ -230,5 +231,23 @@
     "password": "Passwort",
     "show": "Passwort anzeigen",
     "hide": "Passwort verbergen"
+  },
+  "signUp": {
+    "title": "Registrieren",
+    "back": "Zurück zur Anmeldung",
+    "name": "Name",
+    "email": "E-Mail",
+    "confirmPassword": "Passwort bestätigen",
+    "acceptPrivacy": "Ich akzeptiere die",
+    "privacyPolicy": "Datenschutzerklärung",
+    "submit": "Registrieren",
+    "legal": "Rechtliches",
+    "required": "Dieses Feld ist erforderlich.",
+    "nameFormat": "Vor- und Nachname ohne Zahlen eingeben.",
+    "emailFormat": "Gültige E-Mail-Adresse eingeben.",
+    "emailTaken": "Diese E-Mail ist bereits registriert.",
+    "minLength": "Mindestens {{ min }} Zeichen verwenden.",
+    "passwordStrength": "Großbuchstabe und Zahl verwenden.",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein."
   }
 }

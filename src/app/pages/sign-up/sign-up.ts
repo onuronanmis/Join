@@ -8,6 +8,7 @@ import {
   Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { map } from 'rxjs';
 import { AuthService } from '../../core/services/auth';
 import { ThemeService } from '../../core/services/theme';
@@ -28,21 +29,21 @@ type SignUpField = 'name' | 'email' | 'password' | 'confirmPassword';
 
 const MIN_PASSWORD_LENGTH = 8;
 const EMAIL_TAKEN_CODES: readonly string[] = ['user_already_exists', 'email_exists'];
-const EMAIL_TAKEN_MESSAGE = 'This email is already registered.';
-const SUCCESS_MESSAGE = 'You Signed Up successfully';
+const EMAIL_TAKEN_KEY = 'signUp.emailTaken';
+const SUCCESS_KEY = 'toast.signedUp';
 
 const SIGN_UP_LOGOS: Record<Theme, string> = {
   light: '/assets/icons/login_logo.svg',
   dark: '/assets/icons/login_logo_white.svg',
 };
 
-const ERROR_MESSAGES: Record<string, string> = {
-  required: 'This field is required.',
-  nameFormat: 'Enter first and last name without numbers.',
-  emailFormat: 'Enter a valid email address.',
-  minlength: `Use at least ${MIN_PASSWORD_LENGTH} characters.`,
-  passwordStrength: 'Use an uppercase letter and a number.',
-  passwordMismatch: "Your passwords don't match. Please try again.",
+const ERROR_KEYS: Record<string, string> = {
+  required: 'signUp.required',
+  nameFormat: 'signUp.nameFormat',
+  emailFormat: 'signUp.emailFormat',
+  minlength: 'signUp.minLength',
+  passwordStrength: 'signUp.passwordStrength',
+  passwordMismatch: 'signUp.passwordMismatch',
 };
 
 const NO_ERRORS: Record<SignUpField, string> = {
@@ -63,7 +64,15 @@ function matchPasswordValidator(control: AbstractControl): ValidationErrors | nu
 }
 
 @Component({
-  imports: [Button, FormError, LanguageSwitch, PasswordInput, ReactiveFormsModule, RouterLink],
+  imports: [
+    Button,
+    FormError,
+    LanguageSwitch,
+    PasswordInput,
+    ReactiveFormsModule,
+    RouterLink,
+    TranslatePipe,
+  ],
   selector: 'app-sign-up',
   styleUrl: './sign-up.scss',
   templateUrl: './sign-up.html',
@@ -76,6 +85,7 @@ export class SignUp {
   private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
+  protected readonly minPasswordLength = MIN_PASSWORD_LENGTH;
   protected readonly errors = signal(NO_ERRORS);
 
   protected readonly form = this.formBuilder.group({
@@ -100,8 +110,8 @@ export class SignUp {
    */
   protected updateError(field: SignUpField): void {
     const [errorKey] = Object.keys(this.form.controls[field].errors ?? {});
-    const message = errorKey ? ERROR_MESSAGES[errorKey] : '';
-    this.errors.update((errors) => ({ ...errors, [field]: message }));
+    const key = errorKey ? ERROR_KEYS[errorKey] : '';
+    this.errors.update((errors) => ({ ...errors, [field]: key }));
   }
 
   protected updatePasswordErrors(): void {
@@ -124,7 +134,7 @@ export class SignUp {
     const { name, email, password } = this.form.getRawValue();
     const isSignedUp = await this.authService.signUp(name, email, password);
     if (isSignedUp) {
-      this.toastService.showToast(SUCCESS_MESSAGE);
+      this.toastService.showToast(SUCCESS_KEY);
       await this.router.navigateByUrl('/');
       return;
     }
@@ -135,7 +145,7 @@ export class SignUp {
   private showEmailTakenError(): void {
     const errorCode = this.authService.errorCode();
     if (!errorCode || !EMAIL_TAKEN_CODES.includes(errorCode)) return;
-    this.errors.update((errors) => ({ ...errors, email: EMAIL_TAKEN_MESSAGE }));
+    this.errors.update((errors) => ({ ...errors, email: EMAIL_TAKEN_KEY }));
   }
 
   /** Checks the confirm password again after the password changed. */
