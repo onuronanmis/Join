@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth';
 import { ThemeService } from '../../core/services/theme';
 import { Button } from '../../shared/components/button/button';
@@ -12,8 +13,8 @@ import { requiredTrimmed } from '../../shared/validators/contact.validators';
 
 type LoginField = 'email' | 'password';
 
-const REQUIRED_MESSAGE = 'This field is required.';
-const CREDENTIALS_MESSAGE = 'Check your email and password. Please try again.';
+const REQUIRED_KEY = 'login.required';
+const WRONG_CREDENTIALS_KEY = 'login.wrongCredentials';
 const INTRO_END_ANIMATION = 'content-fade-in';
 
 const LOGIN_LOGOS: Record<Theme, string> = {
@@ -26,7 +27,15 @@ const LOGIN_LOGOS: Record<Theme, string> = {
     '[class.intro-active]': 'isIntroActive()',
     '(animationend)': 'endIntro($event)',
   },
-  imports: [Button, FormError, LanguageSwitch, PasswordInput, ReactiveFormsModule, RouterLink],
+  imports: [
+    Button,
+    FormError,
+    LanguageSwitch,
+    PasswordInput,
+    ReactiveFormsModule,
+    RouterLink,
+    TranslatePipe,
+  ],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
@@ -44,8 +53,8 @@ export class Login {
   protected readonly errors = signal({ email: '', password: '' });
   protected readonly hasWrongCredentials = signal(false);
 
-  protected readonly passwordMessage = computed(
-    () => this.errors().password || (this.hasWrongCredentials() ? CREDENTIALS_MESSAGE : ''),
+  protected readonly passwordError = computed(
+    () => this.errors().password || (this.hasWrongCredentials() ? WRONG_CREDENTIALS_KEY : ''),
   );
 
   protected readonly form = this.formBuilder.group({
@@ -72,8 +81,8 @@ export class Login {
    * @param field The name of the form field.
    */
   protected updateError(field: LoginField): void {
-    const message = this.form.controls[field].invalid ? REQUIRED_MESSAGE : '';
-    this.errors.update((errors) => ({ ...errors, [field]: message }));
+    const key = this.form.controls[field].invalid ? REQUIRED_KEY : '';
+    this.errors.update((errors) => ({ ...errors, [field]: key }));
   }
 
   /**

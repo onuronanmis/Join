@@ -214,5 +214,21 @@
   },
   "textPage": {
     "back": "Zurück"
+  },
+  "login": {
+    "title": "Anmelden",
+    "email": "E-Mail",
+    "submit": "Anmelden",
+    "guest": "Gast-Login",
+    "signUpHint": "Neu bei Join?",
+    "signUp": "Registrieren",
+    "legal": "Rechtliches",
+    "required": "Dieses Feld ist erforderlich.",
+    "wrongCredentials": "E-Mail oder Passwort ist falsch."
+  },
+  "passwordInput": {
+    "password": "Passwort",
+    "show": "Passwort anzeigen",
+    "hide": "Passwort verbergen"
   }
 }

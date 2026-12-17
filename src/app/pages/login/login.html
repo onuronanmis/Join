@@ -1,15 +1,15 @@
 <main class="login-page">
   <img class="login-logo" [src]="logoSrc()" alt="Join logo" />
   <aside class="sign-up-hint">
-    <p class="sign-up-text">Not a Join user?</p>
-    <a class="sign-up-link" routerLink="/sign-up">Sign up</a>
+    <p class="sign-up-text">{{ 'login.signUpHint' | translate }}</p>
+    <a class="sign-up-link" routerLink="/sign-up">{{ 'login.signUp' | translate }}</a>
   </aside>
   <section class="login-card" aria-labelledby="login-title">
-    <h1 class="login-title" id="login-title">Log in</h1>
+    <h1 class="login-title" id="login-title">{{ 'login.title' | translate }}</h1>
     <span class="title-line"></span>
     <form class="login-form" [formGroup]="form" novalidate (ngSubmit)="logIn()">
       <div class="form-field">
-        <label class="visually-hidden" for="login-email">Email</label>
+        <label class="visually-hidden" for="login-email">{{ 'login.email' | translate }}</label>
         <div class="email-wrapper">
           <input
             class="email-field"
@@ -18,7 +18,7 @@
             name="email"
             formControlName="email"
             autocomplete="email"
-            placeholder="Email"
+            [placeholder]="'login.email' | translate"
             aria-required="true"
             [attr.aria-invalid]="!!errors().email || hasWrongCredentials()"
             aria-describedby="login-email-error login-password-error"
@@ -27,7 +27,7 @@
           />
           <span class="mail-icon"></span>
         </div>
-        <app-form-error id="login-email-error" [message]="errors().email" />
+        <app-form-error id="login-email-error" [message]="errors().email | translate" />
       </div>
       <div class="form-field password-field">
         <app-password-input
@@ -39,10 +39,12 @@
           (input)="clearError('password')"
           (focusout)="updateError('password')"
         />
-        <app-form-error id="login-password-error" [message]="passwordMessage()" />
+        <app-form-error id="login-password-error" [message]="passwordError() | translate" />
       </div>
       <div class="login-actions">
-        <button appButton type="submit" [disabled]="authService.isSaving()">Log in</button>
+        <button appButton type="submit" [disabled]="authService.isSaving()">
+          {{ 'login.submit' | translate }}
+        </button>
         <button
           appButton
           variant="secondary"
@@ -50,16 +52,24 @@
           [disabled]="authService.isSaving()"
           (click)="logInAsGuest()"
         >
-          Guest Log in
+          {{ 'login.guest' | translate }}
         </button>
       </div>
     </form>
   </section>
   <footer class="login-footer">
-    <nav class="legal-nav" aria-label="Legal">
+    <nav class="legal-nav" [attr.aria-label]="'login.legal' | translate">
       <ul class="legal-list">
-        <li><a class="legal-link" routerLink="/privacy-policy">Privacy Policy</a></li>
-        <li><a class="legal-link" routerLink="/legal-notice">Legal notice</a></li>
+        <li>
+          <a class="legal-link" routerLink="/privacy-policy">
+            {{ 'navbar.privacyPolicy' | translate }}
+          </a>
+        </li>
+        <li>
+          <a class="legal-link" routerLink="/legal-notice">
+            {{ 'navbar.legalNotice' | translate }}
+          </a>
+        </li>
       </ul>
     </nav>
     <app-language-switch class="footer-language" />

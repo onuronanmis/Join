@@ -1,10 +1,11 @@
 import { Component, computed, input, signal } from '@angular/core';
 import { toObservable, toSignal } from '@angular/core/rxjs-interop';
 import { FormControl, ReactiveFormsModule } from '@angular/forms';
+import { TranslatePipe } from '@ngx-translate/core';
 import { startWith, switchMap } from 'rxjs';
 
 @Component({
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, TranslatePipe],
   selector: 'app-password-input',
   styleUrl: './password-input.scss',
   templateUrl: './password-input.html',
@@ -13,7 +14,7 @@ export class PasswordInput {
   readonly control = input.required<FormControl<string>>();
   readonly inputId = input.required<string>();
   readonly name = input('password');
-  readonly placeholder = input('Password');
+  readonly placeholder = input('passwordInput.password');
   readonly autocomplete = input('current-password');
   readonly hasError = input(false);
   readonly describedBy = input<string>();
