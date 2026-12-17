@@ -8,6 +8,10 @@
   min-height: 100dvh;
   padding: 9rem 1rem 6rem;
   background-color: var(--color-page);
+
+  @include below-desktop {
+    padding-block: 14rem 11rem;
+  }
 }
 
 .sign-up-logo {
@@ -248,14 +252,6 @@
   }
 
   @include focus-ring;
-}
-
-@include below-desktop {
-  .sign-up-logo {
-    top: 2.5rem;
-    left: 2.5rem;
-    width: 4.5rem;
-  }
 }
 
 @include below-tablet {

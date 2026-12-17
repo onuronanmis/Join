@@ -8,6 +8,10 @@
   min-height: 100dvh;
   padding: 9rem 1rem 6rem;
   background-color: var(--color-page);
+
+  @include below-desktop {
+    padding-block: 14rem 11rem;
+  }
 }
 
 .login-logo {
@@ -217,19 +221,6 @@
 @keyframes content-fade-in {
   from {
     opacity: 0;
-  }
-}
-
-@include below-desktop {
-  .login-logo {
-    top: 2.5rem;
-    left: 2.5rem;
-    width: 4.5rem;
-  }
-
-  .sign-up-hint {
-    top: 2.5rem;
-    right: 2.5rem;
   }
 }
 
