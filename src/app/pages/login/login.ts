@@ -10,19 +10,24 @@ import { LanguageSwitch } from '../../shared/components/language-switch/language
 import { PasswordInput } from '../../shared/components/password-input/password-input';
 import { StableText } from '../../shared/components/stable-text/stable-text';
 import { Theme } from '../../shared/models/theme.model';
-import { requiredTrimmed } from '../../shared/validators/contact.validators';
+import { contactEmailValidator, requiredTrimmed } from '../../shared/validators/contact.validators';
 
 type LoginField = 'email' | 'password';
 
-const REQUIRED_KEY = 'login.required';
 const WRONG_CREDENTIALS_KEY = 'login.wrongCredentials';
 const INTRO_END_ANIMATION = 'content-fade-in';
+
+const ERROR_KEYS: Record<string, string> = {
+  required: 'login.required',
+  emailFormat: 'login.emailFormat',
+};
 
 const LOGIN_LOGOS: Record<Theme, string> = {
   light: '/assets/icons/login_logo.svg',
   dark: '/assets/icons/login_logo_white.svg',
 };
 
+/** The start page with the login form, the guest login and the logo animation. */
 @Component({
   host: {
     '[class.intro-active]': 'isIntroActive()',
@@ -43,6 +48,7 @@ const LOGIN_LOGOS: Record<Theme, string> = {
   templateUrl: './login.html',
 })
 export class Login {
+  /** Whether the start animation was already played since the app was loaded. */
   private static hasPlayedIntro = false;
 
   protected readonly isIntroActive = signal(!Login.hasPlayedIntro);
@@ -53,6 +59,7 @@ export class Login {
   private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 
+  /** The translation key of the error below each field, or an empty string. */
   protected readonly errors = signal({ email: '', password: '' });
   protected readonly hasWrongCredentials = signal(false);
 
@@ -62,7 +69,7 @@ export class Login {
   );
 
   protected readonly form = this.formBuilder.group({
-    email: ['', requiredTrimmed],
+    email: ['', [requiredTrimmed, contactEmailValidator]],
     password: ['', requiredTrimmed],
   });
 
@@ -85,7 +92,8 @@ export class Login {
    * @param field The name of the form field.
    */
   protected updateError(field: LoginField): void {
-    const key = this.form.controls[field].invalid ? REQUIRED_KEY : '';
+    const [errorKey] = Object.keys(this.form.controls[field].errors ?? {});
+    const key = errorKey ? ERROR_KEYS[errorKey] : '';
     this.errors.update((errors) => ({ ...errors, [field]: key }));
   }
 
@@ -110,7 +118,7 @@ export class Login {
     this.hasWrongCredentials.set(this.authService.errorCode() === 'invalid_credentials');
   }
 
-  /** Shows the errors of all empty fields. */
+  /** Shows the errors of all invalid fields. */
   private showAllErrors(): void {
     this.updateError('email');
     this.updateError('password');

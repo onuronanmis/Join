@@ -225,6 +225,7 @@
     "signUp": "Sign up",
     "legal": "Legal",
     "required": "This field is required",
+    "emailFormat": "Enter a valid email address",
     "wrongCredentials": "Check your email and password. Please try again."
   },
   "passwordInput": {
@@ -247,8 +248,7 @@
     "nameFormat": "Enter first and last name without numbers",
     "emailFormat": "Enter a valid email address",
     "emailTaken": "This email is already registered",
-    "minLength": "Use at least {{ min }} characters",
-    "passwordStrength": "Use an uppercase letter and a number",
+    "passwordRules": "Min. {{ min }} characters, uppercase letter, number",
     "passwordMismatch": "Your passwords don't match. Please try again."
   },
   "summary": {

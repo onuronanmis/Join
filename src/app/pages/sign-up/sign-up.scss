@@ -88,6 +88,24 @@
   gap: 0.125rem;
 }
 
+.password-message {
+  position: relative;
+}
+
+.password-hint {
+  position: absolute;
+  inset: 0;
+
+  font-size: var(--font-size-m);
+  line-height: 1.25rem;
+  color: var(--color-text-muted);
+
+  @include below-tablet {
+    font-size: var(--font-size-xs);
+    line-height: 1rem;
+  }
+}
+
 .text-wrapper {
   position: relative;
 }
