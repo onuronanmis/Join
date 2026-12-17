@@ -57,11 +57,11 @@
           [hasError]="!!errors().password"
           describedBy="sign-up-password-error"
           (input)="clearError('password')"
-          (focusout)="updateError('password')"
+          (focusout)="updatePasswordErrors()"
         />
         <app-form-error id="sign-up-password-error" [message]="errors().password" />
       </div>
-      <div class="form-field">
+      <div class="form-field confirm-field">
         <app-password-input
           [control]="form.controls.confirmPassword"
           inputId="sign-up-confirm-password"

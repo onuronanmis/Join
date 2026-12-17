@@ -41,7 +41,7 @@ const ERROR_MESSAGES: Record<string, string> = {
   nameFormat: 'Enter first and last name without numbers.',
   emailFormat: 'Enter a valid email address.',
   minlength: `Use at least ${MIN_PASSWORD_LENGTH} characters.`,
-  passwordStrength: 'Use at least one uppercase letter and one number.',
+  passwordStrength: 'Use an uppercase letter and a number.',
   passwordMismatch: "Your passwords don't match. Please try again.",
 };
 
@@ -102,6 +102,11 @@ export class SignUp {
     const [errorKey] = Object.keys(this.form.controls[field].errors ?? {});
     const message = errorKey ? ERROR_MESSAGES[errorKey] : '';
     this.errors.update((errors) => ({ ...errors, [field]: message }));
+  }
+
+  protected updatePasswordErrors(): void {
+    this.updateError('password');
+    if (this.form.controls.confirmPassword.value) this.updateError('confirmPassword');
   }
 
   /**
