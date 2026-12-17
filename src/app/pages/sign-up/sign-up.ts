@@ -80,6 +80,7 @@ function matchPasswordValidator(control: AbstractControl): ValidationErrors | nu
 export class SignUp {
   protected readonly authService = inject(AuthService);
   private readonly theme = inject(ThemeService);
+  /** The logo that fits the active theme. */
   protected readonly logoSrc = computed(() => SIGN_UP_LOGOS[this.theme.activeTheme()]);
   private readonly toastService = inject(ToastService);
   private readonly router = inject(Router);
@@ -115,7 +116,8 @@ export class SignUp {
   }
 
   /**
-   * Shows the password error and, if the confirm field is filled, its mismatch error. Runs on focusout.
+   * Shows the password error and, if the confirm field is filled, its mismatch error.
+   * Runs on focusout.
    */
   protected updatePasswordErrors(): void {
     this.updateError('password');

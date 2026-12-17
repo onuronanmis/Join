@@ -63,6 +63,7 @@ export class TaskCard {
     () => this.task().subtasks.filter((subtask) => subtask.isDone).length,
   );
 
+  /** Whether the due date has passed and the task is not done. */
   protected readonly isOverdue = computed(() => isOverdue(this.task()));
 
   /**

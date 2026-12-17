@@ -102,6 +102,7 @@ export class TaskForm implements UnsavedChanges {
     description: this.buildCounter(this.descriptionLength(), TASK_MAX_LENGTHS.description),
   }));
 
+  /** The id of the edited task, or `undefined` for a new one. */
   private readonly taskId = computed(() => this.task()?.id);
   private readonly subtaskList = viewChild(SubtaskList);
   private startValues = this.readValues();
@@ -185,10 +186,18 @@ export class TaskForm implements UnsavedChanges {
     this.errors.set(NO_TASK_ERRORS);
   }
 
+  /**
+   * Checks whether the form or a subtask field has unsaved changes.
+   * @returns `true` if there are unsaved changes.
+   */
   hasUnsavedChanges(): boolean {
     return this.readValues() !== this.startValues || !!this.subtaskList()?.hasPendingInput();
   }
 
+  /**
+   * Reads the form values as text, so they can be compared.
+   * @returns The values as JSON.
+   */
   private readValues(): string {
     return JSON.stringify(this.form.getRawValue());
   }

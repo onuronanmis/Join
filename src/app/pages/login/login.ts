@@ -46,6 +46,7 @@ export class Login {
   protected readonly isIntroActive = signal(!Login.hasPlayedIntro);
   protected readonly authService = inject(AuthService);
   private readonly theme = inject(ThemeService);
+  /** The logo that fits the active theme. */
   protected readonly logoSrc = computed(() => LOGIN_LOGOS[this.theme.activeTheme()]);
   private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
@@ -53,6 +54,7 @@ export class Login {
   protected readonly errors = signal({ email: '', password: '' });
   protected readonly hasWrongCredentials = signal(false);
 
+  /** The error key below the password field, also used for wrong credentials. */
   protected readonly passwordError = computed(
     () => this.errors().password || (this.hasWrongCredentials() ? WRONG_CREDENTIALS_KEY : ''),
   );

@@ -19,12 +19,14 @@ export class ContactService {
   readonly contacts = signal<Contact[]>([]);
   readonly isSaving = signal(false);
 
+  /** The id of the contact that belongs to the logged-in user, or `null` if there is none. */
   readonly ownContactId = computed(() => {
     const userId = this.authService.userId();
     if (!userId) return null;
     return this.contacts().find((contact) => contact.user_id === userId)?.id ?? null;
   });
 
+  /** All contacts sorted by name, with the own contact first. */
   readonly sortedContacts = computed(() => {
     const ownId = this.ownContactId();
     const byName = [...this.contacts()].sort((a, b) => a.name.localeCompare(b.name, 'de'));
@@ -32,6 +34,7 @@ export class ContactService {
     return [...ownContact, ...byName.filter((contact) => contact.id !== ownId)];
   });
 
+  /** Listens to live changes of the contacts while someone is logged in. */
   private readonly liveUpdates = effect((onCleanup) => {
     if (!this.authService.userId()) return;
     const channel = this.subscribeToChanges();
@@ -103,6 +106,10 @@ export class ContactService {
     }, false);
   }
 
+  /**
+   * Subscribes to the contacts table and loads all contacts once the connection is ready.
+   * @returns The open realtime channel.
+   */
   private subscribeToChanges(): RealtimeChannel {
     return this.supabaseService
       .channel('contacts-changes')
@@ -116,6 +123,10 @@ export class ContactService {
       });
   }
 
+  /**
+   * Applies a live change to the list of contacts.
+   * @param payload The change sent by Supabase.
+   */
   private applyChange(payload: RealtimePostgresChangesPayload<Contact>): void {
     if (payload.eventType !== 'DELETE') {
       this.upsertContact(payload.new);
@@ -125,6 +136,10 @@ export class ContactService {
     this.contacts.update((contacts) => contacts.filter((contact) => contact.id !== id));
   }
 
+  /**
+   * Replaces a contact in the list, or adds it if it is new.
+   * @param changed The new or changed contact.
+   */
   private upsertContact(changed: Contact): void {
     this.contacts.update((contacts) =>
       contacts.some((contact) => contact.id === changed.id)

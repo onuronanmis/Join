@@ -25,6 +25,7 @@ export class AuthService {
   readonly isFreshLogin = signal(false);
   /** Whether a user or guest is logged in. */
   readonly isLoggedIn = computed(() => this.session() !== null);
+  /** Whether the session is known and nobody is logged in. */
   readonly isLoggedOut = computed(() => this.isReady() && !this.isLoggedIn());
 
   /** Whether the current session belongs to a guest. */
@@ -32,6 +33,7 @@ export class AuthService {
 
   /** The name from the user metadata, or an empty string for guests. */
   readonly userName = computed<string>(() => this.session()?.user.user_metadata['name'] ?? '');
+  /** The id of the logged-in user or guest, or `null` without a session. */
   readonly userId = computed(() => this.session()?.user.id ?? null);
 
   /** Keeps the session signal in sync with Supabase Auth. */
@@ -87,16 +89,29 @@ export class AuthService {
     return isLoggedOut;
   }
 
+  /** Marks the login as no longer fresh, so the greeting intro is shown only once. */
   clearFreshLogin(): void {
     this.isFreshLogin.set(false);
   }
 
+  /**
+   * Runs a login request and marks the login as fresh if it worked.
+   * @param request The Supabase Auth call to run.
+   * @returns `true` if the login worked, otherwise `false`.
+   */
   private async runLogIn(request: () => Promise<{ error: unknown }>): Promise<boolean> {
     const isLoggedIn = await this.runAuth(request);
     if (isLoggedIn) this.isFreshLogin.set(true);
     return isLoggedIn;
   }
 
+  /**
+   * Creates the account, saves the own contact and ends the session that the sign-up has started.
+   * @param name The name of the user.
+   * @param email The normalized email address.
+   * @param password The password from the form.
+   * @returns An object with the error, which is `null` if everything worked.
+   */
   private async createAccount(
     name: string,
     email: string,
@@ -113,6 +128,7 @@ export class AuthService {
     return { error: contactError };
   }
 
+  /** Creates or links the own contact again if it is missing after the login. */
   private async restoreOwnContact(): Promise<void> {
     const user = this.session()?.user;
     const name = this.userName();
@@ -122,6 +138,11 @@ export class AuthService {
     await this.saveOwnContact(user.id, name, user.email);
   }
 
+  /**
+   * Looks up the contact that is linked to a user.
+   * @param userId The id of the user.
+   * @returns The Supabase request with the id of the contact, or `null` if there is none.
+   */
   private findOwnContact(userId: string) {
     return this.supabase
       .from('contacts')
@@ -131,6 +152,13 @@ export class AuthService {
       .maybeSingle<{ id: number }>();
   }
 
+  /**
+   * Links a contact with the same email to the user, or creates a new one.
+   * @param userId The id of the user.
+   * @param name The name of the user.
+   * @param email The normalized email address.
+   * @returns The Supabase error, or `null` if it worked.
+   */
   private async saveOwnContact(
     userId: string,
     name: string,
@@ -142,6 +170,11 @@ export class AuthService {
     return this.linkContact(data.id, userId, name);
   }
 
+  /**
+   * Looks up a contact with the given email that is not linked to a user yet.
+   * @param email The normalized email address.
+   * @returns The Supabase request with the id of the contact, or `null` if there is none.
+   */
   private findUnlinkedContact(email: string) {
     return this.supabase
       .from('contacts')
@@ -152,6 +185,13 @@ export class AuthService {
       .maybeSingle<{ id: number }>();
   }
 
+  /**
+   * Links a contact to a user and gives it the name of the user.
+   * @param id The id of the contact.
+   * @param userId The id of the user.
+   * @param name The name of the user.
+   * @returns The Supabase error, or `null` if it worked.
+   */
   private async linkContact(
     id: number,
     userId: string,
@@ -164,6 +204,13 @@ export class AuthService {
     return error;
   }
 
+  /**
+   * Creates the contact of a user with a random avatar color.
+   * @param userId The id of the user.
+   * @param name The name of the user.
+   * @param email The normalized email address.
+   * @returns The Supabase error, or `null` if it worked.
+   */
   private async insertOwnContact(
     userId: string,
     name: string,

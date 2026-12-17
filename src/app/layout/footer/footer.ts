@@ -12,6 +12,7 @@ import { LOG_IN_ITEM, NAVIGATION_ITEMS } from '../navigation-items.data';
 })
 export class Footer {
   protected readonly authService = inject(AuthService);
+  /** The navigation entries, or only the login entry while nobody is logged in. */
   protected readonly navigationItems = computed(() =>
     this.authService.isLoggedOut() ? [LOG_IN_ITEM] : NAVIGATION_ITEMS,
   );

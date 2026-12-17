@@ -62,10 +62,18 @@ export class Contacts implements CanLeave {
     this.editedContact() ? 'contacts.editTitle' : 'contacts.addTitle',
   );
 
+  /**
+   * Asks for confirmation if the open overlay has unsaved changes.
+   * @returns `true` if the page can be left, or a promise with the answer of the user.
+   */
   canLeave(): boolean | Promise<boolean> {
     return this.overlay()?.canLeave() ?? true;
   }
 
+  /**
+   * Handles the shortcuts `n` to add, `e` to edit and `Delete` to delete a contact.
+   * @param event The keydown event.
+   */
   protected handleKeydown(event: KeyboardEvent): void {
     if (this.isOverlayOpen() || this.contactToDelete()) return;
     const shortcut = getShortcut(event);

@@ -53,6 +53,7 @@ export class Header {
   /** The logo that fits the active theme. */
   protected readonly logoSrc = computed(() => HEADER_LOGOS[this.theme.activeTheme()]);
   protected readonly activeView = signal<MenuView | null>(null);
+  /** The initials of the user, or `G` for guests. */
   protected readonly initials = computed(() => {
     const [first = '', ...rest] = this.authService.userName().trim().split(/\s+/);
     if (this.authService.isGuest() || !first) return 'G';
@@ -111,6 +112,7 @@ export class Header {
     this.isMenuOpen.set(false);
   }
 
+  /** Closes the menu, logs out and opens the login page if that worked. */
   protected async logOut(): Promise<void> {
     this.closeMenu();
     const isLoggedOut = await this.authService.logOut();

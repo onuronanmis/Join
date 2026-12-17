@@ -59,6 +59,7 @@ export class ContactForm implements UnsavedChanges {
     phone: ['', [requiredTrimmed, contactPhoneValidator]],
   });
 
+  /** The id of the edited contact, or `undefined` for a new one. */
   private readonly contactId = computed(() => this.contact()?.id);
   private startValues = this.readValues();
 
@@ -96,10 +97,18 @@ export class ContactForm implements UnsavedChanges {
     if (this.form.controls[field].valid) this.updateError(field);
   }
 
+  /**
+   * Checks whether the values differ from the start values.
+   * @returns `true` if there are unsaved changes.
+   */
   hasUnsavedChanges(): boolean {
     return this.readValues() !== this.startValues;
   }
 
+  /**
+   * Reads the form values as text, so they can be compared.
+   * @returns The values as JSON.
+   */
   private readValues(): string {
     return JSON.stringify(this.form.getRawValue());
   }

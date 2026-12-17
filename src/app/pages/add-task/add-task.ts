@@ -37,12 +37,20 @@ export class AddTask implements CanLeave {
     this.router.navigate(['/board']);
   }
 
+  /**
+   * Asks for confirmation if the form has unsaved changes.
+   * @returns `true` if the page can be left, or a promise with the answer of the user.
+   */
   canLeave(): boolean | Promise<boolean> {
     if (!this.taskForm().hasUnsavedChanges()) return true;
     this.isLeaveConfirmOpen.set(true);
     return new Promise((resolve) => (this.resolveLeave = resolve));
   }
 
+  /**
+   * Closes the confirmation and passes the answer on.
+   * @param canLeave `true` if the changes may be discarded.
+   */
   protected answerLeave(canLeave: boolean): void {
     this.isLeaveConfirmOpen.set(false);
     this.resolveLeave?.(canLeave);

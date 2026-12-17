@@ -49,8 +49,10 @@ export class Board implements CanLeave {
     this.tasks().find((task) => task.id === this.selectedTaskId()),
   );
 
+  /** Whether the add task overlay or the detail overlay is open. */
   private readonly isOverlayOpen = computed(() => !!this.newTaskStatus() || !!this.selectedTask());
 
+  /** The tasks whose cards glide to a new column. Empty while an overlay is open. */
   protected readonly glidingTaskIds = computed(() =>
     this.isOverlayOpen() ? [] : this.movedTaskIds(),
   );
@@ -69,6 +71,7 @@ export class Board implements CanLeave {
       this.filteredTasks().length === 0,
   );
 
+  /** Whether loading failed and there are no tasks to show. */
   protected readonly hasLoadError = computed(
     () => this.loadState() === 'error' && this.tasks().length === 0,
   );
@@ -81,10 +84,18 @@ export class Board implements CanLeave {
     })),
   );
 
+  /**
+   * Asks for confirmation if the open overlay has unsaved changes.
+   * @returns `true` if the page can be left, or a promise with the answer of the user.
+   */
   canLeave(): boolean | Promise<boolean> {
     return (this.taskDetail() ?? this.addTaskOverlay())?.canLeave() ?? true;
   }
 
+  /**
+   * Handles the shortcuts `n` for a new task and `/` or `Ctrl + K` for the search.
+   * @param event The keydown event.
+   */
   protected handleKeydown(event: KeyboardEvent): void {
     if (this.isOverlayOpen()) return;
     const shortcut = getShortcut(event);
@@ -95,12 +106,17 @@ export class Board implements CanLeave {
     event.preventDefault();
   }
 
+  /** Focuses the search field and selects its text. */
   private focusSearch(): void {
     const input = this.searchInput().nativeElement;
     input.focus();
     input.select();
   }
 
+  /**
+   * Clears the search, or leaves the field if it is already empty.
+   * @param input The search field.
+   */
   protected handleSearchEscape(input: HTMLInputElement): void {
     if (!input.value) return input.blur();
     input.value = '';
@@ -119,6 +135,7 @@ export class Board implements CanLeave {
     this.newTaskStatus.set(status);
   }
 
+  /** Loads the tasks again after loading failed. */
   protected retryLoading(): void {
     void this.taskService.startLoading();
   }
