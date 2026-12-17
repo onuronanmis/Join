@@ -51,6 +51,12 @@ $initials-border-mobile: 0.125rem;
   height: 20px;
   background-color: var(--color-text-muted);
   mask: url('/assets/icons/header_help.svg') center / contain no-repeat;
+
+  transition: scale var(--transition);
+
+  @include hover {
+    scale: 1.2;
+  }
 }
 
 .initials-button {

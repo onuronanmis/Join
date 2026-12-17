@@ -86,6 +86,7 @@ export class ContactService {
       this.contacts.update((contacts) =>
         contacts.map((contact) => (contact.id === id ? updated : contact)),
       );
+      if (id === this.ownContactId()) await this.authService.updateUserName(updated.name);
       this.toastService.showToast('toast.contactUpdated');
       return updated;
     }, null);

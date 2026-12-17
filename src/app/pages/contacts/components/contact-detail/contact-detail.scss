@@ -43,9 +43,13 @@
   min-width: 0;
 
   display: flex;
-  flex: 1 1 12rem;
+  flex: 1 1 15rem;
   flex-direction: column;
   gap: 0.5rem;
+
+  @include below-desktop {
+    flex-basis: 12rem;
+  }
 }
 
 .name {

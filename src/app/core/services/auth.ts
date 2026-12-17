@@ -89,6 +89,17 @@ export class AuthService {
     return isLoggedOut;
   }
 
+  /**
+   * Saves a changed name in the account, so the greeting and the initials follow it.
+   * @param name The new name of the logged-in user.
+   * @throws The Supabase error if the request fails.
+   */
+  async updateUserName(name: string): Promise<void> {
+    if (name === this.userName()) return;
+    const { error } = await this.auth.updateUser({ data: { name } });
+    if (error) throw error;
+  }
+
   /** Marks the login as no longer fresh, so the greeting intro is shown only once. */
   clearFreshLogin(): void {
     this.isFreshLogin.set(false);
