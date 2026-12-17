@@ -15,7 +15,7 @@ import { ThemeService } from '../../core/services/theme';
 import { ToastService } from '../../core/services/toast';
 import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
-import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
+import { LanguageLink } from '../../shared/components/language-link/language-link';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
 import { StableText } from '../../shared/components/stable-text/stable-text';
 import { Theme } from '../../shared/models/theme.model';
@@ -68,7 +68,7 @@ function matchPasswordValidator(control: AbstractControl): ValidationErrors | nu
   imports: [
     Button,
     FormError,
-    LanguageSwitch,
+    LanguageLink,
     PasswordInput,
     ReactiveFormsModule,
     RouterLink,

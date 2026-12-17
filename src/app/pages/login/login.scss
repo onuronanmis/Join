@@ -167,6 +167,7 @@
   left: 50%;
   width: max-content;
   translate: -50% 0;
+  font-size: var(--font-size-m);
   display: flex;
   align-items: center;
   gap: 2rem;
@@ -185,9 +186,9 @@
 .legal-link {
   padding: 0.5rem;
   border-radius: var(--element-radius-s);
-  font-size: var(--font-size-m);
   color: var(--color-text-muted);
   text-decoration: none;
+  white-space: nowrap;
   transition: color var(--transition);
 
   @include hover {
@@ -291,15 +292,12 @@
     width: auto;
     margin-top: auto;
     translate: none;
-  }
-
-  .footer-language {
-    position: absolute;
-    top: 2.5rem;
-    right: 1rem;
+    font-size: min(var(--font-size-m), 4.4vw);
+    gap: 1rem;
   }
 
   .legal-list {
+    grid-template-columns: 6.5em 5.875em;
     gap: 1rem;
   }
 }

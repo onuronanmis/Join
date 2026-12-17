@@ -1,0 +1,9 @@
+<button
+  class="language-link"
+  type="button"
+  [attr.lang]="otherLanguage().code"
+  (click)="toggleLanguage()"
+>
+  <span class="globe-icon" aria-hidden="true"></span>
+  {{ otherLanguage().name }}
+</button>
