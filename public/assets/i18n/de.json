@@ -193,11 +193,11 @@
     "cancel": "Abbrechen",
     "create": "Erstellen",
     "save": "Speichern",
-    "required": "Dieses Feld ist erforderlich.",
-    "nameFormat": "Vor- und Nachname ohne Zahlen eingeben.",
-    "emailFormat": "Gültige E-Mail-Adresse eingeben.",
-    "emailTaken": "Diese E-Mail ist bereits vergeben.",
-    "phoneFormat": "Nur Ziffern, optional + am Anfang."
+    "required": "Dieses Feld ist erforderlich",
+    "nameFormat": "Vor- und Nachname ohne Zahlen eingeben",
+    "emailFormat": "Gültige E-Mail-Adresse eingeben",
+    "emailTaken": "Diese E-Mail ist bereits vergeben",
+    "phoneFormat": "Nur Ziffern, optional + am Anfang"
   },
   "deleteContactDialog": {
     "heading": "„{{ name }}“ löschen?",
@@ -224,8 +224,8 @@
     "signUpHint": "Neu bei Join?",
     "signUp": "Registrieren",
     "legal": "Rechtliches",
-    "required": "Dieses Feld ist erforderlich.",
-    "wrongCredentials": "E-Mail oder Passwort ist falsch."
+    "required": "Dieses Feld ist erforderlich",
+    "wrongCredentials": "E-Mail oder Passwort ist falsch"
   },
   "passwordInput": {
     "password": "Passwort",
@@ -243,13 +243,13 @@
     "opensInNewTab": "(öffnet in neuem Tab)",
     "submit": "Registrieren",
     "legal": "Rechtliches",
-    "required": "Dieses Feld ist erforderlich.",
-    "nameFormat": "Vor- und Nachname ohne Zahlen eingeben.",
-    "emailFormat": "Gültige E-Mail-Adresse eingeben.",
-    "emailTaken": "Diese E-Mail ist bereits registriert.",
-    "minLength": "Mindestens {{ min }} Zeichen verwenden.",
-    "passwordStrength": "Großbuchstabe und Zahl verwenden.",
-    "passwordMismatch": "Die Passwörter stimmen nicht überein."
+    "required": "Dieses Feld ist erforderlich",
+    "nameFormat": "Vor- und Nachname ohne Zahlen eingeben",
+    "emailFormat": "Gültige E-Mail-Adresse eingeben",
+    "emailTaken": "Diese E-Mail ist bereits registriert",
+    "minLength": "Mindestens {{ min }} Zeichen verwenden",
+    "passwordStrength": "Großbuchstabe und Zahl verwenden",
+    "passwordMismatch": "Die Passwörter stimmen nicht überein"
   },
   "summary": {
     "title": "Join 360",
