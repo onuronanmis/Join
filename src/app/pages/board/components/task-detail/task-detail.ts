@@ -97,9 +97,12 @@ export class TaskDetail implements CanLeave {
     Math.max(this.assignedContacts().length - MAX_VISIBLE_AVATARS, 0),
   );
 
-  /** Scrolls the opened contact list into view. */
+  /** Scrolls the contact field up if its opened list needs more room. */
   constructor() {
-    effect(() => this.contactsList()?.nativeElement.scrollIntoView({ block: 'nearest' }));
+    effect(() => {
+      if (!this.contactsList()) return;
+      this.contactsSelect()?.nativeElement.scrollIntoView({ block: 'nearest' });
+    });
   }
 
   /**
