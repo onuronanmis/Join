@@ -1,5 +1,5 @@
 <main class="sign-up-page">
-  <img class="sign-up-logo" src="/assets/icons/login_logo.svg" alt="Join logo" />
+  <img class="sign-up-logo" [src]="logoSrc()" alt="Join logo" />
   <section class="sign-up-card" aria-labelledby="sign-up-title">
     <a class="back-link" routerLink="/" aria-label="Back to log in">
       <span class="back-icon"></span>
@@ -104,5 +104,6 @@
         <li><a class="legal-link" routerLink="/legal-notice">Legal notice</a></li>
       </ul>
     </nav>
+    <app-language-switch class="footer-language" />
   </footer>
 </main>

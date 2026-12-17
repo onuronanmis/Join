@@ -1,4 +1,4 @@
-import { Component, inject, signal } from '@angular/core';
+import { Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import {
   AbstractControl,
@@ -10,10 +10,13 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { map } from 'rxjs';
 import { AuthService } from '../../core/services/auth';
+import { ThemeService } from '../../core/services/theme';
 import { ToastService } from '../../core/services/toast';
 import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
+import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
+import { Theme } from '../../shared/models/theme.model';
 import {
   contactEmailValidator,
   fullNameValidator,
@@ -27,6 +30,11 @@ const MIN_PASSWORD_LENGTH = 8;
 const EMAIL_TAKEN_CODES: readonly string[] = ['user_already_exists', 'email_exists'];
 const EMAIL_TAKEN_MESSAGE = 'This email is already registered.';
 const SUCCESS_MESSAGE = 'You Signed Up successfully';
+
+const SIGN_UP_LOGOS: Record<Theme, string> = {
+  light: '/assets/icons/login_logo.svg',
+  dark: '/assets/icons/login_logo_white.svg',
+};
 
 const ERROR_MESSAGES: Record<string, string> = {
   required: 'This field is required.',
@@ -55,13 +63,15 @@ function matchPasswordValidator(control: AbstractControl): ValidationErrors | nu
 }
 
 @Component({
-  imports: [Button, FormError, PasswordInput, ReactiveFormsModule, RouterLink],
+  imports: [Button, FormError, LanguageSwitch, PasswordInput, ReactiveFormsModule, RouterLink],
   selector: 'app-sign-up',
   styleUrl: './sign-up.scss',
   templateUrl: './sign-up.html',
 })
 export class SignUp {
   protected readonly authService = inject(AuthService);
+  private readonly theme = inject(ThemeService);
+  protected readonly logoSrc = computed(() => SIGN_UP_LOGOS[this.theme.activeTheme()]);
   private readonly toastService = inject(ToastService);
   private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder).nonNullable;

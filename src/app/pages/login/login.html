@@ -1,5 +1,5 @@
 <main class="login-page">
-  <img class="login-logo" src="/assets/icons/login_logo.svg" alt="Join logo" />
+  <img class="login-logo" [src]="logoSrc()" alt="Join logo" />
   @if (isIntroActive()) {
     <img class="login-logo login-logo-white" src="/assets/icons/login_logo_white.svg" alt="" />
   }
@@ -65,5 +65,6 @@
         <li><a class="legal-link" routerLink="/legal-notice">Legal notice</a></li>
       </ul>
     </nav>
+    <app-language-switch class="footer-language" />
   </footer>
 </main>

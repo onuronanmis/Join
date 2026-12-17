@@ -2,9 +2,12 @@ import { Component, computed, inject, signal } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../core/services/auth';
+import { ThemeService } from '../../core/services/theme';
 import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
+import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
+import { Theme } from '../../shared/models/theme.model';
 import { requiredTrimmed } from '../../shared/validators/contact.validators';
 
 type LoginField = 'email' | 'password';
@@ -13,12 +16,17 @@ const REQUIRED_MESSAGE = 'This field is required.';
 const CREDENTIALS_MESSAGE = 'Check your email and password. Please try again.';
 const INTRO_END_ANIMATION = 'content-fade-in';
 
+const LOGIN_LOGOS: Record<Theme, string> = {
+  light: '/assets/icons/login_logo.svg',
+  dark: '/assets/icons/login_logo_white.svg',
+};
+
 @Component({
   host: {
     '[class.intro-active]': 'isIntroActive()',
     '(animationend)': 'endIntro($event)',
   },
-  imports: [Button, FormError, PasswordInput, ReactiveFormsModule, RouterLink],
+  imports: [Button, FormError, LanguageSwitch, PasswordInput, ReactiveFormsModule, RouterLink],
   selector: 'app-login',
   styleUrl: './login.scss',
   templateUrl: './login.html',
@@ -28,6 +36,8 @@ export class Login {
 
   protected readonly isIntroActive = signal(!Login.hasPlayedIntro);
   protected readonly authService = inject(AuthService);
+  private readonly theme = inject(ThemeService);
+  protected readonly logoSrc = computed(() => LOGIN_LOGOS[this.theme.activeTheme()]);
   private readonly router = inject(Router);
   private readonly formBuilder = inject(FormBuilder).nonNullable;
 

@@ -12,9 +12,14 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth';
+import { LanguageService } from '../../core/services/language';
 import { ThemeService } from '../../core/services/theme';
+import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
+import { LANGUAGE_OPTIONS } from '../../shared/models/language.data';
 import { THEME_OPTIONS } from '../../shared/models/theme.data';
 import { Theme } from '../../shared/models/theme.model';
+
+type MenuView = 'appearance' | 'language';
 
 const HEADER_LOGOS: Record<Theme, string> = {
   light: '/assets/icons/header_logo.svg',
@@ -26,7 +31,7 @@ const HEADER_LOGOS: Record<Theme, string> = {
     '(document:click)': 'closeOnOutsideClick($event)',
     '(document:keydown.escape)': 'handleEscape()',
   },
-  imports: [RouterLink, TranslatePipe],
+  imports: [LanguageSwitch, RouterLink, TranslatePipe],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',
@@ -38,12 +43,16 @@ export class Header {
   private readonly router = inject(Router);
   private readonly menuButton = viewChild<ElementRef<HTMLButtonElement>>('menuButton');
   private readonly appearanceButton = viewChild<ElementRef<HTMLButtonElement>>('appearanceButton');
+  private readonly languageButton = viewChild<ElementRef<HTMLButtonElement>>('languageButton');
   private readonly themeInputs = viewChildren<ElementRef<HTMLInputElement>>('themeInput');
+  private readonly languageInputs = viewChildren<ElementRef<HTMLInputElement>>('languageInput');
   protected readonly theme = inject(ThemeService);
   protected readonly themeOptions = THEME_OPTIONS;
+  protected readonly languageService = inject(LanguageService);
+  protected readonly languageOptions = LANGUAGE_OPTIONS;
   /** The logo that fits the active theme. */
   protected readonly logoSrc = computed(() => HEADER_LOGOS[this.theme.activeTheme()]);
-  protected readonly isAppearanceOpen = signal(false);
+  protected readonly activeView = signal<MenuView | null>(null);
   protected readonly initials = computed(() => {
     const [first = '', ...rest] = this.authService.userName().trim().split(/\s+/);
     if (this.authService.isGuest() || !first) return 'G';
@@ -57,28 +66,44 @@ export class Header {
       this.closeMenu();
       return;
     }
-    this.isAppearanceOpen.set(false);
+    this.activeView.set(null);
     this.isMenuOpen.set(true);
   }
 
-  /** Shows the appearance view and moves the focus to the selected theme. */
-  protected openAppearance(): void {
-    this.isAppearanceOpen.set(true);
-    afterNextRender(() => this.focusCheckedTheme(), { injector: this.injector });
+  /**
+   * Shows a view of the menu and moves the focus to its selected choice.
+   * @param view The view to show.
+   */
+  protected openView(view: MenuView): void {
+    this.activeView.set(view);
+    afterNextRender(() => this.focusCheckedChoice(view), { injector: this.injector });
   }
 
-  /** Goes back to the main menu and moves the focus to the appearance button. */
-  protected closeAppearance(): void {
-    this.isAppearanceOpen.set(false);
-    afterNextRender(() => this.appearanceButton()?.nativeElement.focus(), {
+  /** Goes back to the main menu and moves the focus to the button of the closed view. */
+  protected closeView(): void {
+    const view = this.activeView();
+    this.activeView.set(null);
+    afterNextRender(() => this.getViewButton(view)?.nativeElement.focus(), {
       injector: this.injector,
     });
   }
 
-  /** Moves the focus to the radio button of the selected theme. */
-  private focusCheckedTheme(): void {
-    const checkedInput = this.themeInputs().find((input) => input.nativeElement.checked);
-    checkedInput?.nativeElement.focus();
+  /**
+   * Moves the focus to the radio button of the selected choice in a view.
+   * @param view The view that holds the choices.
+   */
+  private focusCheckedChoice(view: MenuView): void {
+    const inputs = view === 'appearance' ? this.themeInputs() : this.languageInputs();
+    inputs.find((input) => input.nativeElement.checked)?.nativeElement.focus();
+  }
+
+  /**
+   * Finds the button in the main menu that opens a view.
+   * @param view The view that the button opens.
+   * @returns The button, or `undefined` while it is not in the page.
+   */
+  private getViewButton(view: MenuView | null): ElementRef<HTMLButtonElement> | undefined {
+    return view === 'language' ? this.languageButton() : this.appearanceButton();
   }
 
   /** Closes the user menu. */
