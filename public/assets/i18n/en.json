@@ -214,5 +214,21 @@
   },
   "textPage": {
     "back": "Go back"
+  },
+  "login": {
+    "title": "Log in",
+    "email": "Email",
+    "submit": "Log in",
+    "guest": "Guest Log in",
+    "signUpHint": "Not a Join user?",
+    "signUp": "Sign up",
+    "legal": "Legal",
+    "required": "This field is required.",
+    "wrongCredentials": "Check your email and password. Please try again."
+  },
+  "passwordInput": {
+    "password": "Password",
+    "show": "Show password",
+    "hide": "Hide password"
   }
 }
