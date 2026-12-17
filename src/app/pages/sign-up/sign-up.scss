@@ -232,7 +232,9 @@
 }
 
 .legal-list {
-  display: flex;
+  display: grid;
+  grid-template-columns: 7.75rem 7rem;
+  justify-items: center;
   gap: 2rem;
   margin: 0;
   padding: 0;
