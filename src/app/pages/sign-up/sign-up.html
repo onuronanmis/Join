@@ -94,9 +94,10 @@
         </span>
         <label class="privacy-label" for="sign-up-privacy">
           {{ 'signUp.acceptPrivacy' | translate }}
-          <a class="privacy-link" routerLink="/privacy-policy">{{
-            'signUp.privacyPolicy' | translate
-          }}</a>
+          <a class="privacy-link" routerLink="/privacy-policy" target="_blank"
+            >{{ 'signUp.privacyPolicy' | translate }}
+            <span class="visually-hidden">{{ 'signUp.opensInNewTab' | translate }}</span></a
+          >
         </label>
       </div>
       <div class="sign-up-actions">
