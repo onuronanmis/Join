@@ -1,88 +1,187 @@
-<app-text-page heading="Legal Notice">
-  <div class="sections">
-    <section>
-      <h2 class="subtitle">Imprint</h2>
-      <ul class="imprint-list">
-        <li>Onur Onanmis</li>
-        <li>Mozartstraße 8</li>
-        <li>23968 Wismar</li>
-      </ul>
-      <h3 class="section-title">Contact</h3>
-      <p>kontakt@onur-onanmis.de</p>
-    </section>
+<app-text-page [heading]="'pageTitle.legalNotice' | translate">
+  @if (language() === 'de') {
+    <div class="sections">
+      <section>
+        <h2 class="subtitle">Anbieter</h2>
+        <ul class="imprint-list">
+          <li>Onur Onanmis</li>
+          <li>Mozartstraße 8</li>
+          <li>23968 Wismar</li>
+        </ul>
+        <h3 class="section-title">Kontakt</h3>
+        <p>kontakt@onur-onanmis.de</p>
+      </section>
 
-    <section>
-      <h2 class="section-title">Acceptance of terms</h2>
-      <p>
-        By accessing and using <span class="highlight">Join</span> (Product), you acknowledge and
-        agree to the following terms and conditions, and any policies, guidelines, or amendments
-        thereto that may be presented to you from time to time. We, the project team, may update or
-        change the terms and conditions from time to time without notice.
-      </p>
-    </section>
+      <section>
+        <h2 class="section-title">Annahme der Bedingungen</h2>
+        <p>
+          Wenn du <span class="highlight">Join</span> (Produkt) aufrufst und nutzt, akzeptierst du
+          die folgenden Nutzungsbedingungen sowie alle Richtlinien, Leitlinien und Änderungen dazu,
+          die wir dir von Zeit zu Zeit mitteilen. Wir, das Projektteam, können die
+          Nutzungsbedingungen von Zeit zu Zeit ohne Ankündigung aktualisieren oder ändern.
+        </p>
+      </section>
 
-    <section>
-      <h2 class="section-title">Scope and ownership of the product</h2>
-      <p>
-        <span class="highlight">Join</span> has been developed as part of a student group project in
-        a web development bootcamp at the <span class="highlight">Developer Akademie GmbH</span>. It
-        has an educational purpose and is not intended for extensive personal &amp; business usage.
-        As such, we cannot guarantee consistent availability, reliability, accuracy, or any other
-        aspect of quality regarding this Product.
-      </p>
-      <p>
-        The design of <span class="highlight">Join</span> is owned by the
-        <span class="highlight">Developer Akademie GmbH</span>. Unauthorized use, reproduction,
-        modification, distribution, or replication of the design is strictly prohibited.
-      </p>
-    </section>
+      <section>
+        <h2 class="section-title">Umfang und Eigentum am Produkt</h2>
+        <p>
+          <span class="highlight">Join</span> ist als Gruppenprojekt von Studierenden in einem
+          Web-Development-Bootcamp der
+          <span class="highlight">Developer Akademie GmbH</span> entstanden. Es dient Lernzwecken
+          und ist nicht für eine umfangreiche private oder geschäftliche Nutzung gedacht. Deshalb
+          können wir nicht garantieren, dass das Produkt durchgehend verfügbar, zuverlässig und
+          genau ist oder andere Qualitätsmerkmale erfüllt.
+        </p>
+        <p>
+          Das Design von <span class="highlight">Join</span> gehört der
+          <span class="highlight">Developer Akademie GmbH</span>. Es ist streng verboten, das Design
+          ohne Erlaubnis zu verwenden, zu vervielfältigen, zu verändern, zu verbreiten oder
+          nachzubilden.
+        </p>
+      </section>
 
-    <section>
-      <h2 class="section-title">Proprietary rights</h2>
-      <p>
-        Aside from the design owned by <span class="highlight">Developer Akademie GmbH</span>, we,
-        the project team, retain all proprietary rights in <span class="highlight">Join</span>,
-        including any associated copyrighted material, trademarks, and other proprietary
-        information.
-      </p>
-    </section>
+      <section>
+        <h2 class="section-title">Schutzrechte</h2>
+        <p>
+          Abgesehen vom Design, das der
+          <span class="highlight">Developer Akademie GmbH</span> gehört, behalten wir, das
+          Projektteam, alle Rechte an <span class="highlight">Join</span>. Dazu gehören alle damit
+          verbundenen urheberrechtlich geschützten Inhalte, Marken und andere geschützte
+          Informationen.
+        </p>
+      </section>
 
-    <section>
-      <h2 class="section-title">Use of the product</h2>
-      <p>
-        <span class="highlight">Join</span> is intended to be used for lawful purposes only, in
-        accordance with all applicable laws and regulations. Any use of
-        <span class="highlight">Join</span> for illegal activities, or to harass, harm, threaten, or
-        intimidate another person, is strictly prohibited. You are solely responsible for your
-        interactions with other users of <span class="highlight">Join</span>.
-      </p>
-    </section>
+      <section>
+        <h2 class="section-title">Nutzung des Produkts</h2>
+        <p>
+          <span class="highlight">Join</span> darf nur für rechtmäßige Zwecke und im Einklang mit
+          allen geltenden Gesetzen und Vorschriften genutzt werden. Es ist streng verboten,
+          <span class="highlight">Join</span> für illegale Aktivitäten zu nutzen oder andere
+          Personen damit zu belästigen, zu schädigen, zu bedrohen oder einzuschüchtern. Für deinen
+          Umgang mit anderen Personen, die <span class="highlight">Join</span> nutzen, bist allein
+          du verantwortlich.
+        </p>
+      </section>
 
-    <section>
-      <h2 class="section-title">Disclaimer of warranties and limitation of liability</h2>
-      <p>
-        <span class="highlight">Join</span> is provided "as is" without warranty of any kind,
-        whether express or implied, including but not limited to the implied warranties of
-        merchantability, fitness for a particular purpose, and non-infringement. In no event will
-        we, the project team, or the <span class="highlight">Developer Akademie</span>, be liable
-        for any direct, indirect, incidental, special, consequential or exemplary damages, including
-        but not limited to, damages for loss of profits, goodwill, use, data, or other intangible
-        losses, even if we have been advised of the possibility of such damages, arising out of or
-        in connection with the use or performance of <span class="highlight">Join</span>.
-      </p>
-    </section>
+      <section>
+        <h2 class="section-title">Gewährleistung und Haftung</h2>
+        <p>
+          <span class="highlight">Join</span> wird so bereitgestellt, wie es ist, ohne ausdrückliche
+          oder stillschweigende Gewährleistung jeglicher Art. Das gilt unter anderem für die
+          stillschweigende Gewährleistung der Marktgängigkeit, der Eignung für einen bestimmten
+          Zweck und der Nichtverletzung von Rechten Dritter. Weder wir, das Projektteam, noch die
+          <span class="highlight">Developer Akademie</span> haften für direkte, indirekte,
+          zufällige, besondere, Folge- oder exemplarische Schäden, die aus der Nutzung oder Leistung
+          von <span class="highlight">Join</span> entstehen oder damit zusammenhängen. Dazu zählen
+          unter anderem Schäden durch entgangenen Gewinn, den Verlust von Ansehen,
+          Nutzungsmöglichkeiten oder Daten und andere immaterielle Verluste, auch wenn wir auf die
+          Möglichkeit solcher Schäden hingewiesen wurden.
+        </p>
+      </section>
 
-    <section>
-      <h2 class="section-title">Indemnity</h2>
-      <p>
-        You agree to indemnify, defend and hold harmless us, the project team, the
-        <span class="highlight">Developer Akademie</span>, and our affiliates, partners, officers,
-        directors, agents, and employees, from and against any claim, demand, loss, damage, cost, or
-        liability (including reasonable legal fees) arising out of or relating to your use of
-        <span class="highlight">Join</span> and/or your breach of this Legal Notice.
-      </p>
-      <p>For any questions or notices, please contact us at kontakt@onur-onanmis.de.</p>
-      <p>Date: December 17, 2026</p>
-    </section>
-  </div>
+      <section>
+        <h2 class="section-title">Freistellung</h2>
+        <p>
+          Du verpflichtest dich, uns, das Projektteam, die
+          <span class="highlight">Developer Akademie</span> sowie unsere verbundenen Unternehmen,
+          Partner, Leitungspersonen, Beauftragten und Beschäftigten gegen alle Ansprüche,
+          Forderungen, Verluste, Schäden, Kosten und Haftungen (einschließlich angemessener
+          Anwaltskosten) zu verteidigen, davon freizustellen und schadlos zu halten, soweit sie sich
+          aus deiner Nutzung von <span class="highlight">Join</span> und/oder deinem Verstoß gegen
+          diese rechtlichen Hinweise ergeben oder damit zusammenhängen.
+        </p>
+        <p>Bei Fragen oder Hinweisen schreib uns bitte an kontakt@onur-onanmis.de.</p>
+        <p>Stand: 17. Dezember 2026</p>
+      </section>
+    </div>
+  } @else {
+    <div class="sections">
+      <section>
+        <h2 class="subtitle">Imprint</h2>
+        <ul class="imprint-list">
+          <li>Onur Onanmis</li>
+          <li>Mozartstraße 8</li>
+          <li>23968 Wismar</li>
+        </ul>
+        <h3 class="section-title">Contact</h3>
+        <p>kontakt@onur-onanmis.de</p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Acceptance of terms</h2>
+        <p>
+          By accessing and using <span class="highlight">Join</span> (Product), you acknowledge and
+          agree to the following terms and conditions, and any policies, guidelines, or amendments
+          thereto that may be presented to you from time to time. We, the project team, may update
+          or change the terms and conditions from time to time without notice.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Scope and ownership of the product</h2>
+        <p>
+          <span class="highlight">Join</span> has been developed as part of a student group project
+          in a web development bootcamp at the
+          <span class="highlight">Developer Akademie GmbH</span>. It has an educational purpose and
+          is not intended for extensive personal &amp; business usage. As such, we cannot guarantee
+          consistent availability, reliability, accuracy, or any other aspect of quality regarding
+          this Product.
+        </p>
+        <p>
+          The design of <span class="highlight">Join</span> is owned by the
+          <span class="highlight">Developer Akademie GmbH</span>. Unauthorized use, reproduction,
+          modification, distribution, or replication of the design is strictly prohibited.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Proprietary rights</h2>
+        <p>
+          Aside from the design owned by <span class="highlight">Developer Akademie GmbH</span>, we,
+          the project team, retain all proprietary rights in <span class="highlight">Join</span>,
+          including any associated copyrighted material, trademarks, and other proprietary
+          information.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Use of the product</h2>
+        <p>
+          <span class="highlight">Join</span> is intended to be used for lawful purposes only, in
+          accordance with all applicable laws and regulations. Any use of
+          <span class="highlight">Join</span> for illegal activities, or to harass, harm, threaten,
+          or intimidate another person, is strictly prohibited. You are solely responsible for your
+          interactions with other users of <span class="highlight">Join</span>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Disclaimer of warranties and limitation of liability</h2>
+        <p>
+          <span class="highlight">Join</span> is provided "as is" without warranty of any kind,
+          whether express or implied, including but not limited to the implied warranties of
+          merchantability, fitness for a particular purpose, and non-infringement. In no event will
+          we, the project team, or the <span class="highlight">Developer Akademie</span>, be liable
+          for any direct, indirect, incidental, special, consequential or exemplary damages,
+          including but not limited to, damages for loss of profits, goodwill, use, data, or other
+          intangible losses, even if we have been advised of the possibility of such damages,
+          arising out of or in connection with the use or performance of
+          <span class="highlight">Join</span>.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="section-title">Indemnity</h2>
+        <p>
+          You agree to indemnify, defend and hold harmless us, the project team, the
+          <span class="highlight">Developer Akademie</span>, and our affiliates, partners, officers,
+          directors, agents, and employees, from and against any claim, demand, loss, damage, cost,
+          or liability (including reasonable legal fees) arising out of or relating to your use of
+          <span class="highlight">Join</span> and/or your breach of this Legal Notice.
+        </p>
+        <p>For any questions or notices, please contact us at kontakt@onur-onanmis.de.</p>
+        <p>Date: December 17, 2026</p>
+      </section>
+    </div>
+  }
 </app-text-page>
