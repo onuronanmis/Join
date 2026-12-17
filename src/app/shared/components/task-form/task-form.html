@@ -158,12 +158,12 @@
           </button>
         } @else {
           <button appButton variant="secondary" type="button" (click)="clearForm()">
-            {{ 'taskForm.clear' | translate }}
+            <app-stable-text key="taskForm.clear" />
             <span class="button-icon clear-icon"></span>
           </button>
         }
         <button appButton type="submit" [disabled]="form.invalid || isSaving()">
-          {{ 'taskForm.create' | translate }}
+          <app-stable-text key="taskForm.create" />
           <span class="button-icon check-icon"></span>
         </button>
       </div>

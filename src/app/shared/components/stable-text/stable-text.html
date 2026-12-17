@@ -1,0 +1,5 @@
+@for (variant of variants(); track variant.code) {
+  <span class="variant" [class.is-active]="variant.isActive" [attr.lang]="variant.code">{{
+    variant.text
+  }}</span>
+}

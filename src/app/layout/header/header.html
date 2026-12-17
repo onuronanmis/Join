@@ -76,7 +76,7 @@
           <div class="menu-view" [class.is-hidden]="activeView() !== 'appearance'">
             <button class="user-menu-link menu-row" type="button" (click)="closeView()">
               <span class="back-icon" aria-hidden="true"></span>
-              {{ 'header.appearance' | translate }}
+              <app-stable-text key="header.appearance" />
             </button>
             <fieldset class="choice-list">
               <legend class="visually-hidden">{{ 'header.appearance' | translate }}</legend>

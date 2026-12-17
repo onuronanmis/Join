@@ -288,6 +288,15 @@
   }
 }
 
+.metric .label {
+  width: 3em;
+
+  white-space: nowrap;
+
+  display: flex;
+  justify-content: center;
+}
+
 .tile-urgent .label {
   font-size: var(--font-size-m);
 
@@ -316,6 +325,8 @@
 }
 
 .deadline-date {
+  min-width: 10em;
+
   font-size: var(--font-size-button);
   font-weight: 700;
 
@@ -326,6 +337,10 @@
 
 .deadline-label {
   font-size: var(--font-size-m);
+
+  &:only-child {
+    min-width: 10.75em;
+  }
 
   @include below-tablet {
     font-size: var(--font-size-m-fluid);

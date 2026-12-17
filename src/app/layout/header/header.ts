@@ -15,6 +15,7 @@ import { AuthService } from '../../core/services/auth';
 import { LanguageService } from '../../core/services/language';
 import { ThemeService } from '../../core/services/theme';
 import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
+import { StableText } from '../../shared/components/stable-text/stable-text';
 import { LANGUAGE_OPTIONS } from '../../shared/models/language.data';
 import { THEME_OPTIONS } from '../../shared/models/theme.data';
 import { Theme } from '../../shared/models/theme.model';
@@ -31,7 +32,7 @@ const HEADER_LOGOS: Record<Theme, string> = {
     '(document:click)': 'closeOnOutsideClick($event)',
     '(document:keydown.escape)': 'handleEscape()',
   },
-  imports: [LanguageSwitch, RouterLink, TranslatePipe],
+  imports: [LanguageSwitch, RouterLink, StableText, TranslatePipe],
   selector: 'app-header',
   styleUrl: './header.scss',
   templateUrl: './header.html',

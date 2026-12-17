@@ -252,6 +252,7 @@
     "passwordMismatch": "Your passwords don't match. Please try again."
   },
   "summary": {
+    "title": "Join 360",
     "subtitle": "Key Metrics at a Glance",
     "todo": "To-do",
     "done": "Done",

@@ -145,7 +145,7 @@
     grid-column: 1;
     grid-row: 3;
     justify-content: center;
-    gap: 1.25rem;
+    gap: min(1.25rem, 5vw);
 
     button {
       padding: 0.6875rem 0.625rem;
