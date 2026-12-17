@@ -1,0 +1,38 @@
+@use 'mixins' as *;
+
+:host {
+  width: 5.5em;
+
+  display: flex;
+  justify-content: center;
+}
+
+.language-link {
+  flex-shrink: 0;
+  padding: 0.5rem;
+  border-radius: var(--element-radius-s);
+
+  font-size: inherit;
+  color: var(--color-text-muted);
+  background-color: transparent;
+  cursor: pointer;
+  transition: color var(--transition);
+
+  display: flex;
+  align-items: center;
+  gap: 0.25em;
+
+  @include hover {
+    color: var(--color-accent);
+  }
+
+  @include focus-ring;
+}
+
+.globe-icon {
+  width: 1.125em;
+  height: 1.125em;
+
+  background-color: currentColor;
+  mask: url('/assets/icons/language_globe.svg') center / contain no-repeat;
+}

@@ -6,7 +6,7 @@ import { AuthService } from '../../core/services/auth';
 import { ThemeService } from '../../core/services/theme';
 import { Button } from '../../shared/components/button/button';
 import { FormError } from '../../shared/components/form-error/form-error';
-import { LanguageSwitch } from '../../shared/components/language-switch/language-switch';
+import { LanguageLink } from '../../shared/components/language-link/language-link';
 import { PasswordInput } from '../../shared/components/password-input/password-input';
 import { StableText } from '../../shared/components/stable-text/stable-text';
 import { Theme } from '../../shared/models/theme.model';
@@ -36,7 +36,7 @@ const LOGIN_LOGOS: Record<Theme, string> = {
   imports: [
     Button,
     FormError,
-    LanguageSwitch,
+    LanguageLink,
     PasswordInput,
     ReactiveFormsModule,
     RouterLink,
