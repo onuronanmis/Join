@@ -30,6 +30,8 @@
   --color-page: #f6f7f8;
   // Hover background of list items and icon buttons
   --color-surface-hover: #eeeeee;
+  // Hover circle behind the privacy checkbox
+  --color-checkbox-hover: #edf2fa;
   // Dimmed page behind overlays and dialogs (black, 40 %)
   --color-backdrop: #00000066;
 
@@ -203,6 +205,7 @@
 
   --color-page: #12161d;
   --color-surface-hover: #273040;
+  --color-checkbox-hover: #273040;
   --color-backdrop: #000000a6;
 
   --color-text-secondary: #9fb0c8;
