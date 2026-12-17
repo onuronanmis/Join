@@ -114,6 +114,9 @@ export class SignUp {
     this.errors.update((errors) => ({ ...errors, [field]: key }));
   }
 
+  /**
+   * Shows the password error and, if the confirm field is filled, its mismatch error. Runs on focusout.
+   */
   protected updatePasswordErrors(): void {
     this.updateError('password');
     if (this.form.controls.confirmPassword.value) this.updateError('confirmPassword');
