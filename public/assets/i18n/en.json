@@ -249,5 +249,19 @@
     "minLength": "Use at least {{ min }} characters.",
     "passwordStrength": "Use an uppercase letter and a number.",
     "passwordMismatch": "Your passwords don't match. Please try again."
+  },
+  "summary": {
+    "subtitle": "Key Metrics at a Glance",
+    "todo": "To-do",
+    "done": "Done",
+    "urgent": "Urgent",
+    "upcomingDeadline": "Upcoming Deadline",
+    "noDeadline": "No upcoming deadline",
+    "tasksInBoard": "Tasks in Board",
+    "tasksInProgress": "Tasks In Progress",
+    "awaitingFeedback": "Awaiting Feedback",
+    "goodMorning": "Good morning",
+    "goodAfternoon": "Good afternoon",
+    "goodEvening": "Good evening"
   }
 }

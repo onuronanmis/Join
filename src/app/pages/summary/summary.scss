@@ -138,6 +138,7 @@
 
   @include below-tablet {
     height: 6.875rem;
+    padding-inline: 0.25rem;
     border-radius: var(--element-radius-xl);
   }
 }
@@ -198,6 +199,8 @@
 }
 
 .metric {
+  text-align: center;
+
   display: flex;
   flex-direction: column;
   align-items: center;

@@ -1,16 +1,16 @@
 <div class="content">
-  <app-page-title heading="Join 360" subheading="Key Metrics at a Glance" />
+  <app-page-title heading="Join 360" [subheading]="'summary.subtitle' | translate" />
 
   <div class="overview">
     <div class="tiles">
-      @for (tile of statusTiles(); track tile.label) {
+      @for (tile of statusTiles(); track tile.labelKey) {
         <a class="tile tile-status" routerLink="/board">
           <span class="icon-circle">
             <span class="status-icon" [class]="tile.iconClass" aria-hidden="true"></span>
           </span>
           <span class="metric">
             <span class="count">{{ tile.count }}</span>
-            <span class="label">{{ tile.label }}</span>
+            <span class="label">{{ tile.labelKey | translate }}</span>
           </span>
         </a>
       }
@@ -22,24 +22,24 @@
           </span>
           <span class="metric">
             <span class="count">{{ urgentCount() }}</span>
-            <span class="label">Urgent</span>
+            <span class="label">{{ 'summary.urgent' | translate }}</span>
           </span>
         </span>
 
         <span class="deadline">
           @if (upcomingDeadline(); as deadline) {
             <span class="deadline-date">{{ deadline }}</span>
-            <span class="deadline-label">Upcoming Deadline</span>
+            <span class="deadline-label">{{ 'summary.upcomingDeadline' | translate }}</span>
           } @else {
-            <span class="deadline-label">No upcoming deadline</span>
+            <span class="deadline-label">{{ 'summary.noDeadline' | translate }}</span>
           }
         </span>
       </a>
 
-      @for (tile of smallTiles(); track tile.label) {
+      @for (tile of smallTiles(); track tile.labelKey) {
         <a class="tile tile-small" routerLink="/board">
           <span class="count">{{ tile.count }}</span>
-          <span class="label">{{ tile.label }}</span>
+          <span class="label">{{ tile.labelKey | translate }}</span>
         </a>
       }
     </div>
@@ -60,9 +60,9 @@
 
 <ng-template #greetingText>
   @if (isGuest()) {
-    {{ greeting }}!
+    {{ greetingKey | translate }}!
   } @else {
-    {{ greeting }},
+    {{ greetingKey | translate }},
     <span class="greeting-name">{{ userName() }}</span>
   }
 </ng-template>

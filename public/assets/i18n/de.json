@@ -62,7 +62,7 @@
     "low": "Niedrig"
   },
   "taskCategory": {
-    "technicalTask": "Technische Aufgabe",
+    "technicalTask": "Technical Task",
     "userStory": "User Story"
   },
   "board": {
@@ -249,5 +249,19 @@
     "minLength": "Mindestens {{ min }} Zeichen verwenden.",
     "passwordStrength": "Großbuchstabe und Zahl verwenden.",
     "passwordMismatch": "Die Passwörter stimmen nicht überein."
+  },
+  "summary": {
+    "subtitle": "Kennzahlen auf einen Blick",
+    "todo": "Zu erledigen",
+    "done": "Erledigt",
+    "urgent": "Dringend",
+    "upcomingDeadline": "Nächste Frist",
+    "noDeadline": "Keine offene Frist",
+    "tasksInBoard": "Aufgaben im\u00a0Board",
+    "tasksInProgress": "Aufgaben in\u00a0Arbeit",
+    "awaitingFeedback": "Feedback offen",
+    "goodMorning": "Guten Morgen",
+    "goodAfternoon": "Guten Tag",
+    "goodEvening": "Guten Abend"
   }
 }

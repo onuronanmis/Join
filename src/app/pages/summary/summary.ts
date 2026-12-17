@@ -1,9 +1,12 @@
 import { NgTemplateOutlet } from '@angular/common';
 import { Component, computed, inject, signal } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { TranslatePipe } from '@ngx-translate/core';
 import { AuthService } from '../../core/services/auth';
+import { LanguageService } from '../../core/services/language';
 import { TaskService } from '../../core/services/task.service';
 import { PageTitle } from '../../shared/components/page-title/page-title';
+import { LanguageCode } from '../../shared/models/language.model';
 import { TaskStatus } from '../../shared/models/task.model';
 
 const DEADLINE_FORMAT: Intl.DateTimeFormatOptions = {
@@ -12,8 +15,13 @@ const DEADLINE_FORMAT: Intl.DateTimeFormatOptions = {
   year: 'numeric',
 };
 
+const DATE_LOCALES: Record<LanguageCode, string> = {
+  de: 'de-DE',
+  en: 'en-US',
+};
+
 @Component({
-  imports: [NgTemplateOutlet, PageTitle, RouterLink],
+  imports: [NgTemplateOutlet, PageTitle, RouterLink, TranslatePipe],
   selector: 'app-summary',
   styleUrl: './summary.scss',
   templateUrl: './summary.html',
@@ -21,10 +29,11 @@ const DEADLINE_FORMAT: Intl.DateTimeFormatOptions = {
 export class Summary {
   private readonly tasks = inject(TaskService).tasks;
   private readonly authService = inject(AuthService);
+  private readonly language = inject(LanguageService).language;
 
   protected readonly isGuest = this.authService.isGuest;
   protected readonly userName = this.authService.userName;
-  protected readonly greeting = this.getGreeting(new Date().getHours());
+  protected readonly greetingKey = this.getGreetingKey(new Date().getHours());
   protected readonly isIntroVisible = signal(this.authService.isFreshLogin());
 
   constructor() {
@@ -36,14 +45,14 @@ export class Summary {
   );
 
   protected readonly statusTiles = computed(() => [
-    { label: 'To-do', count: this.countByStatus('todo'), iconClass: 'icon-to-do' },
-    { label: 'Done', count: this.countByStatus('done'), iconClass: 'icon-done' },
+    { labelKey: 'summary.todo', count: this.countByStatus('todo'), iconClass: 'icon-to-do' },
+    { labelKey: 'summary.done', count: this.countByStatus('done'), iconClass: 'icon-done' },
   ]);
 
   protected readonly smallTiles = computed(() => [
-    { label: 'Tasks in Board', count: this.tasks().length },
-    { label: 'Tasks In Progress', count: this.countByStatus('in-progress') },
-    { label: 'Awaiting Feedback', count: this.countByStatus('await-feedback') },
+    { labelKey: 'summary.tasksInBoard', count: this.tasks().length },
+    { labelKey: 'summary.tasksInProgress', count: this.countByStatus('in-progress') },
+    { labelKey: 'summary.awaitingFeedback', count: this.countByStatus('await-feedback') },
   ]);
 
   protected readonly urgentCount = computed(
@@ -61,10 +70,10 @@ export class Summary {
     this.isIntroVisible.set(false);
   }
 
-  private getGreeting(hour: number): string {
-    if (hour < 12) return 'Good morning';
-    if (hour < 18) return 'Good afternoon';
-    return 'Good evening';
+  private getGreetingKey(hour: number): string {
+    if (hour < 12) return 'summary.goodMorning';
+    if (hour < 18) return 'summary.goodAfternoon';
+    return 'summary.goodEvening';
   }
 
   private countByStatus(status: TaskStatus): number {
@@ -73,6 +82,7 @@ export class Summary {
 
   private formatDeadline(isoDate: string): string {
     const [year, month, day] = isoDate.split('-').map(Number);
-    return new Date(year, month - 1, day).toLocaleDateString('en-US', DEADLINE_FORMAT);
+    const locale = DATE_LOCALES[this.language()];
+    return new Date(year, month - 1, day).toLocaleDateString(locale, DEADLINE_FORMAT);
   }
 }
