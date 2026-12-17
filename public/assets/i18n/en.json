@@ -240,6 +240,7 @@
     "confirmPassword": "Confirm Password",
     "acceptPrivacy": "I accept the",
     "privacyPolicy": "Privacy policy",
+    "opensInNewTab": "(opens in a new tab)",
     "submit": "Sign up",
     "legal": "Legal",
     "required": "This field is required.",
