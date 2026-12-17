@@ -14,6 +14,7 @@ export class StableText {
 
   readonly key = input.required<string>();
 
+  /** The text in every language, so the longest one sets the width. Only the active one is visible. */
   protected readonly variants = computed(() =>
     LANGUAGE_OPTIONS.map(({ code }) => ({
       code,

@@ -76,6 +76,7 @@ export class ContactService {
 
   /**
    * Saves the changes of a contact and replaces it in the list.
+   * For the own contact, the name in the account is changed too.
    * @param id The id of the contact to update.
    * @param changes The new name, email and phone number.
    * @returns The updated contact, or `null` if saving failed.
