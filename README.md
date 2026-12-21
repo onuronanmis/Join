@@ -9,7 +9,7 @@
 
 **One Kanban board, shared live by the whole team.**
 
-[Open the app](https://join-3327.developerakademie.net) · [Features](#features) · [Why it is built this way](#why-it-is-built-this-way) · [Run it yourself](#run-it-yourself)
+[Open the app](https://join.onur-onanmis.de) · [Features](#features) · [Why it is built this way](#why-it-is-built-this-way) · [Run it yourself](#run-it-yourself)
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/board_dark.webp">
@@ -126,7 +126,7 @@ You need [Node.js](https://nodejs.org/) 22.22.3 or newer, 24.15 or newer, or 26,
 Get the code and install the packages:
 
 ```bash
-git clone https://github.com/rekyi/Join.git
+git clone https://github.com/onuronanmis/Join.git
 cd Join
 npm install
 cp src/environments/environment.example.ts src/environments/environment.ts
