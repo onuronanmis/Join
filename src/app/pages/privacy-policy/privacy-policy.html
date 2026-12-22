@@ -23,7 +23,8 @@
         <p>
           Wenn du dich registrierst, speichern wir deinen Namen, deine E-Mail-Adresse und dein
           Passwort. Das Passwort wird nie im Klartext gespeichert, sondern nur verschlüsselt
-          (gehasht). Für den Gast-Login sind keine personenbezogenen Daten nötig.
+          (gehasht). Für den Gast-Login musst du keine Angaben machen. Dabei wird bei Supabase ein
+          anonymes Konto mit einer zufälligen Kennung angelegt.
         </p>
         <p>
           In Join kannst du Kontakte mit Name, E-Mail-Adresse und Telefonnummer anlegen sowie
@@ -48,12 +49,20 @@
           Join läuft auf einem Webserver der Hetzner Online GmbH, Industriestr. 25, 91710
           Gunzenhausen, Deutschland. Wenn du die App öffnest, kann der Server technische Daten wie
           deine IP-Adresse, den Browsertyp und den Zeitpunkt des Zugriffs protokollieren, damit der
-          Dienst sicher bleibt.
+          Dienst sicher bleibt. Hetzner kürzt die IP-Adressen in diesen Logs und löscht die Logs
+          nach zwei Wochen. Hetzner verarbeitet diese Daten in unserem Auftrag.
         </p>
         <p>
           Konten, Aufgaben und Kontakte werden bei Supabase (Supabase, Inc.) gespeichert. Supabase
           stellt unsere Datenbank und die Anmeldung bereit und verarbeitet diese Daten in unserem
-          Auftrag.
+          Auftrag. Auch Supabase protokolliert dabei technische Daten wie deine IP-Adresse.
+        </p>
+        <p>
+          Die Datenbank liegt in London (Vereinigtes Königreich). Für das Vereinigte Königreich hat
+          die EU-Kommission ein angemessenes Datenschutzniveau festgestellt. Da Supabase, Inc. ein
+          Unternehmen aus den USA ist, können Daten auch in die USA übermittelt werden. Dafür gilt
+          der Auftragsverarbeitungsvertrag von Supabase mit den Standardvertragsklauseln der
+          EU-Kommission.
         </p>
       </section>
 
@@ -96,7 +105,7 @@
           Datenschutz-Aufsichtsbehörde beschweren. Um diese Rechte zu nutzen, melde dich bitte über
           die Kontaktdaten im Impressum bei uns.
         </p>
-        <p>Stand: 21. Dezember 2026</p>
+        <p>Stand: 22. Dezember 2026</p>
       </section>
     </div>
   } @else {
@@ -123,7 +132,8 @@
         <p>
           When you sign up, we store your name, your email address and your password. The password
           is never stored in plain text, only in encrypted (hashed) form. If you log in as a guest,
-          no personal data is required.
+          you do not have to enter any details. Supabase then creates an anonymous account with a
+          random ID.
         </p>
         <p>
           Inside Join you can create contacts with a name, an email address and a phone number, and
@@ -146,11 +156,20 @@
         <p>
           Join runs on a web server of Hetzner Online GmbH, Industriestr. 25, 91710 Gunzenhausen,
           Germany. When you open the app, the server may log technical data such as your IP address,
-          browser type and time of access to keep the service secure.
+          browser type and time of access to keep the service secure. Hetzner shortens the IP
+          addresses in these logs and deletes the logs after two weeks. Hetzner processes this data
+          on our behalf.
         </p>
         <p>
           Accounts, tasks and contacts are stored with Supabase (Supabase, Inc.), which provides our
-          database and login. Supabase processes this data on our behalf.
+          database and login. Supabase processes this data on our behalf and also logs technical
+          data such as your IP address.
+        </p>
+        <p>
+          The database is located in London (United Kingdom). The European Commission has decided
+          that the United Kingdom offers an adequate level of data protection. As Supabase, Inc. is
+          a US company, data may also be transferred to the USA. This is covered by the Supabase
+          data processing agreement, which includes the EU standard contractual clauses.
         </p>
       </section>
 
@@ -191,7 +210,7 @@
           data protection supervisory authority. To use these rights, please contact us using the
           details in the Legal Notice.
         </p>
-        <p>Date: December 21, 2026</p>
+        <p>Date: December 22, 2026</p>
       </section>
     </div>
   }
